@@ -1,0 +1,61 @@
+{
+ "note": "Spare photos kept for future use. Not loaded by the website. To use one, upload it in the admin Gallery tab and pick its group.",
+ "photos": [
+  {
+   "file": "darshan-maa-lit.jpg",
+   "group": "darshan",
+   "caption": "Maa Durga with the shrine lights on",
+   "captionHi": "रोशनी में माँ दुर्गा का श्रृंगार",
+   "onSite": false
+  },
+  {
+   "file": "darshan-maa-bhog-2.jpg",
+   "group": "darshan",
+   "caption": "Maa Durga with bhog and flowers",
+   "captionHi": "भोग और फूलों के साथ माँ दुर्गा",
+   "onSite": false
+  },
+  {
+   "file": "navratri-lane-2.jpg",
+   "group": "navratri",
+   "caption": "The Navratri lane, looking towards the mandir",
+   "captionHi": "मंदिर की ओर नवरात्रि की सजी गली",
+   "onSite": false
+  },
+  {
+   "file": "navratri-lane-3.jpg",
+   "group": "navratri",
+   "caption": "Lights and chunris over the mandir steps",
+   "captionHi": "मंदिर की सीढ़ियों पर रोशनी और चुनरी",
+   "onSite": false
+  },
+  {
+   "file": "holika-fire-2.jpg",
+   "group": "holi",
+   "caption": "Holika Dahan flames",
+   "captionHi": "होलिका दहन की लपटें",
+   "onSite": false
+  },
+  {
+   "file": "holika-puja-2.jpg",
+   "group": "holi",
+   "caption": "Women offering puja at the Holika",
+   "captionHi": "होलिका पर पूजा करती महिलाएँ",
+   "onSite": false
+  },
+  {
+   "file": "courtyard-2.jpg",
+   "group": "satsang",
+   "caption": "Devotees seated in the courtyard",
+   "captionHi": "आँगन में बैठे श्रद्धालु",
+   "onSite": false
+  },
+  {
+   "file": "courtyard-3.jpg",
+   "group": "satsang",
+   "caption": "A gathering in the mandir courtyard",
+   "captionHi": "मंदिर के आँगन में सभा",
+   "onSite": false
+  }
+ ]
+}
