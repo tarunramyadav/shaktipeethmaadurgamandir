@@ -171,6 +171,8 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 
 def netlify(h):
     h = sub(h, "const CAN_DL=false;", "const CAN_DL=true;")
+    ver = "v" + datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).strftime("%Y.%m.%d.%H%M")
+    h = sub(h, "const APP_VER='dev';", f"const APP_VER='{ver}';")
     """Standalone copy for Netlify: social preview tags, favicon, no Claude runtime calls."""
     h = sub(h, "try{ASSETS=await claude.use('assets')}catch(e){}", "")
     desc = "Darshan and aarti timings, festivals, seva, photos and the location of Shaktipeeth Maa Durga Mandir."
