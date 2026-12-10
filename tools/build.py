@@ -290,7 +290,7 @@ def pwa(out):
     shutil.copytree(os.path.join(PWA, "icons"), os.path.join(out, "icons"))
     sc = lambda n, u, i: {"name": n, "short_name": n.split()[0], "url": u, "icons": [{"src": f"icons/sc-{i}.png", "sizes": "96x96", "type": "image/png"}]}
     manifest = {"name": "Shaktipeeth Maa Durga Mandir", "short_name": "Maa Durga Mandir", "id": "./", "start_url": "./?source=app", "scope": "./",
-                "display": "standalone", "orientation": "portrait", "background_color": "#86090f", "theme_color": "#86090f", "lang": "en",
+                "display": "standalone", "orientation": "portrait", "background_color": "#86090f", "theme_color": "#86090f", "lang": "hi",
                 "description": "Darshan and aarti timings, today's panchang, festivals, seva and photos of Shaktipeeth Maa Durga Mandir, Aligarh.",
                 "categories": ["lifestyle", "education"],
                 "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
