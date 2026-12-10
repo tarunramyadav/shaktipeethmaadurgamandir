@@ -483,6 +483,26 @@
      "group": "ganesh",
      "createdAt": 1796894800000
     }
+   },
+   {
+    "id": "g35",
+    "data": {
+     "image": "7446c58e16ee5351a063d7241e2b610d",
+     "caption": "Devi jhanki at the jagran, April 2025",
+     "captionHi": "जागरण में देवी झाँकी, अप्रैल 2025",
+     "group": "navratri",
+     "createdAt": 1796895900000
+    }
+   },
+   {
+    "id": "g36",
+    "data": {
+     "image": "31ad1d045188ddd2974697d7b77b97c6",
+     "caption": "Evening satsang in the mandir courtyard, March 2022",
+     "captionHi": "मंदिर के आँगन में संध्या सत्संग, मार्च 2022",
+     "group": "satsang",
+     "createdAt": 1796895900010
+    }
    }
   ],
   "deities": [

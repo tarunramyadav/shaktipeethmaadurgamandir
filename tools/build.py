@@ -52,6 +52,8 @@ IMAGES = {
     "d2e1d990bd605b7649495b12675b6d18": ("/home/claude/media/temple-upi-qr-tight.jpg", "e3a5e54ec11bc011183cd54a6454631fba03dd138950ce595d0cbd515c1dc5ea"),
     "9fc2aa53d0d040d80d858008cd1a8f32": ("/home/claude/media/temple-upi-qr-clean.jpg", "2888b03d326b725261ffbdfa016503c4579bf1c03735e1fca444298589ef4e38"),
     "d0326d619579621430bea8096c589f82": ("/home/claude/media/g/ganesh-utsav.jpg", "12a03b5b2e41533fef5d014dd4d596104ef420f990892ef1ebf1ab189dedc504"),
+    "7446c58e16ee5351a063d7241e2b610d": ("/home/claude/media/g/navratri-jhanki-2025.jpg", "95efac2a23df69de8004a668f7b2563454f56eeb5c3927f6d36741a58fd3397b"),
+    "31ad1d045188ddd2974697d7b77b97c6": ("/home/claude/media/g/satsang-courtyard-2022.jpg", "a60ca700c4ef84ab6c2e80e6407c24d1fafe8878a9b330ee85fc6779755c3bd9"),
     "88b3d8ece15639499944567f7ca0e709": (f"{M}/a3w/IMG_20220219_110425.jpg", "3194b89fc88105ac1ce2e32c86fbd16fca2d914bbb32d8ce013f01746a5f9226"),
 }
 
