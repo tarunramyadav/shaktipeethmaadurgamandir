@@ -51,6 +51,7 @@ IMAGES = {
     "ba0000cf70c4374ebf1b65c45500ff24": ("/home/claude/media/loops/jagran-night-loop.mp4", "9852e61da72dc7f2fb3e82d2150a5eae78098ab61f142bf40493ad0a9cd20fd2"),
     "d2e1d990bd605b7649495b12675b6d18": ("/home/claude/media/temple-upi-qr-tight.jpg", "e3a5e54ec11bc011183cd54a6454631fba03dd138950ce595d0cbd515c1dc5ea"),
     "9fc2aa53d0d040d80d858008cd1a8f32": ("/home/claude/media/temple-upi-qr-clean.jpg", "2888b03d326b725261ffbdfa016503c4579bf1c03735e1fca444298589ef4e38"),
+    "d0326d619579621430bea8096c589f82": ("/home/claude/media/g/ganesh-utsav.jpg", "12a03b5b2e41533fef5d014dd4d596104ef420f990892ef1ebf1ab189dedc504"),
     "88b3d8ece15639499944567f7ca0e709": (f"{M}/a3w/IMG_20220219_110425.jpg", "3194b89fc88105ac1ce2e32c86fbd16fca2d914bbb32d8ce013f01746a5f9226"),
 }
 

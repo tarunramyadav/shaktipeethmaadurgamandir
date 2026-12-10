@@ -473,6 +473,16 @@
      "createdAt": 1796890000130,
      "video": "ba0000cf70c4374ebf1b65c45500ff24"
     }
+   },
+   {
+    "id": "g34",
+    "data": {
+     "image": "d0326d619579621430bea8096c589f82",
+     "caption": "Ganesh Utsav at the mandir",
+     "captionHi": "मंदिर में गणेश उत्सव",
+     "group": "ganesh",
+     "createdAt": 1796894800000
+    }
    }
   ],
   "deities": [
