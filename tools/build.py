@@ -103,6 +103,7 @@ def key_images(snap):
     ids = set()
     for d in snap["docs"].values():
         ids |= {d.get(k) for k in ("deityImage", "heroImage", "heroImage2", "qrImage", "shringarImage")}
+        ids |= {v for k, v in d.items() if k.startswith("sh_") and not k.endswith("_date") and isinstance(v, str)}
     for r in snap["cols"].get("deities", []):
         ids.add(r["data"].get("image"))
     for r in snap["cols"].get("gallery", []):
@@ -117,6 +118,7 @@ def main():
     used = set()
     for d in snap["docs"].values():
         used |= {d.get(k) for k in ("deityImage", "heroImage", "heroImage2", "qrImage", "shringarImage")}
+        used |= {v for k, v in d.items() if k.startswith("sh_") and not k.endswith("_date") and isinstance(v, str)}
     for rows in snap["cols"].values():
         used |= {r["data"].get(k) for r in rows for k in ("image", "video")}
     used.discard(None); used.discard("")
