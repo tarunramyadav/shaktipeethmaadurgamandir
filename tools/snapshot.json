@@ -96,7 +96,8 @@
      "image": "",
      "time": "",
      "title": "Durga Ashtami and kanya pujan",
-     "titleHi": "दुर्गा अष्टमी एवं कन्या पूजन"
+     "titleHi": "दुर्गा अष्टमी एवं कन्या पूजन",
+     "descHi": "कन्या पूजन एवं हवन, उसके बाद सभी भक्तों के लिए प्रसाद।"
     }
    },
    {
@@ -108,7 +109,9 @@
      "image": "",
      "time": "Kalash sthapana in the morning",
      "title": "Chaitra Navratri",
-     "titleHi": "चैत्र नवरात्रि"
+     "titleHi": "चैत्र नवरात्रि",
+     "descHi": "माँ दुर्गा के नौ रूपों की नौ दिन पूजा, अखंड ज्योति और प्रतिदिन संध्या आरती।",
+     "timeHi": "प्रातः कलश स्थापना"
     }
    },
    {
@@ -120,7 +123,8 @@
      "image": "d8d6dc85b857f72e2fdeeb90d2a1803d",
      "time": "",
      "title": "Diwali deepdaan",
-     "titleHi": "दीपावली दीपदान"
+     "titleHi": "दीपावली दीपदान",
+     "descHi": "दीपावली की रात भक्तों ने पूरे मंदिर में दीये जलाए।"
     }
    },
    {
@@ -132,7 +136,8 @@
      "image": "37e2234565d996c1fc391c8fd18a79c3",
      "time": "",
      "title": "Ram Navami bhandara",
-     "titleHi": "राम नवमी भंडारा"
+     "titleHi": "राम नवमी भंडारा",
+     "descHi": "राम नवमी पर गाँव के लिए प्रसाद बनाकर बाँटा गया।"
     }
    },
    {
@@ -144,7 +149,8 @@
      "image": "",
      "time": "",
      "title": "Ram Navami",
-     "titleHi": "राम नवमी"
+     "titleHi": "राम नवमी",
+     "descHi": "चैत्र नवरात्रि का अंतिम दिन।"
     }
    },
    {
@@ -156,7 +162,8 @@
      "image": "",
      "time": "",
      "title": "Maha Ashtami and kanya pujan",
-     "titleHi": "महा अष्टमी एवं कन्या पूजन"
+     "titleHi": "महा अष्टमी एवं कन्या पूजन",
+     "descHi": "कन्या पूजन, हवन एवं भंडारा।"
     }
    },
    {
@@ -168,7 +175,9 @@
      "image": "",
      "time": "Kalash sthapana in the morning",
      "title": "Sharad Navratri",
-     "titleHi": "शारदीय नवरात्रि"
+     "titleHi": "शारदीय नवरात्रि",
+     "descHi": "मंदिर का सबसे बड़ा उत्सव: प्रतिदिन आरती, जागरण और भजन संध्या।",
+     "timeHi": "प्रातः कलश स्थापना"
     }
    },
    {
@@ -180,7 +189,8 @@
      "image": "",
      "time": "",
      "title": "Vijayadashami (Dussehra)",
-     "titleHi": "विजयादशमी (दशहरा)"
+     "titleHi": "विजयादशमी (दशहरा)",
+     "descHi": "पूजा एवं प्रसाद के साथ नवरात्रि का समापन।"
     }
    }
   ],
@@ -537,6 +547,30 @@
      "name": "Shani Dev",
      "nameHi": "शनि देव",
      "order": 2
+    }
+   }
+  ],
+  "announcements": [
+   {
+    "id": "n1",
+    "data": {
+     "title": "Welcome to the mandir notice board",
+     "titleHi": "मंदिर सूचना पट पर आपका स्वागत है",
+     "body": "Important notices from the mandir committee will appear here: changes in darshan timings, festival programmes and seva information. (Sample notice)",
+     "bodyHi": "मंदिर समिति की महत्वपूर्ण सूचनाएँ यहाँ दी जाएँगी: दर्शन समय में बदलाव, पर्व के कार्यक्रम और सेवा से जुड़ी जानकारी। (नमूना सूचना)",
+     "date": "",
+     "createdAt": 1796897000000
+    }
+   },
+   {
+    "id": "n2",
+    "data": {
+     "title": "Chaitra Navratri 2027",
+     "titleHi": "चैत्र नवरात्रि 2027",
+     "body": "Chaitra Navratri begins on Wednesday, 7 April 2027. The full programme will be shared here soon. (Sample notice)",
+     "bodyHi": "चैत्र नवरात्रि बुधवार, 7 अप्रैल 2027 से आरंभ होगी। पूरा कार्यक्रम जल्द यहाँ साझा किया जाएगा। (नमूना सूचना)",
+     "date": "2027-04-07",
+     "createdAt": 1796897000010
     }
    }
   ]

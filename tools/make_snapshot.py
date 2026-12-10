@@ -2,13 +2,13 @@
 
 tools/db/settings.json   the data object of site/settings (exactly as db_get returned it)
 tools/db/<name>.jsonl    one document per line, as db_list returned them: {"data":{...},"id":"...",...}
-for name in timings, events, sevas, gallery, deities.
+for name in timings, events, sevas, gallery, deities, announcements.
 """
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "db")
-COLS = ["timings", "events", "sevas", "gallery", "deities"]
+COLS = ["timings", "events", "sevas", "gallery", "deities", "announcements"]
 
 
 def main():
