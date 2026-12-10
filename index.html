@@ -600,6 +600,7 @@ const pick=(o,k)=>(lang==='hi'&&o[k+'Hi'])?o[k+'Hi']:(o[k]||'');
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const img=id=>id?'img/'+encodeURIComponent(id)+'.jpg':'';
 const thumb=id=>id?'img/t/'+encodeURIComponent(id)+'.jpg':'',vsrc=id=>id?'img/'+encodeURIComponent(id)+'.mp4':'';
+const CAN_DL=true;
 const pad=n=>String(n).padStart(2,'0');
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
@@ -664,7 +665,7 @@ function renderSeva(){const s=st(),L=$('sevaList'),D=$('donateBody');if(!S.sevas
  H3.textContent=t('donate_title');
  const okVpa=/^[\w.\-]+@[\w.\-]+$/.test(upi),lp=new URLSearchParams((/^upi:\/\/pay\?/i.test(s.upiLink||'')?s.upiLink:'').split('?')[1]||''),mc=(lp.get('mc')||'').replace(/\D/g,'');
  const pay=a=>okVpa?`upi://pay?pa=${upi}&pn=${encodeURIComponent(lp.get('pn')||s.payeeName||s.name)}${mc?'&mc='+mc:''}&tn=${encodeURIComponent('Mandir daan')}${a?'&am='+a+'.00':''}&cu=INR`:link;
- const isJpg=/\.jpe?g$/i.test(img(s.qrImage||'')),dl=s.qrImage?`<a class="btn" href="${esc(img(s.qrImage))}" download="Maa-Durga-Mandir-UPI-QR.${isJpg?'jpg':'png'}">${esc(t('qr_save'))}</a>`:'';
+ const isJpg=/\.jpe?g$/i.test(img(s.qrImage||'')),dl=s.qrImage&&CAN_DL?`<a class="btn" href="${esc(img(s.qrImage))}" download="Maa-Durga-Mandir-UPI-QR.${isJpg?'jpg':'png'}">${esc(t('qr_save'))}</a>`:'';
  D.innerHTML=`<p class="dbless">${esc(t('d_bless'))}</p><p class="dsub">${esc(t('d_sub'))}</p>
  <div class="qrwrap"><span class="qom" aria-hidden="true">ॐ</span><div class="qr">${qr}<p class="qscan">${esc(t('scan'))}</p></div></div>
  ${upi?`<div class="upirow"><span class="upi">${esc(upi)}</span><button class="cbtn" type="button" id="copyUpi">${esc(t('copy_s'))}</button></div>`:''}
