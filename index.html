@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shaktipeeth Maa Durga Mandir</title>
-<meta name="claude:search" content="Official-style website for a Maa Durga temple in Aligarh, in Hindi and English: masthead with emblem, scrolling notice strip, photo slideshow with today's tithi and next aarti, service tiles, darshan timings, daily panchang, deities, festivals, seva and donation, gallery, history with an illustrated temple, directions and a full footer. Editors get an admin panel to manage content.">
+<meta name="claude:search" content="A bilingual Hindi and English website for a village Maa Durga temple, with darshan and aarti timings, a daily panchang, upcoming festivals, seva booking, UPI donation QR, photo gallery, history and directions. Editors get a built-in admin panel to add events, timings, sevas and photos. Sindoor red and marigold design with an illustrated stone temple at dusk, with a leaf-and-marigold bandhanwar, whose open door shows the temple's own photos, a framed rotating photo gallery and arched deity cards, like a mandir notice board.">
 <meta name="description" content="Darshan and aarti timings, festivals, seva, photos and the location of Shaktipeeth Maa Durga Mandir.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shaktipeeth Maa Durga Mandir | शक्तिपीठ माँ दुर्गा मंदिर">
@@ -28,12 +28,11 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#170708);--ink:light-dark(#3a0a0c,#fbeee4);--soft:light-dark(#7a4a40,#d6b8a8);--red:light-dark(#b0141c,#c81e26);--redd:light-dark(#86090f,#7d0a10);--mari:#f2a516;--marl:light-dark(#fff1d2,#2a1408);--card:light-dark(#ffffff,#241012);--line:light-dark(#f0d9c4,#3e1e1a);--wash:light-dark(#fff8ee,#1f0b0c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px;scroll-behavior:smooth}
+html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Mukta",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Yatra One","Mukta",serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,4vw,44px)}
 h3{font-size:22px}
-.band h2::after{content:"";display:block;width:96px;height:12px;margin-top:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 12'%3E%3Cpath d='M0 6h36M60 6h36' stroke='%23f2a516' stroke-width='2'/%3E%3Ccircle cx='39' cy='6' r='2' fill='%23f2a516'/%3E%3Ccircle cx='57' cy='6' r='2' fill='%23f2a516'/%3E%3Cpath d='M48 0l6 6-6 6-6-6z' fill='%23d1342b'/%3E%3C/svg%3E") no-repeat}
 a{color:inherit}
 img{max-width:100%;display:block}
 .band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
@@ -50,50 +49,25 @@ img{max-width:100%;display:block}
 <body>
 
 <style>
-.util{background:#2a0709;color:#f3d6c6;font-size:14px;display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding:5px max(5vw,16px)}
-.util .jmd{font-family:"Yatra One",serif;color:var(--mari);font-size:16px}
-.util .sp{flex:1}
-.util a{color:#fff;text-decoration:none;white-space:nowrap}
-.util .ut{white-space:nowrap;color:#ffd9a0}
-.tog{min-height:36px;padding:4px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:600 14px "Mukta",sans-serif;cursor:pointer}
-.adminlink{background:var(--mari);color:#3a0a0c!important;border-color:var(--mari);display:inline-flex;align-items:center}
-.mast{display:flex;align-items:center;gap:18px;padding:16px max(5vw,16px);background:var(--bg) radial-gradient(circle at 100% 0,var(--marl),transparent 45%)}
-.seal{flex:none;width:clamp(58px,7vw,84px);height:auto}
-.mname{font-size:clamp(24px,3.2vw,40px);color:var(--red)}
-.mhi{margin:4px 0 0;font:400 clamp(17px,2vw,22px) "Yatra One",serif;color:light-dark(#a35f00,#f2b445)}
-.mloc{margin:2px 0 0;color:var(--soft);font-size:15px}
-.mact{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
-.btn.red{background:var(--red);border-color:var(--red);color:#fff}
-.mainnav{position:sticky;top:0;z-index:20;background:var(--red);box-shadow:0 3px 0 var(--mari)}
-.mainnav .in{display:flex;gap:2px;padding:0 max(5vw,16px);overflow-x:auto;scrollbar-width:none}
-.mainnav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:13px 12px;white-space:nowrap}
-.mainnav a:hover{background:var(--redd)}
-.ticker{display:flex;align-items:stretch;background:var(--marl);border-bottom:1px solid var(--line);font-size:15px}
-.ticker .lbl{flex:none;background:var(--mari);color:#3a0a0c;font-weight:700;padding:8px 16px;display:flex;align-items:center}
-.ticker .rail{flex:1;overflow:hidden;display:flex;align-items:center}
-.ticker .track{display:flex;gap:48px;white-space:nowrap;padding:8px 0 8px 24px;width:max-content;animation:tick 50s linear infinite}
-.ticker .track span{flex:none}
-.ticker .track span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--red);transform:rotate(45deg);margin:0 12px 2px 0}
-.ticker:hover .track{animation-play-state:paused}
-@keyframes tick{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.ticker .rail{overflow-x:auto}}
-@media(max-width:700px){.mast{gap:12px;padding:12px 16px}.mact,.mloc{display:none}}
+.notice{background:var(--mari);color:#3a0a0c;font-weight:600;text-align:center;padding:8px 16px}
+.top{position:sticky;top:0;z-index:20;background:var(--redd);color:#fff;display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Yatra One",serif;font-size:19px;line-height:1.1}
+.brand svg{flex:none}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto;justify-content:flex-end;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;padding:10px 8px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap}
+.nav a:hover{background:rgba(255,255,255,.12)}
+.tog{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:600 15px "Mukta",sans-serif;cursor:pointer}
+.adminlink{background:var(--mari);color:#3a0a0c;border-color:var(--mari)}
+@media(min-width:761px){.top{flex-wrap:nowrap}}
+@media(max-width:760px){.nav{order:3;flex-basis:100%;justify-content:flex-start}}
 </style>
-<div class="util">
-  <span class="jmd" data-i="jai">Jai Mata Di</span>
-  <a id="utilPhone" href="#visit" hidden></a>
-  <span class="sp"></span>
-  <span class="ut" id="utilTithi"></span>
-  <button class="tog" id="langBtn" type="button" aria-label="Switch language">हिंदी</button>
-  <a class="tog adminlink" id="adminBtn" href="#admin" hidden data-i="admin">Admin</a>
-</div>
-<header class="mast">
-  <svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#f2a516"/><circle cx="50" cy="50" r="43.5" fill="none" stroke="#86090f" stroke-width="1.6" stroke-dasharray="2 3"/><circle cx="50" cy="50" r="38" fill="#b0141c"/><g stroke="#f6c453" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 20v58M34 32c0 15 7 20 16 20s16-5 16-20M34 32l-3-6M66 32l3-6M50 20l-4 6h8zM42 78h16"/></g></svg>
-  <div><h1 class="mname" id="heroName">Shaktipeeth Maa Durga Mandir</h1><p class="mhi" id="heroAlt">शक्तिपीठ माँ दुर्गा मंदिर</p><p class="mloc" data-i="loc_line">Rathi Nagar, Aligarh, Uttar Pradesh</p></div>
-  <div class="mact"><a class="btn red" href="#donate" data-i="tile_daan">Donate</a><a class="btn" style="color:var(--red)" href="#seva" data-i="offer_seva">Offer seva</a></div>
-</header>
-<nav class="mainnav" aria-label="Sections"><div class="in">
-    <a href="#top" data-i="nav_home">Home</a>
+<div class="notice" id="notice" hidden></div>
+<header class="top">
+  <a class="brand" href="#top" aria-label="Home">
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f2a516"/><path d="M20 6v28M12 12c0 7 4 9 8 9s8-2 8-9M12 12l-2-3M28 12l2-3M20 6l-2 3h4z" stroke="#86090f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 34h10" stroke="#86090f" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <span id="brandName">Maa Durga Mandir</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
     <a href="#darshan" data-i="nav_darshan">Darshan</a>
     <a href="#panchang" data-i="nav_panchang">Panchang</a>
     <a href="#deities" data-i="nav_deities">Deities</a>
@@ -102,67 +76,111 @@ img{max-width:100%;display:block}
     <a href="#gallery" data-i="nav_gallery">Gallery</a>
     <a href="#about" data-i="nav_about">About</a>
     <a href="#visit" data-i="nav_visit">Visit</a>
-</div></nav>
-<div class="ticker"><span class="lbl" data-i="notices">Notices</span><div class="rail"><div class="track" id="tickTrack"></div></div></div>
+  </nav>
+  <button class="tog" id="langBtn" type="button" aria-label="Switch language">हिंदी</button>
+  <a class="tog adminlink" id="adminBtn" href="#admin" hidden data-i="admin">Admin</a>
+</header>
 
 <main id="site">
 <style>
-.hero2{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);background:#2a0709}
-.slider{position:relative;overflow:hidden;min-height:clamp(320px,40vw,560px);background:#1a0606}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s}
-.slide.on{opacity:1}
-.slide .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(24px) brightness(.45)}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.slide .cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:44px max(4vw,16px) 20px;background:linear-gradient(transparent,rgba(20,3,3,.88));color:#fff;font:400 clamp(19px,2.2vw,28px)/1.2 "Yatra One",serif;padding-right:150px}
-.sdots{position:absolute;right:10px;bottom:12px;display:flex;z-index:2}
-.sdots button{width:26px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
-.sdots button::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid #fff}
-.sdots button[aria-current=true]::before{background:var(--mari);border-color:var(--mari)}
-.sarrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,3,3,.45);color:#fff;font-size:26px;cursor:pointer}
-.today{background:var(--redd);color:#fff;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:12px}
-.today h2{color:var(--mari);font-size:clamp(24px,2.4vw,30px)}
-.tline{margin:0;color:#ffd9c2;font-size:15px}
-.ttithi{font:400 22px/1.2 "Yatra One",serif;margin:0}
-.today .flist{margin:0}
-.today .flist li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff}
-.today .flist li.tmpl{background:var(--mari);color:#3a0a0c;border-color:var(--mari)}
-.today .tag{margin:0;color:#ffeede;font-size:16px}
-.nextc{display:inline-grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;background:rgba(58,10,12,.5);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 16px;justify-self:start;align-self:flex-start}
+.hero{position:relative;color:#fff;overflow:hidden;min-height:clamp(500px,44vw,660px);display:grid;align-items:center;background:#8e0f17}
+.bgscene{position:absolute;inset:0;width:100%;height:100%}
+.stage{position:absolute;right:max(3vw,12px);bottom:3%;height:92%;aspect-ratio:600/560}
+.stage::before{content:"";position:absolute;left:24%;top:-8%;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.8),rgba(246,168,33,.32) 42%,rgba(246,168,33,0) 70%)}
+.stage svg{position:relative;display:block;width:100%;height:100%}
+.htext{position:relative;z-index:1;padding:40px max(5vw,16px);max-width:min(560px,44%)}
+.hi-name{font-family:"Yatra One",serif;font-size:clamp(20px,2.4vw,28px);color:var(--mari);margin:0 0 6px}
+.hero h1{font-size:clamp(34px,4.2vw,56px);color:#fff}
+.tag{font-size:18px;margin:14px 0 18px;max-width:30em;color:#ffeede}
+.nextc{display:inline-grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;background:rgba(58,10,12,.5);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 16px;margin-bottom:18px}
 .nextc .t{grid-row:span 2;font:400 26px "Yatra One",serif;color:var(--mari);white-space:nowrap}
 .nextc .l{font-size:13px;color:#ffd9c2}
 .nextc .n{font-weight:700;font-size:16px}
 .hbtns{display:flex;gap:12px;flex-wrap:wrap}
-.today .btn{color:#fff}.today .btn.fill{color:#3a0a0c}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,122px),1fr));gap:12px;padding:22px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
-.tile{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;padding:16px 8px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
-.tile:hover{border-color:var(--mari);box-shadow:0 6px 16px rgba(120,20,10,.12)}
-.tile .ic{width:54px;height:54px;border-radius:50%;background:var(--marl);display:grid;place-items:center;color:var(--red)}
-.tile svg{width:28px;height:28px}
-@media(max-width:900px){.hero2{grid-template-columns:minmax(0,1fr)}.slide .cap{padding-right:16px;padding-bottom:52px}}
-@media(max-width:520px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:16px 10px}.tile{padding:10px 2px;font-size:13px;border:0;background:none}.tile .ic{width:46px;height:46px}}
+.flag{transform-box:fill-box;transform-origin:0 50%;animation:wave 3.4s ease-in-out infinite}
+@keyframes wave{50%{transform:skewY(4deg) scaleX(.93)}}
+@media(min-width:861px) and (max-width:1099px){#sideShrine{display:none}}
+@media(max-width:860px){.hero{display:flex;flex-direction:column;min-height:0}.htext{max-width:none;padding-bottom:4px}.stage{position:relative;right:auto;bottom:auto;height:auto;width:min(100%,540px);margin:0 auto;flex:none;order:2}}
 </style>
-<section class="hero2" id="top">
-  <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Mandir photos"><div id="slides"></div><button class="sarrow" type="button" id="sPrev" style="left:12px" aria-label="Previous photo">‹</button><button class="sarrow" type="button" id="sNext" style="right:12px" aria-label="Next photo">›</button><div class="sdots" id="sDots"></div></div>
-  <aside class="today">
-    <h2 data-i="today_at">Today at the mandir</h2>
-    <p class="tline" id="todayDate"></p>
-    <p class="ttithi" id="todayTithi"></p>
-    <div class="nextc" id="nextc" hidden><span class="t" id="nextT"></span><span class="l" data-i="next_aarti">Next aarti</span><span class="n" id="nextN"></span></div>
-    <ul class="flist" id="todayFest"></ul>
+<section class="hero" id="top">
+  <svg class="bgscene" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7e0d16"/><stop offset=".55" stop-color="#c0331c"/><stop offset=".85" stop-color="#ec8a3c"/></linearGradient></defs>
+    <rect width="1200" height="600" fill="url(#dusk)"/>
+    <path d="M0 450Q160 405 330 438T650 424T960 418T1200 408V600H0Z" fill="#a9391f" opacity=".55"/>
+    <path d="M0 478q20-16 40-4q16-14 34-2q22-18 44-2q18-12 36 0q24-16 46 0q20-12 40 2q24-14 46 0q18-10 36 2q22-14 44 0q20-10 40 2q24-16 48 0q18-12 38 0q22-14 44 2q20-12 40 0q24-16 46 0q18-10 36 2q22-16 44 0q20-12 42 0q22-14 44 2q18-12 38 0q24-16 48 0q18-10 36 2q22-14 44 0q20-12 40 2q22-14 46 0q20-12 40 0q22-16 44 2q14-8 28 0V600H0Z" fill="#5c1a10" opacity=".55"/>
+    <path d="M0 502Q300 484 600 496T1200 488V600H0Z" fill="#5e140e"/>
+    <path d="M0 520Q300 506 600 514T1200 508V600H0Z" fill="#4a0f0a"/>
+  </svg>
+  <div class="stage" aria-hidden="true">
+  <svg id="scene" viewBox="590 -30 600 560" preserveAspectRatio="xMidYMax meet">
+    <defs>
+      <linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#f7ead2"/><stop offset=".68" stop-color="#efdcb8"/><stop offset="1" stop-color="#d7b98a"/></linearGradient>
+      <linearGradient id="shL" x1="0" x2="1"><stop offset="0" stop-color="#f8ecd6"/><stop offset="1" stop-color="#efdfc0"/></linearGradient>
+      <linearGradient id="shR" x1="0" x2="1"><stop offset="0" stop-color="#e2c79c"/><stop offset="1" stop-color="#c9a674"/></linearGradient>
+      <radialGradient id="inner" cx=".5" cy=".8" r=".75"><stop offset="0" stop-color="#ffcf6b"/><stop offset=".35" stop-color="#9c3a10"/><stop offset="1" stop-color="#240505"/></radialGradient>
+      <linearGradient id="doorShade" x1="0" x2="1"><stop offset="0" stop-color="#240505" stop-opacity=".55"/><stop offset=".15" stop-color="#240505" stop-opacity="0"/><stop offset=".85" stop-color="#240505" stop-opacity="0"/><stop offset="1" stop-color="#240505" stop-opacity=".55"/></linearGradient>
+      <clipPath id="doorClip"><path d="M858 484V352A62 62 0 0 1 982 352V484Z"/></clipPath>
+      <clipPath id="winClip"><path d="M676 474V420A24 24 0 0 1 724 420V474Z"/></clipPath>
+      <g id="mleaf"><path d="M0 0C4 6 4.5 15 0 22C-4.5 15-4 6 0 0Z"/><path d="M0 1V20" stroke="#2c5416" stroke-width=".7" opacity=".7"/></g>
+      <g id="mg"><circle r="5.6"/><circle cx="-1.8" cy="-1.6" r="3" fill="#ffd25a" opacity=".55"/><circle cx="1.6" cy="1.8" r="2.4" fill="#b8520a" opacity=".35"/></g>
+      <g id="diya"><path d="M-12 0q12 10 24 0z" fill="#7a3416"/><path d="M0 -3q-4-7 0-15q4 8 0 15z" fill="#ffd36b"/></g>
+      <g id="bell"><path d="M0 0V20" stroke="#3a0a0c" stroke-width="1.6"/><path d="M0 19q-9 1-10 16h20q-1-15-10-16z" fill="#c9952a"/><circle cy="37" r="2.4" fill="#8a5a14"/></g>
+    </defs>
+    <!-- trees -->
+    <g transform="translate(1128 500)"><path d="M-5 0V-112h10V0z" fill="#3b2412"/><path d="M0-76l-22-26M2-90l20-22" stroke="#3b2412" stroke-width="5" stroke-linecap="round"/><circle cx="-26" cy="-132" r="34" fill="#2e4f22"/><circle cx="8" cy="-158" r="42" fill="#3a6229"/><circle cx="30" cy="-118" r="30" fill="#2e4f22"/><circle cx="-4" cy="-112" r="26" fill="#365c26"/></g>
+    <!-- side shrine -->
+    <g id="sideShrine" transform="translate(0 33)">
+      <g transform="translate(624 500)"><circle cx="0" cy="-16" r="20" fill="#2e4f22"/><circle cx="18" cy="-10" r="14" fill="#3a6229"/></g>
+      <rect x="699" y="250" width="3" height="66" fill="#4a1408"/>
+      <path class="flag" d="M702 252q30 3 56 14q-27 5-56 18z" fill="#f07d1a"/>
+      <path d="M650 382Q654 342 690 320H710Q746 342 750 382Z" fill="url(#shL)"/><path d="M700 320H710Q746 342 750 382H700Z" fill="#e2c79c"/>
+      <ellipse cx="700" cy="318" rx="16" ry="5" fill="#e9d4ab"/><circle cx="700" cy="310" r="5" fill="#d9a12a"/>
+      <rect x="646" y="380" width="108" height="104" fill="url(#wall)"/>
+      <path d="M670 480V420A30 30 0 0 1 730 420V480Z" fill="#8e1a14"/>
+      <path d="M676 474V420A24 24 0 0 1 724 420V474Z" fill="url(#inner)"/>
+      <image id="wImg" clip-path="url(#winClip)" x="676" y="396" width="48" height="78" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="640" y="482" width="120" height="10" fill="#c4ad86"/>
+      <use href="#diya" x="660" y="491"/><use href="#diya" x="740" y="491"/>
+    </g>
+    <!-- main temple: shikhara -->
+    <path d="M806 246C810 160 860 100 898 70H920V246Z" fill="url(#shL)"/>
+    <path d="M920 70H942C980 100 1030 160 1034 246H920Z" fill="url(#shR)"/>
+    <g stroke="#c99b62" stroke-width="2.5" opacity=".55"><path d="M810 222H1030M816 196H1024M826 170H1014M842 144H998M862 118H978M882 94H958"/></g>
+    <path d="M798 246C798 200 816 170 836 150C847 176 856 210 856 246Z" fill="#f2e2c4"/><path d="M1042 246C1042 200 1024 170 1004 150C993 176 984 210 984 246Z" fill="#d6b788"/><ellipse cx="836" cy="150" rx="9" ry="3" fill="#e3c99c"/><ellipse cx="1004" cy="150" rx="9" ry="3" fill="#d2b07c"/>
+    <ellipse cx="920" cy="68" rx="34" ry="10" fill="#e3c99c"/><ellipse cx="920" cy="63" rx="28" ry="5" fill="#f6e8c8"/>
+    <g stroke="#c99b62" stroke-width="2" opacity=".7"><path d="M896 62v12M908 60v14M920 59v15M932 60v14M944 62v12"/></g>
+    <path d="M908 58C903 42 937 42 932 58Z" fill="#d9a12a"/><rect x="915" y="34" width="10" height="9" fill="#c48a1c"/><circle cx="920" cy="30" r="6" fill="#e8b33a"/>
+    <rect x="918" y="-22" width="3" height="54" fill="#4a1408"/>
+    <path class="flag" d="M921 -20q36 4 66 17q-32 6-66 22z" fill="#f07d1a"/>
+    <!-- cornice and walls -->
+    <rect x="792" y="262" width="256" height="222" fill="url(#wall)"/>
+    <path d="M776 246H1064L1052 264H788Z" fill="#a9512a"/>
+    <g fill="#e0a63a"><circle cx="806" cy="255" r="3"/><circle cx="846" cy="255" r="3"/><circle cx="886" cy="255" r="3"/><circle cx="926" cy="255" r="3"/><circle cx="966" cy="255" r="3"/><circle cx="1006" cy="255" r="3"/><circle cx="1040" cy="255" r="3"/></g>
+    <rect x="806" y="282" width="24" height="188" fill="#f3e4c6"/><rect x="1010" y="282" width="24" height="188" fill="#d9bc8e"/>
+    <rect x="802" y="274" width="32" height="10" fill="#d2b07c"/><rect x="1006" y="274" width="32" height="10" fill="#c29e68"/>
+    <rect x="786" y="470" width="268" height="14" fill="#e2cfa9"/>
+    <!-- door with the real darshan photo -->
+    <path d="M848 484V352A72 72 0 0 1 992 352V484Z" fill="#8e1a14"/>
+    <path d="M853 484V352A67 67 0 0 1 987 352V484" fill="none" stroke="#e0a63a" stroke-width="4"/>
+    <path d="M858 484V352A62 62 0 0 1 982 352V484Z" fill="url(#inner)"/>
+    <image id="dImg" clip-path="url(#doorClip)" x="858" y="290" width="124" height="194" preserveAspectRatio="xMidYMin slice"/>
+    <path d="M858 484V352A62 62 0 0 1 982 352V484Z" fill="url(#doorShade)"/>
+    <use href="#bell" x="872" y="306"/><use href="#bell" x="968" y="306"/>
+    <path id="doorToranP" d="M850 298Q920 322 990 298" fill="none"/>
+    <g id="doorToran"></g>
+    <!-- steps -->
+    <rect x="770" y="484" width="300" height="12" fill="#d8c4a0"/><rect x="750" y="496" width="340" height="13" fill="#c4ad86"/><rect x="728" y="509" width="384" height="16" fill="#ab9370"/>
+    <use href="#diya" x="790" y="495"/><use href="#diya" x="1050" y="495"/><use href="#diya" x="756" y="508"/><use href="#diya" x="1084" y="508"/>
+  </svg>
+  </div>
+  <div class="htext">
+    <p class="hi-name" id="heroAlt">शक्तिपीठ माँ दुर्गा मंदिर</p>
+    <h1 id="heroName">Shaktipeeth Maa Durga Mandir</h1>
     <p class="tag" id="heroTag"></p>
-    <div class="hbtns"><a class="btn fill" href="#darshan" data-i="see_timings">Darshan timings</a><a class="btn" href="#panchang" data-i="nav_panchang">Panchang</a></div>
-  </aside>
+    <div class="nextc" id="nextc" hidden><span class="t" id="nextT"></span><span class="l" data-i="next_aarti">Next aarti</span><span class="n" id="nextN"></span></div>
+    <div class="hbtns"><a class="btn fill" href="#darshan" data-i="see_timings">Darshan timings</a><a class="btn" href="#seva" data-i="offer_seva">Offer seva</a></div>
+  </div>
 </section>
-<nav class="tiles" aria-label="Services">
-  <a class="tile" href="#darshan"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span data-i="nav_darshan">Darshan</span></a>
-  <a class="tile" href="#panchang"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><span data-i="nav_panchang">Panchang</span></a>
-  <a class="tile" href="#deities"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-4 0-8-2-9-6 3 0 6 1 9 4 3-3 6-4 9-4-1 4-5 6-9 6z"/><path d="M12 18c-2-2-3-5-3-8 1-2 2-4 3-6 1 2 2 4 3 6 0 3-1 6-3 8z"/></svg></span><span data-i="nav_deities">Deities</span></a>
-  <a class="tile" href="#festivals"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h18c-1 4-5 6-9 6s-8-2-9-6z"/><path d="M12 11c-1.5-1.5-1.5-3.5 0-6 1.5 2.5 1.5 4.5 0 6z"/></svg></span><span data-i="nav_events">Festivals</span></a>
-  <a class="tile" href="#seva"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0M12 3v2"/></svg></span><span data-i="tile_seva">Seva booking</span></a>
-  <a class="tile" href="#donate"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M9 9V6h6v3"/><path d="M12 17c-2-1.5-3-2.5-3-4a1.5 1.5 0 0 1 3-.5 1.5 1.5 0 0 1 3 .5c0 1.5-1 2.5-3 4z"/></svg></span><span data-i="tile_daan">Donate</span></a>
-  <a class="tile" href="#gallery"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg></span><span data-i="nav_gallery">Gallery</span></a>
-  <a class="tile" href="#visit"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span data-i="nav_visit">Visit</span></a>
-</nav>
 
 <style>
 .dgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
@@ -291,7 +309,7 @@ details.past summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     <p class="muted" data-i="seva_sub">Choose a seva and send your request. The pujari will confirm the date with you.</p>
     <div class="sgrid">
       <div class="sevas" id="sevaList"><p data-i="loading">Loading…</p></div>
-      <aside class="donate" id="donate" tabindex="-1">
+      <aside class="donate" id="donate">
         <h3 data-i="donate_title">Donate by UPI</h3>
         <div id="donateBody"><p data-i="loading">Loading…</p></div>
       </aside>
@@ -335,90 +353,15 @@ details.past summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 <div class="lb" id="lb" hidden><button class="btn" type="button" id="lbClose" data-i="close">Close</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
 
 <style>
-.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--wash)}
-.scard{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:600/560;max-width:620px;width:100%;margin:0 auto;box-shadow:0 18px 40px rgba(90,10,10,.25)}
-.bgscene{position:absolute;inset:0;width:100%;height:100%}
-.stage{position:absolute;inset:0}
-.stage::before{content:"";position:absolute;left:24%;top:-8%;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.8),rgba(246,168,33,.32) 42%,rgba(246,168,33,0) 70%)}
-.stage svg{position:relative;display:block;width:100%;height:100%}
-.flag{transform-box:fill-box;transform-origin:0 50%;animation:wave 3.4s ease-in-out infinite}
-@keyframes wave{50%{transform:skewY(4deg) scaleX(.93)}}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--wash)}
+.frame{border:10px solid var(--mari);border-radius:200px 200px 18px 18px;overflow:hidden;background:var(--red);aspect-ratio:3/4;max-width:400px;width:100%;margin:0 auto;display:grid;place-items:center}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame .om{font:400 120px "Yatra One",serif;color:var(--mari)}
 .atext{white-space:pre-line;max-width:65ch}
-@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}.frame{max-width:280px}}
 </style>
 <section class="band about" id="about">
-  <div class="scard" aria-hidden="true">
-  <svg class="bgscene" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7e0d16"/><stop offset=".55" stop-color="#c0331c"/><stop offset=".85" stop-color="#ec8a3c"/></linearGradient></defs>
-    <rect width="1200" height="600" fill="url(#dusk)"/>
-    <path d="M0 450Q160 405 330 438T650 424T960 418T1200 408V600H0Z" fill="#a9391f" opacity=".55"/>
-    <path d="M0 478q20-16 40-4q16-14 34-2q22-18 44-2q18-12 36 0q24-16 46 0q20-12 40 2q24-14 46 0q18-10 36 2q22-14 44 0q20-10 40 2q24-16 48 0q18-12 38 0q22-14 44 2q20-12 40 0q24-16 46 0q18-10 36 2q22-16 44 0q20-12 42 0q22-14 44 2q18-12 38 0q24-16 48 0q18-10 36 2q22-14 44 0q20-12 40 2q22-14 46 0q20-12 40 0q22-16 44 2q14-8 28 0V600H0Z" fill="#5c1a10" opacity=".55"/>
-    <path d="M0 502Q300 484 600 496T1200 488V600H0Z" fill="#5e140e"/>
-    <path d="M0 520Q300 506 600 514T1200 508V600H0Z" fill="#4a0f0a"/>
-  </svg>
-  <div class="stage" aria-hidden="true">
-  <svg id="scene" viewBox="590 -30 600 560" preserveAspectRatio="xMidYMax meet">
-    <defs>
-      <linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#f7ead2"/><stop offset=".68" stop-color="#efdcb8"/><stop offset="1" stop-color="#d7b98a"/></linearGradient>
-      <linearGradient id="shL" x1="0" x2="1"><stop offset="0" stop-color="#f8ecd6"/><stop offset="1" stop-color="#efdfc0"/></linearGradient>
-      <linearGradient id="shR" x1="0" x2="1"><stop offset="0" stop-color="#e2c79c"/><stop offset="1" stop-color="#c9a674"/></linearGradient>
-      <radialGradient id="inner" cx=".5" cy=".8" r=".75"><stop offset="0" stop-color="#ffcf6b"/><stop offset=".35" stop-color="#9c3a10"/><stop offset="1" stop-color="#240505"/></radialGradient>
-      <linearGradient id="doorShade" x1="0" x2="1"><stop offset="0" stop-color="#240505" stop-opacity=".55"/><stop offset=".15" stop-color="#240505" stop-opacity="0"/><stop offset=".85" stop-color="#240505" stop-opacity="0"/><stop offset="1" stop-color="#240505" stop-opacity=".55"/></linearGradient>
-      <clipPath id="doorClip"><path d="M858 484V352A62 62 0 0 1 982 352V484Z"/></clipPath>
-      <clipPath id="winClip"><path d="M676 474V420A24 24 0 0 1 724 420V474Z"/></clipPath>
-      <g id="mleaf"><path d="M0 0C4 6 4.5 15 0 22C-4.5 15-4 6 0 0Z"/><path d="M0 1V20" stroke="#2c5416" stroke-width=".7" opacity=".7"/></g>
-      <g id="mg"><circle r="5.6"/><circle cx="-1.8" cy="-1.6" r="3" fill="#ffd25a" opacity=".55"/><circle cx="1.6" cy="1.8" r="2.4" fill="#b8520a" opacity=".35"/></g>
-      <g id="diya"><path d="M-12 0q12 10 24 0z" fill="#7a3416"/><path d="M0 -3q-4-7 0-15q4 8 0 15z" fill="#ffd36b"/></g>
-      <g id="bell"><path d="M0 0V20" stroke="#3a0a0c" stroke-width="1.6"/><path d="M0 19q-9 1-10 16h20q-1-15-10-16z" fill="#c9952a"/><circle cy="37" r="2.4" fill="#8a5a14"/></g>
-    </defs>
-    <!-- trees -->
-    <g transform="translate(1128 500)"><path d="M-5 0V-112h10V0z" fill="#3b2412"/><path d="M0-76l-22-26M2-90l20-22" stroke="#3b2412" stroke-width="5" stroke-linecap="round"/><circle cx="-26" cy="-132" r="34" fill="#2e4f22"/><circle cx="8" cy="-158" r="42" fill="#3a6229"/><circle cx="30" cy="-118" r="30" fill="#2e4f22"/><circle cx="-4" cy="-112" r="26" fill="#365c26"/></g>
-    <!-- side shrine -->
-    <g id="sideShrine" transform="translate(0 33)">
-      <g transform="translate(624 500)"><circle cx="0" cy="-16" r="20" fill="#2e4f22"/><circle cx="18" cy="-10" r="14" fill="#3a6229"/></g>
-      <rect x="699" y="250" width="3" height="66" fill="#4a1408"/>
-      <path class="flag" d="M702 252q30 3 56 14q-27 5-56 18z" fill="#f07d1a"/>
-      <path d="M650 382Q654 342 690 320H710Q746 342 750 382Z" fill="url(#shL)"/><path d="M700 320H710Q746 342 750 382H700Z" fill="#e2c79c"/>
-      <ellipse cx="700" cy="318" rx="16" ry="5" fill="#e9d4ab"/><circle cx="700" cy="310" r="5" fill="#d9a12a"/>
-      <rect x="646" y="380" width="108" height="104" fill="url(#wall)"/>
-      <path d="M670 480V420A30 30 0 0 1 730 420V480Z" fill="#8e1a14"/>
-      <path d="M676 474V420A24 24 0 0 1 724 420V474Z" fill="url(#inner)"/>
-      <image id="wImg" clip-path="url(#winClip)" x="676" y="396" width="48" height="78" preserveAspectRatio="xMidYMid slice"/>
-      <rect x="640" y="482" width="120" height="10" fill="#c4ad86"/>
-      <use href="#diya" x="660" y="491"/><use href="#diya" x="740" y="491"/>
-    </g>
-    <!-- main temple: shikhara -->
-    <path d="M806 246C810 160 860 100 898 70H920V246Z" fill="url(#shL)"/>
-    <path d="M920 70H942C980 100 1030 160 1034 246H920Z" fill="url(#shR)"/>
-    <g stroke="#c99b62" stroke-width="2.5" opacity=".55"><path d="M810 222H1030M816 196H1024M826 170H1014M842 144H998M862 118H978M882 94H958"/></g>
-    <path d="M798 246C798 200 816 170 836 150C847 176 856 210 856 246Z" fill="#f2e2c4"/><path d="M1042 246C1042 200 1024 170 1004 150C993 176 984 210 984 246Z" fill="#d6b788"/><ellipse cx="836" cy="150" rx="9" ry="3" fill="#e3c99c"/><ellipse cx="1004" cy="150" rx="9" ry="3" fill="#d2b07c"/>
-    <ellipse cx="920" cy="68" rx="34" ry="10" fill="#e3c99c"/><ellipse cx="920" cy="63" rx="28" ry="5" fill="#f6e8c8"/>
-    <g stroke="#c99b62" stroke-width="2" opacity=".7"><path d="M896 62v12M908 60v14M920 59v15M932 60v14M944 62v12"/></g>
-    <path d="M908 58C903 42 937 42 932 58Z" fill="#d9a12a"/><rect x="915" y="34" width="10" height="9" fill="#c48a1c"/><circle cx="920" cy="30" r="6" fill="#e8b33a"/>
-    <rect x="918" y="-22" width="3" height="54" fill="#4a1408"/>
-    <path class="flag" d="M921 -20q36 4 66 17q-32 6-66 22z" fill="#f07d1a"/>
-    <!-- cornice and walls -->
-    <rect x="792" y="262" width="256" height="222" fill="url(#wall)"/>
-    <path d="M776 246H1064L1052 264H788Z" fill="#a9512a"/>
-    <g fill="#e0a63a"><circle cx="806" cy="255" r="3"/><circle cx="846" cy="255" r="3"/><circle cx="886" cy="255" r="3"/><circle cx="926" cy="255" r="3"/><circle cx="966" cy="255" r="3"/><circle cx="1006" cy="255" r="3"/><circle cx="1040" cy="255" r="3"/></g>
-    <rect x="806" y="282" width="24" height="188" fill="#f3e4c6"/><rect x="1010" y="282" width="24" height="188" fill="#d9bc8e"/>
-    <rect x="802" y="274" width="32" height="10" fill="#d2b07c"/><rect x="1006" y="274" width="32" height="10" fill="#c29e68"/>
-    <rect x="786" y="470" width="268" height="14" fill="#e2cfa9"/>
-    <!-- door with the real darshan photo -->
-    <path d="M848 484V352A72 72 0 0 1 992 352V484Z" fill="#8e1a14"/>
-    <path d="M853 484V352A67 67 0 0 1 987 352V484" fill="none" stroke="#e0a63a" stroke-width="4"/>
-    <path d="M858 484V352A62 62 0 0 1 982 352V484Z" fill="url(#inner)"/>
-    <image id="dImg" clip-path="url(#doorClip)" x="858" y="290" width="124" height="194" preserveAspectRatio="xMidYMin slice"/>
-    <path d="M858 484V352A62 62 0 0 1 982 352V484Z" fill="url(#doorShade)"/>
-    <use href="#bell" x="872" y="306"/><use href="#bell" x="968" y="306"/>
-    <path id="doorToranP" d="M850 298Q920 322 990 298" fill="none"/>
-    <g id="doorToran"></g>
-    <!-- steps -->
-    <rect x="770" y="484" width="300" height="12" fill="#d8c4a0"/><rect x="750" y="496" width="340" height="13" fill="#c4ad86"/><rect x="728" y="509" width="384" height="16" fill="#ab9370"/>
-    <use href="#diya" x="790" y="495"/><use href="#diya" x="1050" y="495"/><use href="#diya" x="756" y="508"/><use href="#diya" x="1084" y="508"/>
-  </svg>
-  </div>
-  </div>
+  <div class="frame" id="deity"><span class="om">ॐ</span></div>
   <div><h2 data-i="about_title">About the temple</h2><p class="atext" id="aboutText"></p></div>
 </section>
 
@@ -482,37 +425,7 @@ details.past summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 </section>
 <div class="toast" id="toast" hidden role="status"></div>
 
-<style>
-.foot2{background:#2a0709;color:#f3d6c6;font-size:15px}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px;padding:44px max(5vw,16px) 30px;max-width:1300px;margin:0 auto}
-.foot2 h4{font:400 20px "Yatra One",serif;color:var(--mari);margin:0 0 10px}
-.foot2 .fn{font:400 24px/1.15 "Yatra One",serif;color:var(--mari);margin:0 0 8px}
-.foot2 p{margin:0 0 10px}
-.foot2 ul{list-style:none;margin:0;padding:0}
-.foot2 li{padding:3px 0}
-.foot2 a{color:#fff;text-decoration:none}
-.foot2 a:hover{text-decoration:underline}
-.foot2 .ft{white-space:nowrap;color:#ffd9a0}
-.fbar{border-top:1px solid rgba(255,255,255,.12);padding:14px max(5vw,16px);text-align:center;font-size:14px;color:#d8b8a8}
-</style>
-<footer class="foot2">
-  <div class="fgrid">
-    <div><p class="fn" id="footName">Maa Durga Mandir</p><p data-i="foot_about">An old Shaktipeeth of Maa Durga in Rathi Nagar, Aligarh, with shrines of Shani Dev and Hanuman ji.</p><p class="jmd" style="font-family:'Yatra One',serif;color:var(--mari);font-size:18px" data-i="jai">Jai Mata Di</p></div>
-    <div><h4 data-i="quick_links">Quick links</h4><ul>
-        <li><a href="#darshan" data-i="nav_darshan">Darshan</a></li>
-        <li><a href="#panchang" data-i="nav_panchang">Panchang</a></li>
-        <li><a href="#deities" data-i="nav_deities">Deities</a></li>
-        <li><a href="#festivals" data-i="nav_events">Festivals</a></li>
-        <li><a href="#seva" data-i="nav_seva">Seva &amp; daan</a></li>
-        <li><a href="#gallery" data-i="nav_gallery">Gallery</a></li>
-        <li><a href="#about" data-i="nav_about">About</a></li>
-        <li><a href="#visit" data-i="nav_visit">Visit</a></li>
-    </ul></div>
-    <div><h4 data-i="contact">Contact</h4><p id="footContact"></p><p id="footAddr"></p></div>
-    <div><h4 data-i="darshan_title">Darshan &amp; aarti timings</h4><ul id="footTimes"></ul></div>
-  </div>
-  <div class="fbar"><span id="fCopy"></span> <span id="footNote"></span></div>
-</footer>
+<footer class="foot"><span><b id="footName">Maa Durga Mandir</b><br><span data-i="jai">Jai Mata Di</span></span><span id="footContact" class="small"></span><span id="footNote" class="small"></span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
@@ -606,8 +519,8 @@ collection:c=>{const mk=(o,dir)=>({orderBy:(k,d)=>mk(k,d||'asc'),onSnapshot(f){s
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
- en:{nav_darshan:'Darshan',nav_events:'Festivals',nav_seva:'Seva & daan',nav_gallery:'Gallery',nav_about:'About',nav_visit:'Visit',admin:'Admin',next_aarti:'Next aarti',tomorrow:'tomorrow',see_timings:'Darshan timings',offer_seva:'Offer seva',darshan_title:'Darshan & aarti timings',next_fest:'Next festival',days_to:'days to go',today:'Today',events_title:'Festivals & events',past:'Past events',no_events:'No upcoming events yet. Check back soon.',seva_title:'Seva & daan',seva_sub:'Choose a seva and send your request. The pujari will confirm the date with you.',book_wa:'Book on WhatsApp',book_office:'Book at the temple office',donate_title:'Donate by UPI',scan:'Scan with any UPI app',copy:'Copy UPI ID',copied:'UPI ID copied',pay_app:'Pay in UPI app',no_upi:'Donations are accepted at the temple daan-patra.',gallery_title:'Gallery',nav_home:"Home",notices:"Notices",today_at:"Today at the mandir",tile_seva:"Seva booking",tile_daan:"Donate",loc_line:"Rathi Nagar, Aligarh, Uttar Pradesh",quick_links:"Quick links",foot_about:"An old Shaktipeeth of Maa Durga in Rathi Nagar, Aligarh, with shrines of Shani Dev and Hanuman ji.",helpline:"Helpline",pan_title:"Today's Panchang",pan_note:"Calculated for the mandir in Aligarh using the Lahiri ayanamsa. Festival dates follow the New Delhi panchang; local customs may differ by a day.",nav_panchang:"Panchang",p_tithi:"Tithi",p_nak:"Nakshatra",p_yoga:"Yoga",p_sun:"Sunrise / sunset",p_rahu:"Rahu Kaal",p_disha:"Disha Shool",p_panchak:"Panchak",p_nopanchak:"Not today",p_until:"until",p_then:"then",p_fest:"Festivals & vrat",p_nofest:"No major festival or vrat on this day.",p_coming:"Coming up",p_samvat:"Vikram Samvat",p_adhik:"Adhik",p_shukla:"Shukla",p_krishna:"Krishna",p_dishanote:"avoid starting a journey in this direction",p_sank:"Sankranti",p_from:"from",p_to:"to",p_temple:"At the mandir",deities_title:'Deities of the mandir',nav_deities:'Deities',qr_sample:'Sample QR for display only. The temple’s real donation QR will be added soon, so please do not pay using this one.',sample_tag:'SAMPLE',qr_loc:'Scan to open the mandir’s location in Google Maps.',loc_title:'Mandir location',upi_soon:'The UPI donation QR will be added here soon.',no_photos:'Photos will appear here soon.',close:'Close',about_title:'About the temple',visit_title:'Visit the temple',address:'Address',open_map:'Open in Google Maps',contact:'Contact',call:'Call',whatsapp:'WhatsApp',no_contact:'Ask at the temple office or with the pujari ji.',etiquette:'Before you come',etiq_txt:'Please remove footwear at the gate, dress modestly and keep silence inside the garbhagriha. Prasad is offered after every aarti.',loading:'Loading…',offline:'Live updates can’t be reached right now.',signin:'Open this page signed in to see the latest timings and events.',sample:'Sample details shown. The temple committee will update them soon.',jai:'Jai Mata Di',no_times:'Timings will be added soon.',wa_msg:'Jai Mata Di! I would like to book',onwards:'',lang:'हिंदी'},
- hi:{nav_darshan:'दर्शन',nav_events:'पर्व-उत्सव',nav_seva:'सेवा व दान',nav_gallery:'झलकियाँ',nav_about:'इतिहास',nav_visit:'कैसे पहुँचें',admin:'प्रबंधन',next_aarti:'अगली आरती',tomorrow:'कल',see_timings:'दर्शन समय',offer_seva:'सेवा अर्पित करें',darshan_title:'दर्शन एवं आरती समय',next_fest:'अगला पर्व',days_to:'दिन शेष',today:'आज',events_title:'पर्व एवं आयोजन',past:'पिछले आयोजन',no_events:'अभी कोई आगामी आयोजन नहीं। जल्द देखें।',seva_title:'सेवा एवं दान',seva_sub:'सेवा चुनें और अनुरोध भेजें। पुजारी जी तिथि की पुष्टि करेंगे।',book_wa:'व्हाट्सऐप पर बुक करें',book_office:'मंदिर कार्यालय में बुक करें',donate_title:'UPI से दान करें',scan:'किसी भी UPI ऐप से स्कैन करें',copy:'UPI ID कॉपी करें',copied:'UPI ID कॉपी हो गई',pay_app:'UPI ऐप में भुगतान',no_upi:'दान मंदिर की दान-पेटी में स्वीकार है।',gallery_title:'झलकियाँ',nav_home:"मुख्य पृष्ठ",notices:"सूचनाएँ",today_at:"आज मंदिर में",tile_seva:"सेवा बुकिंग",tile_daan:"दान करें",loc_line:"राठी नगर, अलीगढ़, उत्तर प्रदेश",quick_links:"त्वरित लिंक",foot_about:"राठी नगर, अलीगढ़ स्थित माँ दुर्गा का प्राचीन शक्तिपीठ, जहाँ शनि देव और हनुमान जी के भी मंदिर हैं।",helpline:"हेल्पलाइन",pan_title:"आज का पंचांग",pan_note:"अलीगढ़ स्थित मंदिर के लिए लाहिड़ी अयनांश से गणना। पर्व तिथियाँ नई दिल्ली पंचांग के अनुसार हैं; स्थानीय परंपरा में एक दिन का अंतर हो सकता है।",nav_panchang:"पंचांग",p_tithi:"तिथि",p_nak:"नक्षत्र",p_yoga:"योग",p_sun:"सूर्योदय / सूर्यास्त",p_rahu:"राहु काल",p_disha:"दिशा शूल",p_panchak:"पंचक",p_nopanchak:"आज नहीं",p_until:"तक",p_then:"फिर",p_fest:"पर्व एवं व्रत",p_nofest:"इस दिन कोई प्रमुख पर्व या व्रत नहीं।",p_coming:"आने वाले पर्व",p_samvat:"विक्रम संवत",p_adhik:"अधिक",p_shukla:"शुक्ल",p_krishna:"कृष्ण",p_dishanote:"इस दिशा में यात्रा आरंभ न करें",p_sank:"संक्रांति",p_from:"से",p_to:"तक",p_temple:"मंदिर में",deities_title:'मंदिर के देवी-देवता',nav_deities:'देवी-देवता',qr_sample:'यह केवल नमूना QR है। मंदिर का असली दान QR जल्द जोड़ा जाएगा, कृपया इससे भुगतान न करें।',sample_tag:'नमूना',qr_loc:'स्कैन करके गूगल मैप्स में मंदिर का स्थान खोलें।',loc_title:'मंदिर का स्थान',upi_soon:'UPI दान QR जल्द यहाँ जोड़ा जाएगा।',no_photos:'तस्वीरें जल्द यहाँ दिखेंगी।',close:'बंद करें',about_title:'मंदिर के बारे में',visit_title:'मंदिर कैसे पहुँचें',address:'पता',open_map:'गूगल मैप्स में खोलें',contact:'संपर्क',call:'कॉल करें',whatsapp:'व्हाट्सऐप',no_contact:'मंदिर कार्यालय या पुजारी जी से संपर्क करें।',etiquette:'दर्शन से पहले',etiq_txt:'कृपया द्वार पर जूते-चप्पल उतारें, शालीन वस्त्र पहनें और गर्भगृह में शांति रखें। हर आरती के बाद प्रसाद वितरण होता है।',loading:'लोड हो रहा है…',offline:'अभी ताज़ा जानकारी नहीं मिल पा रही।',signin:'ताज़ा समय और आयोजन देखने के लिए साइन इन करके यह पेज खोलें।',sample:'नमूना जानकारी दिखाई गई है। मंदिर समिति जल्द अपडेट करेगी।',jai:'जय माता दी',no_times:'समय जल्द जोड़े जाएँगे।',wa_msg:'जय माता दी! मैं यह सेवा बुक करना चाहता/चाहती हूँ:',lang:'English'}
+ en:{nav_darshan:'Darshan',nav_events:'Festivals',nav_seva:'Seva & daan',nav_gallery:'Gallery',nav_about:'About',nav_visit:'Visit',admin:'Admin',next_aarti:'Next aarti',tomorrow:'tomorrow',see_timings:'Darshan timings',offer_seva:'Offer seva',darshan_title:'Darshan & aarti timings',next_fest:'Next festival',days_to:'days to go',today:'Today',events_title:'Festivals & events',past:'Past events',no_events:'No upcoming events yet. Check back soon.',seva_title:'Seva & daan',seva_sub:'Choose a seva and send your request. The pujari will confirm the date with you.',book_wa:'Book on WhatsApp',book_office:'Book at the temple office',donate_title:'Donate by UPI',scan:'Scan with any UPI app',copy:'Copy UPI ID',copied:'UPI ID copied',pay_app:'Pay in UPI app',no_upi:'Donations are accepted at the temple daan-patra.',gallery_title:'Gallery',pan_title:"Today's Panchang",pan_note:"Calculated for the mandir in Aligarh using the Lahiri ayanamsa. Festival dates follow the New Delhi panchang; local customs may differ by a day.",nav_panchang:"Panchang",p_tithi:"Tithi",p_nak:"Nakshatra",p_yoga:"Yoga",p_sun:"Sunrise / sunset",p_rahu:"Rahu Kaal",p_disha:"Disha Shool",p_panchak:"Panchak",p_nopanchak:"Not today",p_until:"until",p_then:"then",p_fest:"Festivals & vrat",p_nofest:"No major festival or vrat on this day.",p_coming:"Coming up",p_samvat:"Vikram Samvat",p_adhik:"Adhik",p_shukla:"Shukla",p_krishna:"Krishna",p_dishanote:"avoid starting a journey in this direction",p_sank:"Sankranti",p_from:"from",p_to:"to",p_temple:"At the mandir",deities_title:'Deities of the mandir',nav_deities:'Deities',qr_sample:'Sample QR for display only. The temple’s real donation QR will be added soon, so please do not pay using this one.',sample_tag:'SAMPLE',qr_loc:'Scan to open the mandir’s location in Google Maps.',loc_title:'Mandir location',upi_soon:'The UPI donation QR will be added here soon.',no_photos:'Photos will appear here soon.',close:'Close',about_title:'About the temple',visit_title:'Visit the temple',address:'Address',open_map:'Open in Google Maps',contact:'Contact',call:'Call',whatsapp:'WhatsApp',no_contact:'Ask at the temple office or with the pujari ji.',etiquette:'Before you come',etiq_txt:'Please remove footwear at the gate, dress modestly and keep silence inside the garbhagriha. Prasad is offered after every aarti.',loading:'Loading…',offline:'Live updates can’t be reached right now.',signin:'Open this page signed in to see the latest timings and events.',sample:'Sample details shown. The temple committee will update them soon.',jai:'Jai Mata Di',no_times:'Timings will be added soon.',wa_msg:'Jai Mata Di! I would like to book',onwards:'',lang:'हिंदी'},
+ hi:{nav_darshan:'दर्शन',nav_events:'पर्व-उत्सव',nav_seva:'सेवा व दान',nav_gallery:'झलकियाँ',nav_about:'इतिहास',nav_visit:'कैसे पहुँचें',admin:'प्रबंधन',next_aarti:'अगली आरती',tomorrow:'कल',see_timings:'दर्शन समय',offer_seva:'सेवा अर्पित करें',darshan_title:'दर्शन एवं आरती समय',next_fest:'अगला पर्व',days_to:'दिन शेष',today:'आज',events_title:'पर्व एवं आयोजन',past:'पिछले आयोजन',no_events:'अभी कोई आगामी आयोजन नहीं। जल्द देखें।',seva_title:'सेवा एवं दान',seva_sub:'सेवा चुनें और अनुरोध भेजें। पुजारी जी तिथि की पुष्टि करेंगे।',book_wa:'व्हाट्सऐप पर बुक करें',book_office:'मंदिर कार्यालय में बुक करें',donate_title:'UPI से दान करें',scan:'किसी भी UPI ऐप से स्कैन करें',copy:'UPI ID कॉपी करें',copied:'UPI ID कॉपी हो गई',pay_app:'UPI ऐप में भुगतान',no_upi:'दान मंदिर की दान-पेटी में स्वीकार है।',gallery_title:'झलकियाँ',pan_title:"आज का पंचांग",pan_note:"अलीगढ़ स्थित मंदिर के लिए लाहिड़ी अयनांश से गणना। पर्व तिथियाँ नई दिल्ली पंचांग के अनुसार हैं; स्थानीय परंपरा में एक दिन का अंतर हो सकता है।",nav_panchang:"पंचांग",p_tithi:"तिथि",p_nak:"नक्षत्र",p_yoga:"योग",p_sun:"सूर्योदय / सूर्यास्त",p_rahu:"राहु काल",p_disha:"दिशा शूल",p_panchak:"पंचक",p_nopanchak:"आज नहीं",p_until:"तक",p_then:"फिर",p_fest:"पर्व एवं व्रत",p_nofest:"इस दिन कोई प्रमुख पर्व या व्रत नहीं।",p_coming:"आने वाले पर्व",p_samvat:"विक्रम संवत",p_adhik:"अधिक",p_shukla:"शुक्ल",p_krishna:"कृष्ण",p_dishanote:"इस दिशा में यात्रा आरंभ न करें",p_sank:"संक्रांति",p_from:"से",p_to:"तक",p_temple:"मंदिर में",deities_title:'मंदिर के देवी-देवता',nav_deities:'देवी-देवता',qr_sample:'यह केवल नमूना QR है। मंदिर का असली दान QR जल्द जोड़ा जाएगा, कृपया इससे भुगतान न करें।',sample_tag:'नमूना',qr_loc:'स्कैन करके गूगल मैप्स में मंदिर का स्थान खोलें।',loc_title:'मंदिर का स्थान',upi_soon:'UPI दान QR जल्द यहाँ जोड़ा जाएगा।',no_photos:'तस्वीरें जल्द यहाँ दिखेंगी।',close:'बंद करें',about_title:'मंदिर के बारे में',visit_title:'मंदिर कैसे पहुँचें',address:'पता',open_map:'गूगल मैप्स में खोलें',contact:'संपर्क',call:'कॉल करें',whatsapp:'व्हाट्सऐप',no_contact:'मंदिर कार्यालय या पुजारी जी से संपर्क करें।',etiquette:'दर्शन से पहले',etiq_txt:'कृपया द्वार पर जूते-चप्पल उतारें, शालीन वस्त्र पहनें और गर्भगृह में शांति रखें। हर आरती के बाद प्रसाद वितरण होता है।',loading:'लोड हो रहा है…',offline:'अभी ताज़ा जानकारी नहीं मिल पा रही।',signin:'ताज़ा समय और आयोजन देखने के लिए साइन इन करके यह पेज खोलें।',sample:'नमूना जानकारी दिखाई गई है। मंदिर समिति जल्द अपडेट करेगी।',jai:'जय माता दी',no_times:'समय जल्द जोड़े जाएँगे।',wa_msg:'जय माता दी! मैं यह सेवा बुक करना चाहता/चाहती हूँ:',lang:'English'}
 };
 let lang='en';try{lang=localStorage.getItem('mdm-lang')||'en'}catch(e){}
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
@@ -636,20 +549,19 @@ function applyLang(){document.documentElement.lang=lang==='hi'?'hi':'en';documen
 function stateMsg(){return S.dbState==='none'?t('signin'):S.dbState==='slow'?t('offline'):t('loading')}
 
 function renderHead(){const s=st();const main=lang==='hi'?(s.nameHi||s.name):s.name,alt=lang==='hi'?s.name:(s.nameHi||'');
- $('heroName').textContent=main;$('heroAlt').textContent=alt;$('heroAlt').hidden=!alt;$('footName').textContent=main;document.title=s.name;
- $('heroTag').textContent=pick(s,'tagline');
+ $('heroName').textContent=main;$('heroAlt').textContent=alt;$('heroAlt').hidden=!alt;$('brandName').textContent=main;$('footName').textContent=main;document.title=s.name;
+ $('heroTag').textContent=pick(s,'tagline');$('notice').textContent=pick(s,'notice');$('notice').hidden=!s.notice;
  $('aboutText').textContent=pick(s,'about');$('addr').textContent=pick(s,'address');
  const mu=safeUrl(s.mapsUrl);$('mapBtn').hidden=!mu;if(mu)$('mapBtn').href=mu;
  {const h1=s.heroImage||s.deityImage,h2=s.heroImage2,dI=$('dImg'),wI=$('wImg');const u1=h1?img(h1):'',u2=h2?img(h2):'';if(dI.getAttribute('href')!==u1){u1?dI.setAttribute('href',u1):dI.removeAttribute('href')}if(wI.getAttribute('href')!==u2){u2?wI.setAttribute('href',u2):wI.removeAttribute('href')}}
+ $('deity').innerHTML=s.deityImage?`<img src="${esc(img(s.deityImage))}" alt="Maa Durga">`:'<span class="om">ॐ</span>';
  const ph=(s.phone||'').trim(),wa=(s.whatsapp||'').replace(/\D/g,'');
- {const U=$('utilPhone');U.hidden=!ph;if(ph){U.textContent=t('helpline')+': '+ph;U.href='tel:'+ph.replace(/[^\d+]/g,'')}}
- $('footAddr').textContent=pick(s,'address');$('fCopy').textContent='© '+new Date().getFullYear()+' '+main+'.';
  {const cn=pick(s,'contactName'),cr=pick(s,'contactRole');const parts=[];if(cn)parts.push(`<b>${esc(cn)}</b>`+(cr?`<br>${esc(cr)}`:''));if(ph)parts.push(`<span style="white-space:nowrap">${esc(ph)}</span>`);if(s.email)parts.push(esc(s.email));$('contactTxt').innerHTML=parts.join('<br>')||esc(t('no_contact'));$('footContact').innerHTML=[cn?esc(cn)+(cr?', '+esc(cr):''):'',ph?`<span style="white-space:nowrap">${esc(ph)}</span>`:''].filter(Boolean).join('<br>')}
  $('contactBtns').innerHTML=(wa?`<a class="btn" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${esc(t('whatsapp'))}</a>`:'')+(ph?`<a class="btn" href="tel:${esc(ph.replace(/[^\d+]/g,''))}">${esc(t('call'))}</a>`:'');
  $('sampleNote').hidden=!s.isSample;$('footNote').textContent=s.isSample?t('sample'):'';
  const d=new Date();$('todayLine').textContent=t('today')+': '+d.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
 
-function renderTimes(){const L=$('timesList');{const FT=$('footTimes');FT.innerHTML=(S.timings||[]).map(x=>`<li><span class="ft">${esc(fmtT(x.time))}</span> · ${esc(pick(x,'label'))}</li>`).join('')}if(!S.timings){L.innerHTML=`<li><span></span><span class="muted">${esc(stateMsg())}</span></li>`;$('nextc').hidden=true;return}
+function renderTimes(){const L=$('timesList');if(!S.timings){L.innerHTML=`<li><span></span><span class="muted">${esc(stateMsg())}</span></li>`;$('nextc').hidden=true;return}
  if(!S.timings.length){L.innerHTML=`<li><span></span><span class="muted">${esc(t('no_times'))}</span></li>`;$('nextc').hidden=true;return}
  const now=new Date(),hm=pad(now.getHours())+':'+pad(now.getMinutes());const tt=S.timings.filter(x=>/^\d{2}:\d{2}$/.test(x.time||''));
  let nx=tt.find(x=>x.time>hm),tm=false;if(!nx&&tt.length){nx=tt[0];tm=true}
@@ -737,48 +649,23 @@ function renderPanchang(){const C=$('pCard'),F=$('fCard');if(!C)return;const key
   [t('p_disha'),`${esc(nm(PN.disha[P.wd]))} <span class="muted small">(${esc(t('p_dishanote'))})</span>`],
   [t('p_panchak'),P.pk?`${esc(t('p_from'))==='से'?'':esc(t('p_from'))+' '}${esc(pT(P.pk.from,pDay))}${lang==='hi'?' से ':' '+esc(t('p_to'))+' '}${esc(pT(P.pk.to,pDay))}${lang==='hi'?' तक':''}`:esc(t('p_nopanchak')),!!P.pk]];
  C.innerHTML=`<div class="phead">${moonSvg(P.el)}<div><p class="pdate">${esc(dObj.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}))}</p><h3 class="ptithi">${esc(paksha+' '+tn)}</h3><p class="pmonth">${esc((P.adhik&&P.ti<15?t('p_adhik')+' ':'')+nm(PN.month[P.mo]))} · ${esc(t('p_samvat'))} ${P.vs}</p></div></div><dl class="prows">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd class="${r[2]?'warn':''}">${r[1]}</dd>`).join('')}</dl>`;
-
- const chips=dayFests(pDay,P).map(x=>`<li${x.tm?' class="tmpl"':''}>${esc(x.tm?t('p_temple')+': '+x.txt:x.txt)}</li>`).join('');
+ // festivals
+ const list=(FEST[pDay]||[]).slice(),has=w=>list.some(x=>x.includes(w)),near=w=>[-1,0,1].some(k=>(FEST[addDay(pDay,k)]||[]).some(x=>x.includes(w)));
+ const comp=[];if((P.ti===10||P.ti===25)&&!near('Ekadashi'))comp.push(nm(PN.tithi[10]));if(P.ti===14&&!near('Purnima'))comp.push(nm(PN.tithi[14]));if(P.ti===29&&!near('Amavasya'))comp.push(nm(PN.tithi[15]));
+ if(P.ti===7&&!has('Ashtami'))comp.push(lang==='hi'?'मासिक दुर्गाष्टमी':'Masik Durgashtami');
+ if(P.sank&&!has('Sankranti'))comp.push(lang==='hi'?`${nm(PN.rashi[P.sank.r])} ${t('p_sank')} (${pT(P.sank.at,pDay)})`:`${nm(PN.rashi[P.sank.r])} ${t('p_sank')} (${pT(P.sank.at,pDay)})`);
+ const tev=(S.events||[]).filter(e=>e.date<=pDay&&(e.endDate||e.date)>=pDay).map(e=>pick(e,'title'));
+ const chips=[...tev.map(x=>`<li class="tmpl">${esc(t('p_temple'))}: ${esc(x)}</li>`),...list.map(x=>`<li>${esc(x)}</li>`),...comp.map(x=>`<li>${esc(x)}</li>`)].join('');
  const g=GRAHAN.find(x=>x.d>=pDay&&x.d<=addDay(pDay,15));
  const gh=g?`<p class="gnote"><b>${esc(lang==='hi'?g.hi:g.en)}</b> · ${esc(fmtD(g.d,{day:'numeric',month:'short',year:'numeric'}))}<br>${esc(lang==='hi'?g.nhi:g.nen)}</p>`:'';
  const up=[];for(let k=1;k<=120&&up.length<5;k++){const dd=addDay(pDay,k),f=(FEST[dd]||[]),te=(S.events||[]).filter(e=>e.date===dd).map(e=>pick(e,'title'));if(f.length||te.length)up.push([dd,[...te,...f]])}
  F.innerHTML=`<h3>${esc(t('p_fest'))}</h3>${chips?`<ul class="flist">${chips}</ul>`:`<p class="muted">${esc(t('p_nofest'))}</p>`}${gh}${up.length?`<h3>${esc(t('p_coming'))}</h3><ul class="upl">${up.map(([dd,ns])=>`<li><span class="ud">${esc(fmtD(dd,{day:'numeric',month:'short'}))}</span><span>${esc(ns.slice(0,3).join(', '))}</span></li>`).join('')}</ul>`:''}`}
 $('pPrev').onclick=()=>{pDay=addDay(pDay,-1);renderPanchang()};$('pNext').onclick=()=>{pDay=addDay(pDay,1);renderPanchang()};$('pToday').onclick=()=>{pDay=istStr(Date.now());renderPanchang()};
-function dayFests(day,P){const list=(FEST[day]||[]).slice(),has=w=>list.some(x=>x.includes(w)),near=w=>[-1,0,1].some(k=>(FEST[addDay(day,k)]||[]).some(x=>x.includes(w)));
- const out=(S.events||[]).filter(e=>e.date<=day&&(e.endDate||e.date)>=day).map(e=>({txt:pick(e,'title'),tm:1}));list.forEach(x=>out.push({txt:x}));
- if((P.ti===10||P.ti===25)&&!near('Ekadashi'))out.push({txt:nm(PN.tithi[10])});if(P.ti===14&&!near('Purnima'))out.push({txt:nm(PN.tithi[14])});if(P.ti===29&&!near('Amavasya'))out.push({txt:nm(PN.tithi[15])});
- if(P.ti===7&&!has('Ashtami'))out.push({txt:lang==='hi'?'मासिक दुर्गाष्टमी':'Masik Durgashtami'});
- if(P.sank&&!has('Sankranti'))out.push({txt:`${nm(PN.rashi[P.sank.r])} ${t('p_sank')} (${pT(P.sank.at,day)})`});return out}
-let tKey='';
-function renderToday(){const day=istStr(Date.now()),s=st(),k=[day,lang,(S.events||[]).length,s.notice,s.isSample].join('|');if(k===tKey)return;tKey=k;
- let P;try{P=dayPanchang(day)}catch(e){return}
- const [y,m,d]=ymd(day),paksha=P.ti<15?t('p_shukla'):t('p_krishna'),tn=nm(tName(P.ti)),mon=nm(PN.month[P.mo]);
- $('todayDate').textContent=new Date(Date.UTC(y,m-1,d,6)).toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
- $('todayTithi').textContent=`${paksha} ${tn} · ${mon}`;$('utilTithi').textContent=`${t('today')}: ${paksha} ${tn}`;
- const F=dayFests(day,P);$('todayFest').innerHTML=F.map(x=>`<li${x.tm?' class="tmpl"':''}>${esc(x.txt)}</li>`).join('');
- const items=[];if(pick(s,'notice'))items.push(pick(s,'notice'));
- items.push(`${t('today')}: ${paksha} ${tn}, ${mon}`+(F.length?' · '+F.map(x=>x.txt).join(', '):''));
- if(P.pk)items.push(`${t('p_panchak')}: ${pT(P.pk.from,day)} – ${pT(P.pk.to,day)}`);
- const g=GRAHAN.find(x=>x.d>=day&&x.d<=addDay(day,15));if(g)items.push(`${lang==='hi'?g.hi:g.en} · ${fmtD(g.d,{day:'numeric',month:'short'})} · ${lang==='hi'?g.nhi:g.nen}`);
- for(let i=1;i<=90;i++){const dd=addDay(day,i),f=[...(S.events||[]).filter(e=>e.date===dd).map(e=>pick(e,'title')),...(FEST[dd]||[])];if(f.length){items.push(`${t('next_fest')}: ${f.slice(0,2).join(', ')} · ${fmtD(dd,{day:'numeric',month:'short'})}`);break}}
- if(s.isSample)items.push(t('sample'));
- const row=items.map(x=>`<span>${esc(x)}</span>`).join('');$('tickTrack').innerHTML=row+row}
-let si=0,sTimer=null,sKey='',sHold=false;
-function slidesData(){const s=st(),a=[],h1=s.heroImage||s.deityImage;if(h1)a.push({img:h1,cap:lang==='hi'?'माँ दुर्गा के दर्शन':'Darshan of Maa Durga'});(S.gallery||[]).slice(0,6).forEach(g=>{if(g.image&&g.image!==h1)a.push({img:g.image,cap:g.caption||''})});return a}
-function sGo(i){const sl=[...document.querySelectorAll('#slides .slide')];if(!sl.length)return;si=((i%sl.length)+sl.length)%sl.length;sl.forEach((e,k)=>{e.classList.toggle('on',k===si);e.setAttribute('aria-hidden',k!==si)});document.querySelectorAll('#sDots button').forEach((b,k)=>b.setAttribute('aria-current',k===si));
- clearInterval(sTimer);if(sl.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)sTimer=setInterval(()=>{if(!sHold&&!document.hidden&&$('lb').hidden)sGo(si+1)},5500)}
-function renderSlider(){const a=slidesData(),k=lang+a.map(x=>x.img+x.cap).join('|');if(k===sKey)return;sKey=k;const W=$('slides');
- $('sPrev').hidden=$('sNext').hidden=a.length<2;if(!a.length){W.innerHTML='';$('sDots').innerHTML='';return}
- W.innerHTML=a.map((x,i)=>{const u=esc(img(x.img));return `<div class="slide" aria-hidden="true"><div class="bg" style="background-image:url(&quot;${u}&quot;)"></div><img src="${u}" alt="${esc(x.cap)}"${i?' loading="lazy"':''}>${x.cap?`<p class="cap">${esc(x.cap)}</p>`:''}</div>`}).join('');
- $('sDots').innerHTML=a.length>1?a.map((x,i)=>`<button type="button" data-s="${i}" aria-label="Photo ${i+1}"></button>`).join(''):'';sGo(si)}
-$('sPrev').onclick=()=>sGo(si-1);$('sNext').onclick=()=>sGo(si+1);$('sDots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)sGo(+b.dataset.s)});
-['mouseenter','focusin'].forEach(ev=>$('slider').addEventListener(ev,()=>sHold=true));['mouseleave','focusout'].forEach(ev=>$('slider').addEventListener(ev,()=>sHold=false));
-{let x0=null;$('slider').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('slider').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)sGo(si+(dx<0?1:-1));x0=null})}
 function renderDeities(){const D=S.deities;$('deities').hidden=!(D&&D.length);if(!D||!D.length)return;
  $('dgr').innerHTML=D.map(d=>{const nm=pick(d,'name'),alt=lang==='hi'?d.name:(d.nameHi||'');return `<article class="dcard"><div class="arch">${d.image?`<img src="${esc(img(d.image))}" alt="${esc(nm)}" loading="lazy">`:''}</div><h3>${esc(nm)}</h3>${alt&&alt!==nm?`<p class="hn">${esc(alt)}</p>`:''}${pick(d,'desc')?`<p>${esc(pick(d,'desc'))}</p>`:''}</article>`}).join('')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').hidden=true});
 
-function renderAll(){renderHead();renderSlider();renderToday();renderTimes();renderPanchang();renderDeities();renderEvents();renderSeva();renderGallery();if(S.canEdit)renderAdmin()}
+function renderAll(){renderHead();renderTimes();renderPanchang();renderDeities();renderEvents();renderSeva();renderGallery();if(S.canEdit)renderAdmin()}
 $('langBtn').onclick=()=>{lang=lang==='hi'?'en':'hi';try{localStorage.setItem('mdm-lang',lang)}catch(e){}applyLang()};
 
 /* ---------- admin ---------- */
