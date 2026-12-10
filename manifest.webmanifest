@@ -1,0 +1,87 @@
+{
+ "name": "Shaktipeeth Maa Durga Mandir",
+ "short_name": "Maa Durga Mandir",
+ "id": "./",
+ "start_url": "./?source=app",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#86090f",
+ "theme_color": "#86090f",
+ "lang": "en",
+ "description": "Darshan and aarti timings, today's panchang, festivals, seva and photos of Shaktipeeth Maa Durga Mandir, Aligarh.",
+ "categories": [
+  "lifestyle",
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Panchang today",
+   "short_name": "Panchang",
+   "url": "./?source=app#panchang",
+   "icons": [
+    {
+     "src": "icons/sc-panchang.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Darshan timings",
+   "short_name": "Darshan",
+   "url": "./?source=app#darshan",
+   "icons": [
+    {
+     "src": "icons/sc-darshan.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Gallery",
+   "short_name": "Gallery",
+   "url": "./?source=app#gallery",
+   "icons": [
+    {
+     "src": "icons/sc-gallery.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Daan and seva",
+   "short_name": "Daan",
+   "url": "./?source=app#seva",
+   "icons": [
+    {
+     "src": "icons/sc-daan.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}
