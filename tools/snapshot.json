@@ -8,8 +8,8 @@
    "addressHi": "शक्तिपीठ माँ दुर्गा मंदिर, राठी नगर, डोरी नगर, अलीगढ़ (202001), उत्तर प्रदेश, भारत",
    "contactName": "Shri Sanjeev Bhardwaj",
    "contactNameHi": "श्री संजीव भारद्वाज",
-   "contactRole": "Chief President",
-   "contactRoleHi": "प्रमुख अध्यक्ष",
+   "contactRole": "President",
+   "contactRoleHi": "अध्यक्ष",
    "deityImage": "da27cfef6f1292f08461b16381cdd4bd",
    "email": "",
    "heroImage": "da27cfef6f1292f08461b16381cdd4bd",
@@ -562,23 +562,12 @@
    {
     "id": "n1",
     "data": {
-     "body": "Important notices from the mandir committee will appear here: changes in darshan timings, festival programmes and seva information. (Sample notice)",
-     "bodyHi": "मंदिर समिति की महत्वपूर्ण सूचनाएँ यहाँ दी जाएँगी: दर्शन समय में बदलाव, पर्व के कार्यक्रम और सेवा से जुड़ी जानकारी। (नमूना सूचना)",
-     "createdAt": 1796897000000,
+     "title": "",
+     "titleHi": "",
+     "body": "More information will be shared here soon.",
+     "bodyHi": "आगे की जानकारी जल्द ही साझा की जाएगी।",
      "date": "",
-     "title": "Welcome to the mandir notice board",
-     "titleHi": "मंदिर सूचना पट पर आपका स्वागत है"
-    }
-   },
-   {
-    "id": "n2",
-    "data": {
-     "body": "Chaitra Navratri begins on Wednesday, 7 April 2027. The full programme will be shared here soon. (Sample notice)",
-     "bodyHi": "चैत्र नवरात्रि बुधवार, 7 अप्रैल 2027 से आरंभ होगी। पूरा कार्यक्रम जल्द यहाँ साझा किया जाएगा। (नमूना सूचना)",
-     "createdAt": 1796897000010,
-     "date": "2027-04-07",
-     "title": "Chaitra Navratri 2027",
-     "titleHi": "चैत्र नवरात्रि 2027"
+     "createdAt": 1796897000000
     }
    }
   ]
