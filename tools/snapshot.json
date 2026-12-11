@@ -521,6 +521,16 @@
      "group": "satsang",
      "image": "31ad1d045188ddd2974697d7b77b97c6"
     }
+   },
+   {
+    "id": "g37",
+    "data": {
+     "caption": "Maa Durga's shringar",
+     "captionHi": "माँ दुर्गा का श्रृंगार",
+     "createdAt": 1796919000000,
+     "group": "darshan",
+     "image": "7a0698d3d8c689a18cb77113c43bdb58"
+    }
    }
   ],
   "deities": [
@@ -562,12 +572,12 @@
    {
     "id": "n1",
     "data": {
-     "title": "",
-     "titleHi": "",
      "body": "More information will be shared here soon.",
      "bodyHi": "आगे की जानकारी जल्द ही साझा की जाएगी।",
+     "createdAt": 1796897000000,
      "date": "",
-     "createdAt": 1796897000000
+     "title": "",
+     "titleHi": ""
     }
    }
   ]
