@@ -1,0 +1,38 @@
+name: Rebuild site after shringar upload
+
+# The upload link (tools/upload-worker) commits a photo to tools/uploads/ and
+# records it in tools/shringar_uploads.json. This rebuilds the public site so the
+# new shringar photo shows within a few minutes.
+on:
+  push:
+    branches: [main]
+    paths: ["tools/shringar_uploads.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: sh tools/deploy.sh
+      - name: Publish
+        run: |
+          git config user.name "Tarun Yadav"
+          git config user.email "tarunramyadav@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git commit -m "Publish shringar photo from the upload link"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

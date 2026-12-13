@@ -15,7 +15,7 @@ This runbook copies the admin content to the public site. It changes nothing on 
    For each id: `read_asset` (slug above, that id, max_bytes 8388608) and copy the saved file to
    `tools/incoming/<id>.<original extension>`. Only images (jpeg/png/webp) and mp4 are accepted;
    skip anything else and report it.
-4. `sh tools/deploy.sh` (needs Python 3 with Pillow: `pip install --break-system-packages pillow` if missing).
+4. `sh tools/deploy.sh` (it also applies shringar photos from the upload link in `tools/shringar_uploads.json`; never delete `tools/uploads/`) (needs Python 3 with Pillow: `pip install --break-system-packages pillow` if missing).
 5. `git add -A && git commit -m "Sync content from the admin page"` and push to `main`.
    Commit as `Tarun Yadav <tarunramyadav@users.noreply.github.com>`.
 6. Check https://tarunramyadav.github.io/shaktipeethmaadurgamandir/ loads after a minute or two.

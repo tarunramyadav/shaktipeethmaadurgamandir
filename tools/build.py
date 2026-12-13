@@ -18,6 +18,25 @@ OUT = _arg("--visitor-out", os.path.join(os.path.dirname(HERE), "visitor"))
 M = "/home/claude/media"
 SITE_IMG = _arg("--site", None)        # an existing built site whose img/ folder can supply photos
 INCOMING = _arg("--incoming", os.path.join(HERE, "incoming"))  # new uploads fetched from the admin page
+UPLOADS = os.path.join(HERE, "uploads")                         # shringar photos sent through the upload link
+
+
+def load_snapshot():
+    """snapshot.json with shringar photos from the upload link (tools/shringar_uploads.json) applied on top.
+
+    An upload wins over the admin page's photo for the same deity when its date is the same or newer."""
+    snap = json.load(open(os.path.join(HERE, "snapshot.json")))
+    p = os.path.join(HERE, "shringar_uploads.json")
+    if os.path.exists(p):
+        st = snap.setdefault("docs", {}).setdefault("site/settings", {})
+        for did, u in json.load(open(p)).items():
+            if not isinstance(u, dict) or not u.get("image") or not u.get("date"):
+                continue
+            if not os.path.exists(os.path.join(UPLOADS, u["image"] + ".jpg")):
+                continue
+            if str(u["date"]) >= str(st.get("sh_" + did + "_date") or ""):
+                st["sh_" + did], st["sh_" + did + "_date"] = u["image"], str(u["date"])
+    return snap
 
 # asset id -> (local file, sha256 the upload reported)
 IMAGES = {
@@ -72,6 +91,8 @@ def sub(h, old, new):
 def find_source(i):
     if i in IMAGES and os.path.exists(IMAGES[i][0]):
         return IMAGES[i][0]
+    if os.path.exists(os.path.join(UPLOADS, i + ".jpg")):
+        return os.path.join(UPLOADS, i + ".jpg")
     if os.path.isdir(INCOMING):
         for f in sorted(os.listdir(INCOMING)):
             if f.split(".")[0] == i:
@@ -90,7 +111,7 @@ def load_source(i):
     data = open(path, "rb").read()
     if i in IMAGES and path == IMAGES[i][0] and hashlib.sha256(data).hexdigest() != IMAGES[i][1]:
         sys.exit(f"build_visitor: {path} does not match the uploaded photo {i}")
-    if path.startswith(INCOMING + os.sep):
+    if path.startswith(INCOMING + os.sep) or path.startswith(UPLOADS + os.sep):
         if path.lower().endswith(".mp4"):
             return path, data
         im = Image.open(io.BytesIO(data))
@@ -117,7 +138,7 @@ def key_images(snap):
 
 
 def main():
-    snap = json.load(open(os.path.join(HERE, "snapshot.json")))
+    snap = load_snapshot()
     used = set()
     for d in snap["docs"].values():
         used |= {d.get(k) for k in ("deityImage", "heroImage", "heroImage2", "qrImage", "shringarImage")}
@@ -310,7 +331,7 @@ def pwa(out):
                 "shortcuts": [sc("Panchang today", "./?source=app#panchang", "panchang"), sc("Darshan timings", "./?source=app#darshan", "darshan"),
                               sc("Gallery", "./?source=app#gallery", "gallery"), sc("Daan and seva", "./?source=app#seva", "daan")]}
     json.dump(manifest, open(os.path.join(out, "manifest.webmanifest"), "w"), ensure_ascii=False, indent=1)
-    snap = json.load(open(os.path.join(HERE, "snapshot.json")))
+    snap = load_snapshot()
     open(os.path.join(out, "festivals.ics"), "w", newline="").write(build_ics(h, snap))
     files = ["./", "./index.html", "./og.jpg", "./manifest.webmanifest"] + [f"./icons/{f}" for f in sorted(os.listdir(os.path.join(out, "icons")))] + [f"./img/t/{f}" for f in sorted(os.listdir(os.path.join(out, "img", "t")))] + sorted(f"./img/m/{i}.jpg" for i in key_images(snap) if os.path.exists(os.path.join(out, "img", "m", i + ".jpg")))
     ver = hashlib.sha256((h + json.dumps(files)).encode()).hexdigest()[:10]
