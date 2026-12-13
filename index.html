@@ -80,6 +80,7 @@ img{max-width:100%;display:block}
     <a href="#darshan" data-i="nav_darshan">Darshan</a>
     <a href="#panchang" data-i="nav_panchang">Panchang</a>
     <a href="#deities" data-i="nav_deities">Deities</a>
+    <a href="#bhagya" data-i="nav_bhagya">Bhagya Darpan</a>
     <a href="#festivals" data-i="nav_events">Festivals</a>
     <a href="#seva" data-i="nav_seva">Seva &amp; daan</a>
     <a href="#gallery" data-i="nav_gallery">Gallery</a>
@@ -1159,6 +1160,67 @@ img{max-width:100%;display:block}
 <section class="band deities" id="deities" hidden>
   <div class="wrap"><h2 data-i="deities_title">Deities of the mandir</h2><div class="dgr" id="dgr"></div></div>
 </section>
+<style>
+.bdband{background:linear-gradient(180deg,var(--wash),var(--bg));border-top:1px solid var(--line)}
+.bdsub{color:var(--soft);margin:6px 0 22px;max-width:760px}
+.bdgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+@media (max-width:860px){.bdgrid{grid-template-columns:1fr}}
+.bdpick{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.bdpick h3,.bdres h3{font-size:19px;margin:0 0 12px}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:420px){.rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rchip{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:72px;padding:8px 4px;border:2px solid var(--line);border-radius:14px;background:var(--wash);color:var(--ink);font:600 15px "Mukta",sans-serif;cursor:pointer}
+.rchip .sy{font-size:22px;line-height:1;color:var(--red)}
+.rchip[aria-pressed="true"]{border-color:var(--red);background:var(--marl)}
+.nfind{margin-top:16px}
+.nfind label{display:block;font-weight:700;margin-bottom:6px}
+.nfind input{width:100%;min-height:44px;font:400 17px "Mukta",sans-serif;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.nfind p{margin:6px 0 0;font-size:14px;color:var(--soft);min-height:1.4em}
+.bdres{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.bdres::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--red),var(--mari))}
+.bdtop{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bdsy{font-size:40px;line-height:1;color:var(--red)}
+.bdtop h3{margin:0;font-size:24px}
+.bdtop .dd{color:var(--soft);font-size:15px}
+.bddays{margin-left:auto;display:flex;gap:6px}
+.bddays button{min-height:40px;padding:4px 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Mukta",sans-serif;cursor:pointer}
+.bddays button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.lvl{display:inline-block;margin:14px 0 6px;padding:4px 14px;border-radius:999px;font-weight:700}
+.lvl.g{background:#e3f4dc;color:#1f4d0f}.lvl.m{background:#fff1d2;color:#6b4300}.lvl.c{background:#fde2e2;color:#7a1414}
+@media (prefers-color-scheme:dark){.lvl.g{background:#1d3315;color:#cdeebf}.lvl.m{background:#3a2a08;color:#ffe2a8}.lvl.c{background:#3c1212;color:#ffd0d0}}
+.bdline{font-size:18px;margin:4px 0 4px}
+.moonl{font-size:14px;color:var(--soft);margin:0 0 14px}
+.bdrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:6px}
+.bdbox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--wash)}
+.bdbox h4{margin:0 0 8px;font-size:16px}
+.bdbox ul{margin:0;padding-left:18px}.bdbox li{margin:3px 0}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw span{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.sw i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:inline-block}
+.bdfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}
+.bdfoot .btn{color:var(--red)}
+.bdnote{font-size:13px;color:var(--soft);margin:12px 0 0}
+.bdempty{color:var(--soft);padding:24px 6px;text-align:center}
+.bdempty .om{display:block;font:400 54px/1 "Yatra One",serif;color:var(--mari);margin-bottom:8px}
+</style>
+<section class="band bdband" id="bhagya">
+  <div class="wrap">
+    <h2 data-i="bd_title">Bhagya Darpan</h2>
+    <p class="bdsub" data-i="bd_sub">Choose your rashi to see how your day looks, the colours to wear, and what to do and avoid today.</p>
+    <div class="bdgrid">
+      <div class="bdpick">
+        <h3 data-i="bd_pick">Choose your rashi</h3>
+        <div class="rgrid" id="rGrid" role="group"></div>
+        <div class="nfind">
+          <label for="nIn" data-i="bd_name">Don't know your rashi? Type your name</label>
+          <input id="nIn" type="text" autocomplete="off" maxlength="30">
+          <p id="nOut" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="bdres" id="bdRes" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
 
 <style>
 .evband{background:var(--red);color:#fff}
@@ -1479,8 +1541,8 @@ collection:c=>{const mk=(o,dir)=>({orderBy:(k,d)=>mk(k,d||'asc'),onSnapshot(f){s
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
- en:{nav_darshan:'Darshan',nav_events:'Festivals',nav_seva:'Seva & daan',nav_gallery:'Gallery',nav_about:'About',nav_visit:'Visit',admin:'Admin',next_aarti:'Next aarti',tomorrow:'tomorrow',see_timings:'Darshan timings',offer_seva:'Offer seva',darshan_title:'Darshan & aarti timings',next_fest:'Next festival',days_to:'days to go',today:'Today',events_title:'Festivals & events',past:'Past events',no_events:'No upcoming events yet. Check back soon.',seva_title:'Seva & daan',seva_sub:'Choose a seva and send your request. The pujari will confirm the date with you.',book_wa:'Book on WhatsApp',book_office:'Book at the temple office',donate_title:'Give to Maa, share in the punya',scan:'Scan with any UPI app',copy:'Copy UPI ID',copied:'UPI ID copied',pay_app:'Pay in UPI app',no_upi:'Donations are accepted at the temple daan-patra.',gallery_title:'Gallery',cal_title:"Festival reminders on your phone",cal_sub:"Add all festivals, Ekadashis and mandir events to your calendar, with a reminder at 6 pm the evening before.",cal_google:"Google Calendar",cal_iphone:"iPhone calendar",cal_file:"Download .ics file",h_today:"Today",pan_title:"Today's Panchang",pan_note:"Calculated for the mandir in Aligarh using the Lahiri ayanamsa. Festival dates follow the New Delhi panchang; local customs may differ by a day.",nav_panchang:"Panchang",p_tithi:"Tithi",p_nak:"Nakshatra",p_yoga:"Yoga",p_sun:"Sunrise / sunset",p_rahu:"Rahu Kaal",p_disha:"Disha Shool",p_panchak:"Panchak",p_nopanchak:"Not today",p_until:"until",p_then:"then",p_fest:"Festivals & vrat",p_nofest:"No major festival or vrat on this day.",p_coming:"Coming up",p_samvat:"Vikram Samvat",p_adhik:"Adhik",p_shukla:"Shukla",p_krishna:"Krishna",p_dishanote:"avoid travel this way",p_sank:"Sankranti",p_from:"from",p_to:"to",p_temple:"At the mandir",deities_title:'Deities of the mandir',nav_deities:'Deities',qr_sample:'Sample QR for display only. The temple’s real donation QR will be added soon, so please do not pay using this one.',sample_tag:'SAMPLE',qr_loc:'Scan to open the mandir’s location in Google Maps.',loc_title:'Mandir location',upi_soon:'The UPI donation QR will be added here soon.',no_photos:'Photos will appear here soon.',d_bless:'Receive Maa’s blessings · Become a partner in her seva',d_sub:'Every offering, big or small, goes to the seva of Maa.',scan:'Scan with any UPI app',copy_s:'Copy',shagun:'Choose a shagun amount',any_amt:'Other amount',qr_save:'Save QR to phone',qr_tip:'On this phone? Save the QR, then use “scan from gallery” in your UPI app.',qr_desk:'Scan the QR with your phone’s UPI app (PhonePe, Google Pay, Paytm, BHIM or your bank’s app).',qr_alt:'UPI donation QR of the temple trust',t_morning:'Morning',nb_title:'Notice',sh_share:'Share',sh_copy:'Copy text',sh_copied:'Text copied. Paste it in any app.',sh_copyfail:'Could not copy',pujari:'Pujari',pj_k:'Mandir pujari',pj_team:' & puja team',etiq_thx:'Grateful for your support.',pj_sub:'Aarti, puja and seva at the mandir',ji:'ji',seva_sub_named:'Choose a seva and send your request. {n} ji will confirm the date with you.',about_soon_txt:'The story and history of the mandir will be shared here soon. Until then, come for darshan and hear it from the elders of the village.',wa_title:'Festival updates on WhatsApp',wa_sub:'Follow the mandir’s WhatsApp channel for festival and event updates.',sh_soon:'Coming soon',sh_soon_txt:'Every morning, darshan of Maa’s shringar will appear here.',sh_today:'Today’s shringar',sh_yday:'Yesterday’s shringar',sh_title:'Shringar darshan',wa_chan:'Get updates on WhatsApp',t_evening:'Evening',t_next:'Next',wa_hello:'Jai Mata Di 🙏',g_all:'All',g_today:'Today’s selection. It changes at 6 am and 6 pm.',g_first:'photos first',g_more:'View all {n} photos',g_less:'Hide the full gallery',g_moving:'Moving picture',g_photos:'Photos',close:'Close',about_title:'About the temple',visit_title:'Visit the temple',address:'Address',open_map:'Open in Google Maps',contact:'Contact',call:'Call',whatsapp:'WhatsApp',no_contact:'Ask at the temple office or with the pujari ji.',etiquette:'Before you come',etiq_txt:'Please remove footwear at the gate, dress modestly and keep silence inside the garbhagriha. Prasad is offered after every aarti.',loading:'Loading…',offline:'Live updates can’t be reached right now.',signin:'Open this page signed in to see the latest timings and events.',sample:'Sample details shown. The temple committee will update them soon.',jai:'Jai Mata Di',no_times:'Timings will be added soon.',wa_msg:'Jai Mata Di! I would like to book',onwards:'',lang:'हिंदी'},
- hi:{nav_darshan:'दर्शन',nav_events:'पर्व-उत्सव',nav_seva:'सेवा व दान',nav_gallery:'झलकियाँ',nav_about:'इतिहास',nav_visit:'कैसे पहुँचें',admin:'प्रबंधन',next_aarti:'अगली आरती',tomorrow:'कल',see_timings:'दर्शन समय',offer_seva:'सेवा अर्पित करें',darshan_title:'दर्शन एवं आरती समय',next_fest:'अगला पर्व',days_to:'दिन शेष',today:'आज',events_title:'पर्व एवं आयोजन',past:'पिछले आयोजन',no_events:'अभी कोई आगामी आयोजन नहीं। जल्द देखें।',seva_title:'सेवा एवं दान',seva_sub:'सेवा चुनें और अनुरोध भेजें। पुजारी जी तिथि की पुष्टि करेंगे।',book_wa:'व्हाट्सऐप पर बुक करें',book_office:'मंदिर कार्यालय में बुक करें',donate_title:'दान करें, पुण्य के भागी बनें',scan:'किसी भी UPI ऐप से स्कैन करें',copy:'UPI ID कॉपी करें',copied:'UPI ID कॉपी हो गई',pay_app:'UPI ऐप में भुगतान',no_upi:'दान मंदिर की दान-पेटी में स्वीकार है।',gallery_title:'झलकियाँ',cal_title:"फ़ोन पर पर्व रिमाइंडर",cal_sub:"सभी पर्व, एकादशी और मंदिर के आयोजन अपने कैलेंडर में जोड़ें, एक दिन पहले शाम 6 बजे रिमाइंडर के साथ।",cal_google:"गूगल कैलेंडर",cal_iphone:"आईफ़ोन कैलेंडर",cal_file:".ics फ़ाइल डाउनलोड करें",h_today:"आज",pan_title:"आज का पंचांग",pan_note:"अलीगढ़ स्थित मंदिर के लिए लाहिड़ी अयनांश से गणना। पर्व तिथियाँ नई दिल्ली पंचांग के अनुसार हैं; स्थानीय परंपरा में एक दिन का अंतर हो सकता है।",nav_panchang:"पंचांग",p_tithi:"तिथि",p_nak:"नक्षत्र",p_yoga:"योग",p_sun:"सूर्योदय / सूर्यास्त",p_rahu:"राहु काल",p_disha:"दिशा शूल",p_panchak:"पंचक",p_nopanchak:"आज नहीं",p_until:"तक",p_then:"फिर",p_fest:"पर्व एवं व्रत",p_nofest:"इस दिन कोई प्रमुख पर्व या व्रत नहीं।",p_coming:"आने वाले पर्व",p_samvat:"विक्रम संवत",p_adhik:"अधिक",p_shukla:"शुक्ल",p_krishna:"कृष्ण",p_dishanote:"इस दिशा में यात्रा टालें",p_sank:"संक्रांति",p_from:"से",p_to:"तक",p_temple:"मंदिर में",deities_title:'मंदिर के देवी-देवता',nav_deities:'देवी-देवता',qr_sample:'यह केवल नमूना QR है। मंदिर का असली दान QR जल्द जोड़ा जाएगा, कृपया इससे भुगतान न करें।',sample_tag:'नमूना',qr_loc:'स्कैन करके गूगल मैप्स में मंदिर का स्थान खोलें।',loc_title:'मंदिर का स्थान',upi_soon:'UPI दान QR जल्द यहाँ जोड़ा जाएगा।',no_photos:'तस्वीरें जल्द यहाँ दिखेंगी।',d_bless:'माँ का आशीर्वाद पाएँ · माँ की सेवा में सहभागी बनें',d_sub:'आपका हर छोटा-बड़ा दान माँ की सेवा में अर्पित होता है।',scan:'किसी भी UPI ऐप से स्कैन करें',copy_s:'कॉपी',shagun:'शगुन राशि चुनें',any_amt:'अपनी राशि',qr_save:'QR फ़ोन में सेव करें',qr_tip:'इसी फ़ोन पर हैं? QR सेव करें, फिर UPI ऐप में “गैलरी से स्कैन” चुनें।',qr_desk:'अपने फ़ोन के UPI ऐप (PhonePe, Google Pay, Paytm, BHIM या बैंक ऐप) से QR स्कैन करें।',qr_alt:'मंदिर ट्रस्ट का UPI दान QR',t_morning:'प्रातः',nb_title:'सूचना',sh_share:'साझा करें',sh_copy:'संदेश कॉपी करें',sh_copied:'संदेश कॉपी हो गया। किसी भी ऐप में पेस्ट करें।',sh_copyfail:'कॉपी नहीं हो सका',pujari:'पुजारी',pj_k:'मंदिर के पुजारी',pj_team:' एवं पूजा दल',etiq_thx:'आपके सहयोग के लिए आभारी।',pj_sub:'मंदिर में आरती, पूजा एवं सेवा',ji:'जी',seva_sub_named:'सेवा चुनें और अनुरोध भेजें। {n} जी तिथि की पुष्टि करेंगे।',about_soon_txt:'मंदिर की कथा और इतिहास जल्द यहाँ साझा किया जाएगा। तब तक दर्शन के लिए पधारें और गाँव के बुज़ुर्गों से इसकी कथा सुनें।',wa_title:'पर्व की सूचना WhatsApp पर',wa_sub:'पर्व और आयोजनों की सूचना के लिए मंदिर का WhatsApp चैनल फ़ॉलो करें।',sh_soon:'जल्द आ रहा है',sh_soon_txt:'हर सुबह माँ के श्रृंगार के दर्शन यहाँ होंगे।',sh_today:'आज का श्रृंगार',sh_yday:'कल का श्रृंगार',sh_title:'श्रृंगार दर्शन',wa_chan:'WhatsApp पर पर्व सूचना पाएँ',t_evening:'सायं',t_next:'अगला',wa_hello:'जय माता दी 🙏',g_all:'सभी',g_today:'आज का चयन। यह सुबह 6 और शाम 6 बजे बदलता है।',g_first:'की तस्वीरें पहले',g_more:'सभी {n} तस्वीरें देखें',g_less:'पूरी गैलरी छिपाएँ',g_moving:'चलचित्र',g_photos:'तस्वीरें',close:'बंद करें',about_title:'मंदिर के बारे में',visit_title:'मंदिर कैसे पहुँचें',address:'पता',open_map:'गूगल मैप्स में खोलें',contact:'संपर्क',call:'कॉल करें',whatsapp:'व्हाट्सऐप',no_contact:'मंदिर कार्यालय या पुजारी जी से संपर्क करें।',etiquette:'दर्शन से पहले',etiq_txt:'कृपया द्वार पर जूते-चप्पल उतारें, शालीन वस्त्र पहनें और गर्भगृह में शांति रखें। हर आरती के बाद प्रसाद वितरण होता है।',loading:'लोड हो रहा है…',offline:'अभी ताज़ा जानकारी नहीं मिल पा रही।',signin:'ताज़ा समय और आयोजन देखने के लिए साइन इन करके यह पेज खोलें।',sample:'नमूना जानकारी दिखाई गई है। मंदिर समिति जल्द अपडेट करेगी।',jai:'जय माता दी',no_times:'समय जल्द जोड़े जाएँगे।',wa_msg:'जय माता दी! मैं यह सेवा बुक करना चाहता/चाहती हूँ:',lang:'English'}
+ en:{nav_bhagya:'Bhagya Darpan',bd_title:'Bhagya Darpan',bd_sub:'Choose your rashi to see how your day looks, the colours to wear, and what to do and avoid. Worked out from today\'s panchang.',bd_pick:'Choose your rashi',bd_name:'Don\'t know your rashi? Type your name',bd_name_ph:'e.g. Tarun or तरुण',bd_name_none:'Could not match this name. Please choose your rashi above.',bd_empty:'Choose your rashi to see your day.',bd_day:'Day',bd_today:'Today',bd_tomorrow:'Tomorrow',bd_wear:'Colours to wear',bd_do:'What to do',bd_avoid:'What to avoid',bd_panchang:'Today\'s panchang',bd_note:'Based on tradition: the Moon\'s position from your rashi (chandra bal), the day\'s colour and deity, rahu kaal and disha shool. For a detailed reading, please meet Pt. Shankarlal ji.',nav_darshan:'Darshan',nav_events:'Festivals',nav_seva:'Seva & daan',nav_gallery:'Gallery',nav_about:'About',nav_visit:'Visit',admin:'Admin',next_aarti:'Next aarti',tomorrow:'tomorrow',see_timings:'Darshan timings',offer_seva:'Offer seva',darshan_title:'Darshan & aarti timings',next_fest:'Next festival',days_to:'days to go',today:'Today',events_title:'Festivals & events',past:'Past events',no_events:'No upcoming events yet. Check back soon.',seva_title:'Seva & daan',seva_sub:'Choose a seva and send your request. The pujari will confirm the date with you.',book_wa:'Book on WhatsApp',book_office:'Book at the temple office',donate_title:'Give to Maa, share in the punya',scan:'Scan with any UPI app',copy:'Copy UPI ID',copied:'UPI ID copied',pay_app:'Pay in UPI app',no_upi:'Donations are accepted at the temple daan-patra.',gallery_title:'Gallery',cal_title:"Festival reminders on your phone",cal_sub:"Add all festivals, Ekadashis and mandir events to your calendar, with a reminder at 6 pm the evening before.",cal_google:"Google Calendar",cal_iphone:"iPhone calendar",cal_file:"Download .ics file",h_today:"Today",pan_title:"Today's Panchang",pan_note:"Calculated for the mandir in Aligarh using the Lahiri ayanamsa. Festival dates follow the New Delhi panchang; local customs may differ by a day.",nav_panchang:"Panchang",p_tithi:"Tithi",p_nak:"Nakshatra",p_yoga:"Yoga",p_sun:"Sunrise / sunset",p_rahu:"Rahu Kaal",p_disha:"Disha Shool",p_panchak:"Panchak",p_nopanchak:"Not today",p_until:"until",p_then:"then",p_fest:"Festivals & vrat",p_nofest:"No major festival or vrat on this day.",p_coming:"Coming up",p_samvat:"Vikram Samvat",p_adhik:"Adhik",p_shukla:"Shukla",p_krishna:"Krishna",p_dishanote:"avoid travel this way",p_sank:"Sankranti",p_from:"from",p_to:"to",p_temple:"At the mandir",deities_title:'Deities of the mandir',nav_deities:'Deities',qr_sample:'Sample QR for display only. The temple’s real donation QR will be added soon, so please do not pay using this one.',sample_tag:'SAMPLE',qr_loc:'Scan to open the mandir’s location in Google Maps.',loc_title:'Mandir location',upi_soon:'The UPI donation QR will be added here soon.',no_photos:'Photos will appear here soon.',d_bless:'Receive Maa’s blessings · Become a partner in her seva',d_sub:'Every offering, big or small, goes to the seva of Maa.',scan:'Scan with any UPI app',copy_s:'Copy',shagun:'Choose a shagun amount',any_amt:'Other amount',qr_save:'Save QR to phone',qr_tip:'On this phone? Save the QR, then use “scan from gallery” in your UPI app.',qr_desk:'Scan the QR with your phone’s UPI app (PhonePe, Google Pay, Paytm, BHIM or your bank’s app).',qr_alt:'UPI donation QR of the temple trust',t_morning:'Morning',nb_title:'Notice',sh_share:'Share',sh_copy:'Copy text',sh_copied:'Text copied. Paste it in any app.',sh_copyfail:'Could not copy',pujari:'Pujari',pj_k:'Mandir pujari',pj_team:' & puja team',etiq_thx:'Grateful for your support.',pj_sub:'Aarti, puja and seva at the mandir',ji:'ji',seva_sub_named:'Choose a seva and send your request. {n} ji will confirm the date with you.',about_soon_txt:'The story and history of the mandir will be shared here soon. Until then, come for darshan and hear it from the elders of the village.',wa_title:'Festival updates on WhatsApp',wa_sub:'Follow the mandir’s WhatsApp channel for festival and event updates.',sh_soon:'Coming soon',sh_soon_txt:'Every morning, darshan of Maa’s shringar will appear here.',sh_today:'Today’s shringar',sh_yday:'Yesterday’s shringar',sh_title:'Shringar darshan',wa_chan:'Get updates on WhatsApp',t_evening:'Evening',t_next:'Next',wa_hello:'Jai Mata Di 🙏',g_all:'All',g_today:'Today’s selection. It changes at 6 am and 6 pm.',g_first:'photos first',g_more:'View all {n} photos',g_less:'Hide the full gallery',g_moving:'Moving picture',g_photos:'Photos',close:'Close',about_title:'About the temple',visit_title:'Visit the temple',address:'Address',open_map:'Open in Google Maps',contact:'Contact',call:'Call',whatsapp:'WhatsApp',no_contact:'Ask at the temple office or with the pujari ji.',etiquette:'Before you come',etiq_txt:'Please remove footwear at the gate, dress modestly and keep silence inside the garbhagriha. Prasad is offered after every aarti.',loading:'Loading…',offline:'Live updates can’t be reached right now.',signin:'Open this page signed in to see the latest timings and events.',sample:'Sample details shown. The temple committee will update them soon.',jai:'Jai Mata Di',no_times:'Timings will be added soon.',wa_msg:'Jai Mata Di! I would like to book',onwards:'',lang:'हिंदी'},
+ hi:{nav_bhagya:'भाग्य दर्पण',bd_title:'भाग्य दर्पण',bd_sub:'अपनी राशि चुनें और जानें आज का दिन कैसा रहेगा, कौन-से रंग के वस्त्र पहनें और क्या करें, क्या न करें। आज के पंचांग से गणना।',bd_pick:'अपनी राशि चुनें',bd_name:'राशि नहीं पता? अपना नाम लिखें',bd_name_ph:'जैसे: तरुण या Tarun',bd_name_none:'इस नाम से राशि नहीं मिली। कृपया ऊपर से राशि चुनें।',bd_empty:'अपना दिन देखने के लिए राशि चुनें।',bd_day:'दिन',bd_today:'आज',bd_tomorrow:'कल',bd_wear:'शुभ रंग के वस्त्र',bd_do:'क्या करें',bd_avoid:'क्या न करें',bd_panchang:'आज का पंचांग',bd_note:'परंपरा पर आधारित जानकारी: आपकी राशि से चंद्रमा की स्थिति (चंद्र बल), दिन का रंग और देवता, राहु काल और दिशा शूल। विस्तृत जानकारी के लिए पं. शंकरलाल शर्मा जी से मिलें।',nav_darshan:'दर्शन',nav_events:'पर्व-उत्सव',nav_seva:'सेवा व दान',nav_gallery:'झलकियाँ',nav_about:'इतिहास',nav_visit:'कैसे पहुँचें',admin:'प्रबंधन',next_aarti:'अगली आरती',tomorrow:'कल',see_timings:'दर्शन समय',offer_seva:'सेवा अर्पित करें',darshan_title:'दर्शन एवं आरती समय',next_fest:'अगला पर्व',days_to:'दिन शेष',today:'आज',events_title:'पर्व एवं आयोजन',past:'पिछले आयोजन',no_events:'अभी कोई आगामी आयोजन नहीं। जल्द देखें।',seva_title:'सेवा एवं दान',seva_sub:'सेवा चुनें और अनुरोध भेजें। पुजारी जी तिथि की पुष्टि करेंगे।',book_wa:'व्हाट्सऐप पर बुक करें',book_office:'मंदिर कार्यालय में बुक करें',donate_title:'दान करें, पुण्य के भागी बनें',scan:'किसी भी UPI ऐप से स्कैन करें',copy:'UPI ID कॉपी करें',copied:'UPI ID कॉपी हो गई',pay_app:'UPI ऐप में भुगतान',no_upi:'दान मंदिर की दान-पेटी में स्वीकार है।',gallery_title:'झलकियाँ',cal_title:"फ़ोन पर पर्व रिमाइंडर",cal_sub:"सभी पर्व, एकादशी और मंदिर के आयोजन अपने कैलेंडर में जोड़ें, एक दिन पहले शाम 6 बजे रिमाइंडर के साथ।",cal_google:"गूगल कैलेंडर",cal_iphone:"आईफ़ोन कैलेंडर",cal_file:".ics फ़ाइल डाउनलोड करें",h_today:"आज",pan_title:"आज का पंचांग",pan_note:"अलीगढ़ स्थित मंदिर के लिए लाहिड़ी अयनांश से गणना। पर्व तिथियाँ नई दिल्ली पंचांग के अनुसार हैं; स्थानीय परंपरा में एक दिन का अंतर हो सकता है।",nav_panchang:"पंचांग",p_tithi:"तिथि",p_nak:"नक्षत्र",p_yoga:"योग",p_sun:"सूर्योदय / सूर्यास्त",p_rahu:"राहु काल",p_disha:"दिशा शूल",p_panchak:"पंचक",p_nopanchak:"आज नहीं",p_until:"तक",p_then:"फिर",p_fest:"पर्व एवं व्रत",p_nofest:"इस दिन कोई प्रमुख पर्व या व्रत नहीं।",p_coming:"आने वाले पर्व",p_samvat:"विक्रम संवत",p_adhik:"अधिक",p_shukla:"शुक्ल",p_krishna:"कृष्ण",p_dishanote:"इस दिशा में यात्रा टालें",p_sank:"संक्रांति",p_from:"से",p_to:"तक",p_temple:"मंदिर में",deities_title:'मंदिर के देवी-देवता',nav_deities:'देवी-देवता',qr_sample:'यह केवल नमूना QR है। मंदिर का असली दान QR जल्द जोड़ा जाएगा, कृपया इससे भुगतान न करें।',sample_tag:'नमूना',qr_loc:'स्कैन करके गूगल मैप्स में मंदिर का स्थान खोलें।',loc_title:'मंदिर का स्थान',upi_soon:'UPI दान QR जल्द यहाँ जोड़ा जाएगा।',no_photos:'तस्वीरें जल्द यहाँ दिखेंगी।',d_bless:'माँ का आशीर्वाद पाएँ · माँ की सेवा में सहभागी बनें',d_sub:'आपका हर छोटा-बड़ा दान माँ की सेवा में अर्पित होता है।',scan:'किसी भी UPI ऐप से स्कैन करें',copy_s:'कॉपी',shagun:'शगुन राशि चुनें',any_amt:'अपनी राशि',qr_save:'QR फ़ोन में सेव करें',qr_tip:'इसी फ़ोन पर हैं? QR सेव करें, फिर UPI ऐप में “गैलरी से स्कैन” चुनें।',qr_desk:'अपने फ़ोन के UPI ऐप (PhonePe, Google Pay, Paytm, BHIM या बैंक ऐप) से QR स्कैन करें।',qr_alt:'मंदिर ट्रस्ट का UPI दान QR',t_morning:'प्रातः',nb_title:'सूचना',sh_share:'साझा करें',sh_copy:'संदेश कॉपी करें',sh_copied:'संदेश कॉपी हो गया। किसी भी ऐप में पेस्ट करें।',sh_copyfail:'कॉपी नहीं हो सका',pujari:'पुजारी',pj_k:'मंदिर के पुजारी',pj_team:' एवं पूजा दल',etiq_thx:'आपके सहयोग के लिए आभारी।',pj_sub:'मंदिर में आरती, पूजा एवं सेवा',ji:'जी',seva_sub_named:'सेवा चुनें और अनुरोध भेजें। {n} जी तिथि की पुष्टि करेंगे।',about_soon_txt:'मंदिर की कथा और इतिहास जल्द यहाँ साझा किया जाएगा। तब तक दर्शन के लिए पधारें और गाँव के बुज़ुर्गों से इसकी कथा सुनें।',wa_title:'पर्व की सूचना WhatsApp पर',wa_sub:'पर्व और आयोजनों की सूचना के लिए मंदिर का WhatsApp चैनल फ़ॉलो करें।',sh_soon:'जल्द आ रहा है',sh_soon_txt:'हर सुबह माँ के श्रृंगार के दर्शन यहाँ होंगे।',sh_today:'आज का श्रृंगार',sh_yday:'कल का श्रृंगार',sh_title:'श्रृंगार दर्शन',wa_chan:'WhatsApp पर पर्व सूचना पाएँ',t_evening:'सायं',t_next:'अगला',wa_hello:'जय माता दी 🙏',g_all:'सभी',g_today:'आज का चयन। यह सुबह 6 और शाम 6 बजे बदलता है।',g_first:'की तस्वीरें पहले',g_more:'सभी {n} तस्वीरें देखें',g_less:'पूरी गैलरी छिपाएँ',g_moving:'चलचित्र',g_photos:'तस्वीरें',close:'बंद करें',about_title:'मंदिर के बारे में',visit_title:'मंदिर कैसे पहुँचें',address:'पता',open_map:'गूगल मैप्स में खोलें',contact:'संपर्क',call:'कॉल करें',whatsapp:'व्हाट्सऐप',no_contact:'मंदिर कार्यालय या पुजारी जी से संपर्क करें।',etiquette:'दर्शन से पहले',etiq_txt:'कृपया द्वार पर जूते-चप्पल उतारें, शालीन वस्त्र पहनें और गर्भगृह में शांति रखें। हर आरती के बाद प्रसाद वितरण होता है।',loading:'लोड हो रहा है…',offline:'अभी ताज़ा जानकारी नहीं मिल पा रही।',signin:'ताज़ा समय और आयोजन देखने के लिए साइन इन करके यह पेज खोलें।',sample:'नमूना जानकारी दिखाई गई है। मंदिर समिति जल्द अपडेट करेगी।',jai:'जय माता दी',no_times:'समय जल्द जोड़े जाएँगे।',wa_msg:'जय माता दी! मैं यह सेवा बुक करना चाहता/चाहती हूँ:',lang:'English'}
 };
 let lang='hi';try{lang=localStorage.getItem('mdm-lang')||'hi'}catch(e){}
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
@@ -1492,7 +1554,7 @@ const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const img=id=>id?'img/'+encodeURIComponent(id)+'.jpg':'';
 const thumb=id=>id?'img/t/'+encodeURIComponent(id)+'.jpg':'',mid=id=>id?'img/m/'+encodeURIComponent(id)+'.jpg':'',vsrc=id=>id?'img/'+encodeURIComponent(id)+'.mp4':'';
 const CAN_DL=true;
-const APP_VER='v2026.12.13.1643';
+const APP_VER='v2026.12.13.1706';
 const pad=n=>String(n).padStart(2,'0');
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
@@ -1722,10 +1784,12 @@ async function doShare(kind,o){const txt=shareText(kind,o),title=kind==='photo'?
  if(navigator.share&&matchMedia('(hover: none)').matches){
   if(kind==='photo'&&!o.video&&navigator.canShare){try{const r=await fetch(img(o.image));if(r.ok){const fl=new File([await r.blob()],'maa-durga-mandir.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[fl]})){await navigator.share({files:[fl],title,text:txt});return}}}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.share({title,text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
- $('shTitle2').textContent=t('sh_share')+': '+title;
+ openShareMenu(title,txt)}
+function openShareMenu(title,txt){$('shTitle2').textContent=t('sh_share')+': '+title;
  $('shRow').innerHTML=`<a href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE_URL)}" target="_blank" rel="noopener">Facebook</a><a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(txt.slice(0,240))}" target="_blank" rel="noopener">X</a><button type="button" id="shCopy">${esc(t('sh_copy'))}</button>`;
  $('shMenu').hidden=false;$('shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast(t('sh_copied'))}catch(e){toast(t('sh_copyfail'))}}}
 $('shX').onclick=()=>$('shMenu').hidden=true;
+const SHARE_ICON='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7a3 3 0 0 0 .1.8L8.4 11.2a3 3 0 1 0 0 3.6l6.7 3.4A3 3 0 1 0 18 16Z"/></svg>';
 const SHARE_BTN=k=>`<button class="shr" type="button" data-share="${k}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7a3 3 0 0 0 .1.8L8.4 11.2a3 3 0 1 0 0 3.6l6.7 3.4A3 3 0 1 0 18 16Z"/></svg><span>${esc(t('sh_share'))}</span></button>`;
 const SWASTIK='<svg class="swas" viewBox="0 0 100 100" role="img" aria-label="स्वस्तिक"><g stroke="#c62828" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50 14V86M14 50H86M50 14H82M86 50V82M50 86H18M14 50V18"/></g><g fill="#c62828"><circle cx="32" cy="32" r="5.5"/><circle cx="68" cy="32" r="5.5"/><circle cx="32" cy="68" r="5.5"/><circle cx="68" cy="68" r="5.5"/></g></svg>';
 function renderNotices(){const A=S.announcements||[],B=$('nbList');
@@ -1746,7 +1810,146 @@ function initStats(){if(statsOn||!S.settings)return;statsOn=true;
    const d=new Date(Date.now()+ISTMS).toISOString().slice(0,10);if(ls.getItem('mdm-day')!==d){ls.setItem('mdm-day',d);ev(`app-open/${APP_VER}`,'App opened (daily)')}}catch(e){}}};
  addEventListener('appinstalled',()=>ev(`install-prompt/${os}/${APP_VER}`,'Install accepted'));
  document.head.appendChild(s)}
-function renderAll(){initStats();renderNotices();$('footVer').textContent=APP_VER==='dev'?'':(lang==='hi'?'संस्करण ':'Version ')+APP_VER;renderHead();renderTimes();renderPanchang();renderHeroTithi();renderDeities();renderEvents();renderSeva();renderGallery();if(S.canEdit)renderAdmin()}
+
+/* Bhagya Darpan: daily guidance for a rashi from the Moon's transit (chandra bal),
+   the weekday's traditional colour and deity, and today's rahu kaal and disha shool. */
+const RASHI=[
+ {en:'Mesh',hi:'मेष',sy:'♈',l:'चू चे चो ला ली लू ले लो अ',lat:'chu choo che cho la li lee lu loo le lo a',c:2},
+ {en:'Vrishabh',hi:'वृषभ',sy:'♉',l:'इ उ ए ओ वा वी वू वे वो',lat:'i u e o va wa vi wi vee vu ve vo',c:5},
+ {en:'Mithun',hi:'मिथुन',sy:'♊',l:'का की कू घ ङ छ के को ह',lat:'ka ki kee ku koo gh chh ke ko ha',c:3},
+ {en:'Kark',hi:'कर्क',sy:'♋',l:'ही हू हे हो डा डी डू डे डो',lat:'hi hee hu hoo he ho',c:1},
+ {en:'Simha',hi:'सिंह',sy:'♌',l:'मा मी मू मे मो टा टी टू टे',lat:'ma mi mee mu moo me mo',c:0},
+ {en:'Kanya',hi:'कन्या',sy:'♍',l:'टो पा पी पू ष ण ठ पे पो',lat:'pa pi pee pu poo pe po',c:3},
+ {en:'Tula',hi:'तुला',sy:'♎',l:'रा री रू रे रो ता ती तू ते',lat:'ra ri ree ru roo re ro ta ti tee tu too te',c:5},
+ {en:'Vrishchik',hi:'वृश्चिक',sy:'♏',l:'तो ना नी नू ने नो या यी यू',lat:'to na ni nee nu ne no ya yi yu',c:2},
+ {en:'Dhanu',hi:'धनु',sy:'♐',l:'ये यो भा भी भू धा फा ढा भे',lat:'ye yo bha bhi bhu dha pha fa bhe',c:4},
+ {en:'Makar',hi:'मकर',sy:'♑',l:'भो जा जी खी खू खे खो गा गी',lat:'bho ja ji jee kh ga gi gee',c:6},
+ {en:'Kumbh',hi:'कुंभ',sy:'♒',l:'गू गे गो सा सी सू से सो दा',lat:'gu ge go sa si see su se so da sha shi shu she sho',c:6},
+ {en:'Meen',hi:'मीन',sy:'♓',l:'दी दू थ झ ञ दे दो चा ची',lat:'di dee du doo de do th jh cha chi chee',c:4}];
+/* colours: 0 orange (Surya), 1 white (Chandra), 2 red (Mangal), 3 green (Budh), 4 yellow (Guru), 5 white/cream (Shukra), 6 blue (Shani) */
+const BCOL=[['Orange','नारंगी','#ef6c00'],['White','सफ़ेद','#f4f1ea'],['Red','लाल','#c62828'],['Green','हरा','#2e7d32'],['Yellow','पीला','#f9a825'],['Cream','क्रीम','#f3e5c0'],['Blue','नीला','#1e3a8a']];
+/* weekday: colour index, what to do (traditional worship of the day's deity) */
+const BWD=[
+ [0,['Offer water to Surya dev at sunrise','सूर्योदय पर सूर्य देव को जल अर्पित करें']],
+ [1,['Offer water to Shiv ji','शिव जी को जल अर्पित करें']],
+ [2,['Take darshan of Hanuman ji at the mandir and read Hanuman Chalisa','मंदिर में हनुमान जी के दर्शन करें और हनुमान चालीसा पढ़ें']],
+ [3,['Offer durva grass to Ganesh ji','गणेश जी को दूर्वा अर्पित करें']],
+ [4,['Remember Bhagwan Vishnu and take the blessings of elders','भगवान विष्णु का स्मरण करें और बड़ों का आशीर्वाद लें']],
+ [5,['Take darshan of Maa Durga at the mandir','मंदिर में माँ दुर्गा के दर्शन करें']],
+ [6,['Light a mustard-oil diya for Shani dev at the mandir','मंदिर में शनि देव को सरसों के तेल का दीपक जलाएँ']]];
+/* Moon's transit house from the rashi (chandra bal): level g good, m mixed, c careful */
+const BHOUSE=[
+ ['g','Your mind stays cheerful; good time with family.','मन प्रसन्न रहेगा, परिवार के साथ अच्छा समय बीतेगा।'],
+ ['m','Watch your spending and keep your words gentle.','खर्च पर ध्यान दें और वाणी में मिठास रखें।'],
+ ['g','Hard work pays off; good day to get things done.','मेहनत का फल मिलेगा, काम पूरे होंगे।'],
+ ['c','The mind may feel restless; keep patience.','मन थोड़ा बेचैन रह सकता है, धैर्य रखें।'],
+ ['m','Some delay is possible; avoid hurrying.','काम में थोड़ी देरी संभव है, जल्दबाज़ी न करें।'],
+ ['g','Obstacles ease and enthusiasm stays high.','रुकावटें दूर होंगी और उत्साह बना रहेगा।'],
+ ['g','You will get support and respect from people.','लोगों का सहयोग और सम्मान मिलेगा।'],
+ ['c','Chandrashtam: postpone big decisions and stay calm.','चंद्राष्टम: बड़े निर्णय टालें और शांत रहें।'],
+ ['m','An ordinary day; give time to prayer and good deeds.','सामान्य दिन, पूजा-पाठ और अच्छे कामों में मन लगाएँ।'],
+ ['g','Good signs for success in work.','काम-काज में सफलता के योग हैं।'],
+ ['g','A day of gains and happiness.','लाभ और प्रसन्नता का दिन।'],
+ ['c','Expenses may rise; decide after careful thought.','खर्च बढ़ सकते हैं, सोच-समझकर निर्णय लें।']];
+const BLV={g:['Auspicious day','शुभ दिन'],m:['Ordinary day','सामान्य दिन'],c:['Day for care','सावधानी का दिन']};
+const BDO={g:['Good time to start new work','नए काम की शुरुआत के लिए अच्छा समय'],m:['Finish your everyday work steadily','रोज़मर्रा के काम धैर्य से पूरे करें'],c:['Remember Maa Durga and stick to planned work','माँ दुर्गा का स्मरण करें, पहले से तय काम ही करें']};
+const BAV={m:['Avoid hasty decisions','जल्दबाज़ी के निर्णयों से बचें'],c:['Avoid big deals and new commitments','बड़े लेन-देन और नए वादों से बचें']};
+const bn=a=>a[lang==='hi'?1:0];
+let bRashi=-1,bDay=0;try{const v=+localStorage.getItem('mdm-rashi');if(v>=0&&v<12&&localStorage.getItem('mdm-rashi')!==null)bRashi=v}catch(e){}
+
+/* name letter -> rashi */
+const HV={'अ':'अ','आ':'अ','इ':'इ','ई':'इ','उ':'उ','ऊ':'उ','ए':'ए','ऐ':'ए','ओ':'ओ','औ':'ओ'};
+const HM={'ि':'ी','ी':'ी','ु':'ू','ू':'ू','े':'े','ै':'े','ो':'ो','ौ':'ो','ा':'ा'};
+const hcons=c=>({'श':'स','ड़':'ड','ढ़':'ढ'}[c]||c);
+const isCons=c=>c>='क'&&c<='ह';
+const NAMEMAP=(()=>{const m={};RASHI.forEach((r,i)=>r.l.split(' ').forEach(e=>{let k;if(e.length===1)k=e;else k=hcons(e[0])+(HM[e[1]]||e[1]);m[k]=i}));return m})();
+function nameRashi(s){s=String(s||'').normalize('NFC').replace(/़/g,'').trim();if(!s)return null;
+ const c0=s[0];
+ if(HV[c0])return {i:NAMEMAP[HV[c0]],syl:c0};
+ if(isCons(c0)){let i=1;while(s[i]==='्'&&isCons(s[i+1]))i+=2;const mt=HM[s[i]]||'ा',cons=hcons(c0),syl=s.slice(0,i+(HM[s[i]]?1:0));
+  if(NAMEMAP[cons+mt]!==undefined)return {i:NAMEMAP[cons+mt],syl};if(NAMEMAP[cons]!==undefined)return {i:NAMEMAP[cons],syl};
+  const alt=mt==='ा'?['ा','ी','ू','े','ो']:[mt];for(const a of alt)if(NAMEMAP[cons+a]!==undefined)return {i:NAMEMAP[cons+a],syl};return null}
+ const lo=s.toLowerCase().replace(/[^a-z]/g,'');if(!lo)return null;
+ const find=w=>{let best=null;RASHI.forEach((r,i)=>r.lat.split(' ').forEach(p=>{if(w.startsWith(p)&&(!best||p.length>best.p.length))best={i,p}}));return best};
+ let best=find(lo);if(best)return {i:best.i,syl:s.slice(0,best.p.length)};
+ const red=lo.replace(/^([bcdfgjklmnpqstvwxz]h?)[rylv]/,'$1');if(red!==lo&&(best=find(red)))return {i:best.i,syl:s.slice(0,best.p.length+1)};return null}
+
+function bhagyaFor(ri,day){const P=dayPanchang(day),[y2,m2,d2]=ymd(addDay(day,1)),j0=PJ.jd(P.st.rise),j1=PJ.jd(PJ.sunTimes(y2,m2,d2,LAT,LON,IST).rise);
+ const mr=Math.floor(PJ.moonSid(j0)/30),h=(mr-ri+12)%12,H=BHOUSE[h];let ch=null;
+ if(Math.floor(PJ.moonSid(j1)/30)!==mr){const jc=PJ.nextCross(PJ.moonSid,j0,30,2);ch={at:PJ.fromJd(jc),r:(mr+1)%12}}
+ const W=BWD[P.wd],cols=[W[0]];if(RASHI[ri].c!==W[0])cols.push(RASHI[ri].c);
+ const dos=[bn(W[1]),bn(BDO[H[0]])],avoid=[(lang==='hi'?'राहु काल ':'Rahu kaal ')+pT(P.rk[0],day)+' – '+pT(P.rk[1],day)+(lang==='hi'?' में नया काम शुरू न करें':': don\'t start new work'),
+  (lang==='hi'?nm(PN.disha[P.wd])+' दिशा की यात्रा टालें (दिशा शूल)':'Avoid travel towards the '+nm(PN.disha[P.wd])+' (disha shool)')];
+ if(BAV[H[0]])avoid.push(bn(BAV[H[0]]));
+ return {P,mr,h,lv:H[0],line:lang==='hi'?H[2]:H[1],ch,cols,dos,avoid}}
+
+function renderBhagya(){const G=$('rGrid');if(!G)return;
+ G.setAttribute('aria-label',t('bd_pick'));
+ G.innerHTML=RASHI.map((r,i)=>`<button type="button" class="rchip" data-r="${i}" aria-pressed="${i===bRashi}"><span class="sy" aria-hidden="true">${r.sy}</span>${esc(bn([r.en,r.hi]))}</button>`).join('');
+ $('nIn').placeholder=t('bd_name_ph');
+ const R=$('bdRes');
+ if(bRashi<0){R.innerHTML=`<div class="bdempty"><span class="om">ॐ</span>${esc(t('bd_empty'))}</div>`;return}
+ const day=addDay(istStr(Date.now()),bDay);let B;try{B=bhagyaFor(bRashi,day)}catch(e){R.innerHTML=`<p class="muted">${esc(t('offline'))}</p>`;return}
+ const r=RASHI[bRashi],[y,m,d]=ymd(day),dObj=new Date(Date.UTC(y,m-1,d,6));
+ const moonTxt=lang==='hi'?`आज चंद्रमा ${RASHI[B.mr].hi} राशि में है${B.ch?` (${pT(B.ch.at,day)} के बाद ${RASHI[B.ch.r].hi} में)`:''} · आपकी राशि से ${B.h+1}वाँ भाव`:`The Moon is in ${RASHI[B.mr].en}${B.ch?` (moves to ${RASHI[B.ch.r].en} after ${pT(B.ch.at,day)})`:''} · house ${B.h+1} from your rashi`;
+ R.innerHTML=`<div class="bdtop"><span class="bdsy" aria-hidden="true">${r.sy}</span><div><h3>${esc(bn([r.en,r.hi]))}</h3><span class="dd">${esc(dObj.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}))}</span></div>
+  <div class="bddays" role="group" aria-label="${esc(t('bd_day'))}"><button type="button" data-bd="0" aria-pressed="${bDay===0}">${esc(t('bd_today'))}</button><button type="button" data-bd="1" aria-pressed="${bDay===1}">${esc(t('bd_tomorrow'))}</button></div></div>
+  <span class="lvl ${B.lv}">${esc(bn(BLV[B.lv]))}</span><p class="bdline">${esc(B.line)}</p><p class="moonl">${esc(moonTxt)}</p>
+  <div class="bdrow"><div class="bdbox"><h4>${esc(t('bd_wear'))}</h4><div class="sw">${B.cols.map(c=>`<span><i style="background:${BCOL[c][2]}"></i>${esc(bn(BCOL[c]))}</span>`).join('')}</div></div>
+  <div class="bdbox"><h4>${esc(t('bd_do'))}</h4><ul>${B.dos.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="bdbox"><h4>${esc(t('bd_avoid'))}</h4><ul>${B.avoid.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+  <div class="bdfoot"><button class="btn" type="button" id="bdShare">${SHARE_ICON}<span>${esc(t('sh_share'))}</span></button><a class="btn" href="#panchang">${esc(t('bd_panchang'))}</a></div>
+  <p class="bdnote">${esc(t('bd_note'))}</p>`;
+ $('bdShare').onclick=()=>shareBhagya(B,day)}
+
+$('rGrid').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;bRashi=+b.dataset.r;try{localStorage.setItem('mdm-rashi',bRashi)}catch(err){}renderBhagya();if(matchMedia('(max-width:860px)').matches)$('bdRes').scrollIntoView({behavior:'smooth',block:'start'})});
+$('bdRes').addEventListener('click',e=>{const b=e.target.closest('[data-bd]');if(!b)return;bDay=+b.dataset.bd;renderBhagya()});
+$('nIn').addEventListener('input',()=>{const v=$('nIn').value,o=$('nOut'),f=nameRashi(v);
+ if(!v.trim()){o.textContent='';return}
+ if(!f||f.i===undefined){o.textContent=t('bd_name_none');return}
+ const r=RASHI[f.i];o.textContent=lang==='hi'?`नाम राशि: ${r.hi} ${r.sy} ("${f.syl}" से)`:`Name rashi: ${r.en} ${r.sy} (from "${f.syl}")`;
+ if(bRashi!==f.i){bRashi=f.i;try{localStorage.setItem('mdm-rashi',bRashi)}catch(err){}renderBhagya()}});
+
+function bhagyaText(B,day){const r=RASHI[bRashi],hi=lang==='hi',[y,m,d]=ymd(day),ds=new Date(Date.UTC(y,m-1,d,6)).toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+ const s=S.settings||{},L=[hi?'🙏 जय माता दी 🙏':'🙏 Jai Mata Di 🙏',(hi?'भाग्य दर्पण':'Bhagya Darpan')+' · '+(pick(s,'name')||''),'━━━━━━━━━━',
+  `${r.sy} ${bn([r.en,r.hi])} · ${ds}`,`✨ ${bn(BLV[B.lv])}: ${B.line}`,`🎨 ${hi?'शुभ रंग':'Colours to wear'}: ${B.cols.map(c=>bn(BCOL[c])).join(', ')}`,
+  `✅ ${B.dos.join(' · ')}`,`⛔ ${B.avoid[0]}`,'━━━━━━━━━━',(hi?'अपनी राशि देखें: ':'See your rashi: ')+SITE_URL+'#bhagya'];return L.join('\n')}
+
+async function bhagyaCard(B,day){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;let x=c.getContext('2d');
+ try{await document.fonts.load('64px "Yatra One"');await document.fonts.load('700 40px "Mukta"');await document.fonts.load('400 34px "Mukta"')}catch(e){}
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7d0a10');g.addColorStop(.55,'#b0141c');g.addColorStop(1,'#e2660f');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(242,165,22,.18)';x.beginPath();x.arc(W/2,250,330,0,Math.PI*2);x.fill();
+ const r=RASHI[bRashi],hi=lang==='hi',[y,m,d]=ymd(day),ds=new Date(Date.UTC(y,m-1,d,6)).toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+ const ctr=(t,yy,f,col)=>{x.font=f;x.fillStyle=col;x.textAlign='center';x.fillText(t,W/2,yy)};
+ const wrap=(t,xx,yy,maxW,lh,f,col)=>{x.font=f;x.fillStyle=col;x.textAlign='left';const w=t.split(' ');let line='';for(const v of w){const tt=line?line+' '+v:v;if(x.measureText(tt).width>maxW&&line){x.fillText(line,xx,yy);yy+=lh;line=v}else line=tt}if(line){x.fillText(line,xx,yy);yy+=lh}return yy};
+ ctr('॥ जय माता दी ॥',96,'400 40px "Yatra One",serif','#ffd77a');
+ ctr(pick(S.settings||{},'name')||'',150,'600 34px "Mukta",sans-serif','#ffe9cf');
+ ctr(hi?'भाग्य दर्पण':'Bhagya Darpan',250,'400 84px "Yatra One",serif','#ffffff');
+ ctr(ds,310,'400 34px "Mukta",sans-serif','#ffe9cf');
+ ctr(r.sy,440,'110px serif','#ffd77a');ctr(bn([r.en,r.hi]),520,'400 64px "Yatra One",serif','#ffffff');
+ const lv=bn(BLV[B.lv]),lc={g:'#d7f5c8',m:'#ffe7a8',c:'#ffd0d0'}[B.lv];x.font='700 38px "Mukta",sans-serif';const lw=x.measureText(lv).width+60;
+ x.fillStyle=lc;x.beginPath();x.roundRect((W-lw)/2,560,lw,66,33);x.fill();ctr(lv,606,'700 38px "Mukta",sans-serif','#3a0a0c');
+ const base=x,L2=document.createElement('canvas');L2.width=W;L2.height=H;const x2=L2.getContext('2d');x=x2;
+ let yy=wrap(B.line,110,740,W-220,50,'600 38px "Mukta",sans-serif','#3a0a0c')+14;
+ x.font='700 32px "Mukta",sans-serif';x.fillStyle='#86090f';x.textAlign='left';x.fillText((hi?'🎨 शुभ रंग':'🎨 Colours to wear'),110,yy);let sx=110+x.measureText(hi?'🎨 शुभ रंग':'🎨 Colours to wear').width+26;
+ B.cols.forEach(ci=>{x.fillStyle=BCOL[ci][2];x.strokeStyle='#d9c2a8';x.lineWidth=3;x.beginPath();x.arc(sx+16,yy-11,16,0,Math.PI*2);x.fill();x.stroke();x.fillStyle='#3a0a0c';x.font='600 32px "Mukta",sans-serif';x.fillText(bn(BCOL[ci]),sx+40,yy);sx+=40+x.measureText(bn(BCOL[ci])).width+30});
+ yy+=60;x.font='700 32px "Mukta",sans-serif';x.fillStyle='#1f6b1a';x.fillText(hi?'✅ क्या करें':'✅ Do',110,yy);yy+=46;
+ for(const v of B.dos)yy=wrap('• '+v,120,yy,W-250,42,'400 31px "Mukta",sans-serif','#3a0a0c');
+ yy+=12;x.font='700 32px "Mukta",sans-serif';x.fillStyle='#9a1414';x.fillText(hi?'⛔ क्या न करें':'⛔ Avoid',110,yy);yy+=46;
+ for(const v of B.avoid.slice(0,2))yy=wrap('• '+v,120,yy,W-250,42,'400 31px "Mukta",sans-serif','#3a0a0c');
+ x=base;const bh=Math.min(yy-670+10,1240-670);x.fillStyle='rgba(255,255,255,.95)';x.beginPath();x.roundRect(70,670,W-140,bh,36);x.fill();x.drawImage(L2,0,0);
+ const fy=Math.min(670+bh+70,1278);
+ ctr(hi?'अपनी राशि देखें':'See your rashi',fy,'600 32px "Mukta",sans-serif','#ffe9cf');
+ ctr(SITE_URL.replace(/^https:\/\//,'').replace(/\/$/,''),fy+44,'400 28px "Mukta",sans-serif','#ffd77a');
+ return await new Promise(res=>c.toBlob(res,'image/png'))}
+
+async function shareBhagya(B,day){const txt=bhagyaText(B,day),title=(lang==='hi'?'भाग्य दर्पण':'Bhagya Darpan')+' · '+bn([RASHI[bRashi].en,RASHI[bRashi].hi]);
+ if(navigator.share&&matchMedia('(hover: none)').matches){
+  try{const bl=await bhagyaCard(B,day);if(bl){const fl=new File([bl],'bhagya-darpan.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[fl]})){await navigator.share({files:[fl],title,text:txt});return}}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.share({title,text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
+ openShareMenu(title,txt)}
+
+function renderAll(){initStats();renderNotices();$('footVer').textContent=APP_VER==='dev'?'':(lang==='hi'?'संस्करण ':'Version ')+APP_VER;renderHead();renderTimes();renderPanchang();renderHeroTithi();renderDeities();renderBhagya();renderEvents();renderSeva();renderGallery();if(S.canEdit)renderAdmin()}
 $('langBtn').onclick=()=>{lang=lang==='hi'?'en':'hi';try{localStorage.setItem('mdm-lang',lang)}catch(e){}applyLang()};
 
 /* ---------- admin ---------- */
