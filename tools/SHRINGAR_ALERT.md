@@ -21,8 +21,35 @@ Free, no account and no phone number needed.
    topic name → Subscribe. Allow notifications.
 3. Test: Actions → *Shringar alert* → *Run workflow*, untick *Only check*.
 
-Optional variables: `ADMIN_URL` (page the notification opens; default the admin page),
+Optional: the `UPLOAD_URL` secret (upload link the notification opens; see below), or the `ADMIN_URL` variable (default the admin page),
 `NTFY_SERVER` (default `https://ntfy.sh`).
+
+## Upload link (no sign-in for the admin)
+
+The admin uploads today's shringar photo from a small page, with no Claude or Google sign-in:
+`https://<worker>.workers.dev/?k=<UPLOAD_KEY>`, then the PIN. The page shrinks the photo on the
+phone (which also removes location data). The service (`tools/upload-worker/worker.js`, a free
+Cloudflare Worker) commits it to `tools/uploads/` and records it in `tools/shringar_uploads.json`.
+The *Rebuild site after shringar upload* workflow then publishes the website within a few minutes.
+Uploads go live without review, so the page asks for deity photos only, no faces.
+
+The build applies these uploads on top of the admin page's content (same or newer date wins),
+so the daily sync does not overwrite them. Uploads do not appear on the claude.ai admin page.
+
+One-time setup (Tarun):
+1. **GitHub key:** github.com → Settings → Developer settings → Personal access tokens →
+   *Fine-grained tokens* → Generate new token. Repository access: *Only select repositories* →
+   this repo. Permissions → Repository → **Contents: Read and write** (nothing else).
+   Expiration: up to a year; set a reminder to renew it.
+2. **Cloudflare:** sign up free at dash.cloudflare.com → *Workers & Pages* → *Create* →
+   *Create Worker* → name `mdm-upload` → Deploy → *Edit code* → replace everything with
+   `tools/upload-worker/worker.js` → Deploy.
+3. Worker → *Settings* → *Variables and secrets* → add three **Secrets**:
+   `GITHUB_TOKEN` (step 1), `UPLOAD_KEY` (long random key), `UPLOAD_PIN` (4–6 digits).
+4. The upload link is `https://mdm-upload.<your-subdomain>.workers.dev/?k=<UPLOAD_KEY>`.
+   Add it to GitHub as the repository secret `UPLOAD_URL`, so the morning alert opens it.
+5. Share the link and PIN only with the admins. To lock someone out, change `UPLOAD_KEY`
+   and/or `UPLOAD_PIN` in Cloudflare (and update `UPLOAD_URL`).
 
 ## WhatsApp (later): one-time setup
 

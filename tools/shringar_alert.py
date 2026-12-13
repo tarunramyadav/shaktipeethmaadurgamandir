@@ -48,6 +48,8 @@ def main():
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date()
     snap = json.load(open(os.path.join(HERE, "snapshot.json"), encoding="utf-8"))
     settings = snap.get("docs", {}).get("site/settings", {})
+    up_path = os.path.join(HERE, "shringar_uploads.json")
+    uploads = json.load(open(up_path, encoding="utf-8")) if os.path.exists(up_path) else {}
     deities = {d["id"]: d.get("data", {}) for d in snap.get("cols", {}).get("deities", [])}
 
     wanted = [x.strip() for x in env("SHRINGAR_DEITIES", "maa-durga").split(",") if x.strip()]
@@ -58,6 +60,9 @@ def main():
             continue
         has_photo = bool(settings.get("sh_" + did))
         date = str(settings.get("sh_" + did + "_date") or "")[:10]
+        u = uploads.get(did) if isinstance(uploads.get(did), dict) else {}
+        if u.get("image") and str(u.get("date", ""))[:10] >= date:
+            has_photo, date = True, str(u["date"])[:10]
         if not (has_photo and date == today.isoformat()):
             d = deities[did]
             missing.append(d.get("nameHi") or d.get("name") or did)

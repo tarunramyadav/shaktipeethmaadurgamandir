@@ -26,7 +26,7 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_SERVER: ${{ vars.NTFY_SERVER }}
-          ADMIN_URL: ${{ vars.ADMIN_URL }}
+          ADMIN_URL: ${{ secrets.UPLOAD_URL || vars.ADMIN_URL }}
           WA_TOKEN: ${{ secrets.WA_TOKEN }}
           WA_PHONE_ID: ${{ secrets.WA_PHONE_ID }}
           WA_ADMIN_TO: ${{ secrets.WA_ADMIN_TO }}
