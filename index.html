@@ -1495,7 +1495,7 @@ const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const img=id=>id?'img/'+encodeURIComponent(id)+'.jpg':'';
 const thumb=id=>id?'img/t/'+encodeURIComponent(id)+'.jpg':'',mid=id=>id?'img/m/'+encodeURIComponent(id)+'.jpg':'',vsrc=id=>id?'img/'+encodeURIComponent(id)+'.mp4':'';
 const CAN_DL=true;
-const APP_VER='v2026.12.13.1637';
+const APP_VER='v2026.12.13.1640';
 const pad=n=>String(n).padStart(2,'0');
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
@@ -1704,7 +1704,7 @@ function dayFests(day,P){const list=(FEST[day]||[]).slice(),has=w=>list.some(x=>
  if(P.ti===7&&!has('Ashtami'))out.push({txt:lang==='hi'?'मासिक दुर्गाष्टमी':'Masik Durgashtami'});
  if(P.sank&&!has('Sankranti'))out.push({txt:`${nm(PN.rashi[P.sank.r])} ${t('p_sank')} (${pT(P.sank.at,day)})`});return out}
 function renderDeities(){const D=S.deities;$('deities').hidden=!(D&&D.length);if(!D||!D.length)return;
- $('dgr').innerHTML=D.map(d=>{const nm=pick(d,'name'),alt=lang==='hi'?d.name:(d.nameHi||''),f=shFresh(d.id),im=f?f.im:d.image;return `<article class="dcard"><div class="arch">${im?`<button type="button" data-dsh="${esc(d.id)}" aria-label="${esc(nm)}"><img src="${esc(mid(im))}" alt="${esc(nm)}" loading="lazy"></button>`:''}${f?`<span class="shrib">${esc(shLabel(f))} · ${esc(fmtD(f.d,{day:'numeric',month:'short'}))}</span>`:''}</div><h3>${esc(nm)}</h3>${alt&&alt!==nm?`<p class="hn">${esc(alt)}</p>`:''}${pick(d,'desc')?`<p>${esc(pick(d,'desc'))}</p>`:''}</article>`}).join('')}
+ $('dgr').innerHTML=D.map(d=>{const nm=pick(d,'name'),alt=lang==='hi'?d.name:(d.nameHi||''),f=shFresh(d.id),im=f?f.im:d.image;return `<article class="dcard"><div class="arch">${im?`<button type="button" data-dsh="${esc(d.id)}" aria-label="${esc(nm)}"><img src="${esc(mid(im))}" alt="${esc(nm)}" loading="lazy"></button>`:''}</div><h3>${esc(nm)}</h3>${alt&&alt!==nm?`<p class="hn">${esc(alt)}</p>`:''}${pick(d,'desc')?`<p>${esc(pick(d,'desc'))}</p>`:''}</article>`}).join('')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').hidden=true});
 $('dgr').addEventListener('click',e=>{const b=e.target.closest('[data-dsh]');if(!b)return;const d=(S.deities||[]).find(x=>x.id===b.dataset.dsh);if(!d)return;const f=shFresh(d.id);openLb([{image:f?f.im:d.image,caption:pick(d,'name')+(f?' · '+shLabel(f)+', '+fmtD(f.d,{day:'numeric',month:'long'}):'')}],0)});
 $('heroSh').onclick=()=>{const id=MAIN_DEITY(),f=id&&shFresh(id);if(!f)return;const d=(S.deities||[]).find(x=>x.id===id)||{};openLb([{image:f.im,caption:pick(d,'name')+' · '+shLabel(f)+', '+fmtD(f.d,{day:'numeric',month:'long'})}],0)};
