@@ -81,7 +81,7 @@ def main():
         msg = {
             "topic": topic,
             "title": "आज का श्रृंगार फ़ोटो बाकी है",
-            "message": f"जय माता दी 🙏 आज {day_hi} को {names_hi} के श्रृंगार का फ़ोटो अभी वेबसाइट पर नहीं है। यहाँ टैप करके फ़ोटो अपलोड करें।",
+            "message": "यहाँ टैप करके फ़ोटो अपलोड करें।\nजय माता दी 🙏",
             "click": env("ADMIN_URL", ADMIN_URL_DEFAULT),
             "tags": ["pray", "camera"],
             "priority": 4,
