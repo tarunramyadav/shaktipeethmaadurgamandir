@@ -83,9 +83,12 @@ img{max-width:100%;display:block}
 .hero h1{font-size:clamp(34px,4.2vw,56px);color:#fff}
 .tag{font-size:18px;margin:14px 0 18px;max-width:30em;color:#ffeede}
 .nextc{display:inline-grid;margin-bottom:12px!important;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;background:rgba(58,10,12,.5);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 16px;margin-bottom:18px}
-.nextc .t{grid-row:span 2;font:400 26px "Yatra One",serif;color:var(--mari);white-space:nowrap}
+.nextc .t{grid-row:span 3;font:400 26px "Yatra One",serif;color:var(--mari);white-space:nowrap}
 .nextc .l{font-size:13px;color:#ffd9c2}
 .nextc .n{font-weight:700;font-size:16px}
+.nextc .in{font-size:13px;color:var(--mari);font-weight:700}
+.nxl{margin:0 0 14px;padding:10px 14px;border-left:4px solid var(--red);background:rgba(242,165,22,.12);border-radius:10px;font-size:15px}
+.nxl b{color:var(--red)}
 .htithi{margin:0 0 18px;font-size:16px;color:#ffe2cf}
 .htithi b{color:var(--mari);font-weight:700}
 .hbtns{display:flex;gap:12px;flex-wrap:wrap}
@@ -994,7 +997,7 @@ img{max-width:100%;display:block}
     <p class="tag" id="heroTag"></p>
     <p class="htithi" id="heroTithi"></p>
     <button class="hsh" type="button" id="heroSh" hidden></button>
-    <div class="nextc" id="nextc" hidden><span class="t" id="nextT"></span><span class="l" data-i="next_aarti">Next aarti</span><span class="n" id="nextN"></span></div>
+    <div class="nextc" id="nextc" hidden><span class="t" id="nextT"></span><span class="l" data-i="next_aarti">Next aarti</span><span class="n" id="nextN"></span><span class="in" id="nextIn"></span></div>
     <div class="hbtns"><a class="btn fill" href="#darshan" data-i="see_timings">Darshan timings</a><a class="btn" href="#seva" data-i="offer_seva">Offer seva</a></div>
   </div>
 </section>
@@ -1053,6 +1056,7 @@ img{max-width:100%;display:block}
   <div class="wrap">
     <h2 data-i="darshan_title">Darshan &amp; aarti timings</h2>
     <p class="muted" id="todayLine"></p>
+    <p class="nxl" id="nxLine" hidden></p>
     <div class="dgrid">
       <div class="tgrid" id="timesList"><p class="muted" data-i="loading">Loading…</p></div>
       <div class="pujc" id="pujCard" hidden><span class="pji" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6c4 6 6 9 6 13a6 6 0 0 1-12 0c0-4 2-7 6-13z" fill="#f2a516"/><path d="M24 13c2 3 3 5 3 7a3 3 0 0 1-6 0c0-2 1-4 3-7z" fill="#fff3c4"/><path d="M8 30h32c0 6-7 11-16 11S8 36 8 30z" fill="#b5651d"/><path d="M6 30h36" stroke="#86090f" stroke-width="2.5" stroke-linecap="round"/></svg></span><div><p class="pjk" id="pjK"></p><p class="pjn" id="pjN"></p><p class="pjs" id="pjS"></p></div></div>
@@ -1254,6 +1258,7 @@ details.past summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .lb p{color:#fff;text-align:center;margin:12px auto 0;max-width:60ch}
 .lb .btn{color:#fff}
 #lbClose{position:absolute;top:14px;right:14px;z-index:2}
+#lbShare{position:absolute;top:14px;left:14px;z-index:2;gap:6px}
 .lbnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;min-width:48px;min-height:48px;justify-content:center;font-size:22px;background:rgba(0,0,0,.35)}
 #lbPrev{left:10px}#lbNext{right:10px}
 .lbn{display:block;color:var(--mari);font-size:13px;margin-top:4px}
@@ -1283,7 +1288,7 @@ details.past summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     <div id="gBody" tabindex="0"><p class="muted" data-i="loading">Loading…</p></div>
   </div>
 </section>
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo"><button class="btn" type="button" id="lbClose" data-i="close">Close</button><button class="btn lbnav" type="button" id="lbPrev" aria-label="Previous photo">‹</button><button class="btn lbnav" type="button" id="lbNext" aria-label="Next photo">›</button><div><img id="lbImg" alt=""><video id="lbVid" muted loop playsinline controls hidden></video><p><span id="lbCap"></span><span class="lbn" id="lbN"></span></p></div></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo"><button class="btn" type="button" id="lbClose" data-i="close">Close</button><button class="btn" type="button" id="lbShare"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7a3 3 0 0 0 .1.8L8.4 11.2a3 3 0 1 0 0 3.6l6.7 3.4A3 3 0 1 0 18 16Z"/></svg><span data-i="sh_share">Share</span></button><button class="btn lbnav" type="button" id="lbPrev" aria-label="Previous photo">‹</button><button class="btn lbnav" type="button" id="lbNext" aria-label="Next photo">›</button><div><img id="lbImg" alt=""><video id="lbVid" muted loop playsinline controls hidden></video><p><span id="lbCap"></span><span class="lbn" id="lbN"></span></p></div></div>
 
 <style>
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--wash)}
@@ -1463,7 +1468,7 @@ const st=()=>Object.assign({},DEF,S.settings||{});
 const pick=(o,k)=>(lang==='hi'&&o[k+'Hi'])?o[k+'Hi']:(o[k]||'');
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const img=id=>id?'/_blob/'+encodeURIComponent(id):'';
-const thumb=id=>img(id),vsrc=id=>img(id);
+const thumb=id=>img(id),mid=id=>img(id),vsrc=id=>img(id);
 const CAN_DL=false;
 const APP_VER='dev';
 const pad=n=>String(n).padStart(2,'0');
@@ -1489,8 +1494,8 @@ function renderHead(){const s=st();const main=lang==='hi'?(s.nameHi||s.name):s.n
  $('heroTag').textContent=pick(s,'tagline');$('notice').textContent=pick(s,'notice');$('notice').hidden=!s.notice;
  {const soon=!!s.aboutSoon;$('aboutText').textContent=soon?t('about_soon_txt'):pick(s,'about');$('aboutBadge').hidden=!soon}$('addr').textContent=pick(s,'address');
  const mu=safeUrl(s.mapsUrl);$('mapBtn').hidden=!mu;if(mu)$('mapBtn').href=mu;
- {const mf=MAIN_DEITY()&&shFresh(MAIN_DEITY()),h1=(mf&&mf.im)||s.heroImage||s.deityImage,h2=s.heroImage2,dI=$('dImg'),wI=$('wImg');const u1=h1?img(h1):'',u2=h2?img(h2):'';if(dI.getAttribute('href')!==u1){u1?dI.setAttribute('href',u1):dI.removeAttribute('href')}if(wI.getAttribute('href')!==u2){u2?wI.setAttribute('href',u2):wI.removeAttribute('href')}}
- {const k=s.aboutSoon?'soon':(s.deityImage||'');if($('deity').dataset.k!==k){$('deity').dataset.k=k;$('deity').innerHTML=s.aboutSoon?SH_TEMPLE:s.deityImage?`<img src="${esc(img(s.deityImage))}" alt="Maa Durga">`:'<span class="om">ॐ</span>'}}
+ {const mf=MAIN_DEITY()&&shFresh(MAIN_DEITY()),h1=(mf&&mf.im)||s.heroImage||s.deityImage,h2=s.heroImage2,dI=$('dImg'),wI=$('wImg');const u1=h1?mid(h1):'',u2=h2?mid(h2):'';if(dI.getAttribute('href')!==u1){u1?dI.setAttribute('href',u1):dI.removeAttribute('href')}if(wI.getAttribute('href')!==u2){u2?wI.setAttribute('href',u2):wI.removeAttribute('href')}}
+ {const k=s.aboutSoon?'soon':(s.deityImage||'');if($('deity').dataset.k!==k){$('deity').dataset.k=k;$('deity').innerHTML=s.aboutSoon?SH_TEMPLE:s.deityImage?`<img src="${esc(mid(s.deityImage))}" alt="Maa Durga" loading="lazy">`:'<span class="om">ॐ</span>'}}
  const ph=(s.phone||'').trim(),wa=(s.whatsapp||'').replace(/\D/g,'');
  {const cn=pick(s,'contactName'),cr=pick(s,'contactRole');const parts=[];if(cn)parts.push(`<b>${esc(cn)}</b>`+(cr?` (${esc(cr)})`:''));if(ph)parts.push(`<span style="white-space:nowrap">${esc(ph)}</span>`);if(s.email)parts.push(esc(s.email));$('contactTxt').innerHTML=parts.join('<br>')||esc(t('no_contact'));$('footContact').innerHTML=[cn?esc(cn)+(cr?', '+esc(cr):''):'',ph?`<span style="white-space:nowrap">${esc(ph)}</span>`:''].filter(Boolean).join('<br>')}
  $('contactBtns').innerHTML=(wa?`<a class="btn wa" href="https://wa.me/${esc(wa)}?text=${esc(encodeURIComponent(t('wa_hello')))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg>${esc(t('whatsapp'))}</a>`:'')+(ph?`<a class="btn" href="tel:${esc(ph.replace(/[^\d+]/g,''))}">${esc(t('call'))}</a>`:'');
@@ -1501,19 +1506,23 @@ function renderHead(){const s=st();const main=lang==='hi'?(s.nameHi||s.name):s.n
  $('sampleNote').hidden=!s.isSample;$('footNote').textContent=s.isSample?t('sample'):'';
  const d=new Date();$('todayLine').textContent=t('today')+': '+d.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
 
-function renderTimes(){const L=$('timesList');if(!S.timings){L.innerHTML=`<p class="muted">${esc(stateMsg())}</p>`;$('nextc').hidden=true;return}
- if(!S.timings.length){L.innerHTML=`<p class="muted">${esc(t('no_times'))}</p>`;$('nextc').hidden=true;return}
+function inTxt(hm,tom){const n=new Date(),[H,M]=hm.split(':').map(Number);let m=H*60+M-(n.getHours()*60+n.getMinutes());if(tom||m<0)m+=1440;const h=Math.floor(m/60),mm=m%60;
+ if(lang==='hi')return m<1?'अभी':(h?h+' घंटे ':'')+(mm?mm+' मिनट ':'')+'में';return m<1?'now':'in '+(h?h+' h ':'')+(mm?mm+' min':'').trim()}
+function renderTimes(){const L=$('timesList');if(!S.timings){L.innerHTML=`<p class="muted">${esc(stateMsg())}</p>`;$('nextc').hidden=true;$('nxLine').hidden=true;return}
+ if(!S.timings.length){L.innerHTML=`<p class="muted">${esc(t('no_times'))}</p>`;$('nextc').hidden=true;$('nxLine').hidden=true;return}
  const now=new Date(),hm=pad(now.getHours())+':'+pad(now.getMinutes());const tt=S.timings.filter(x=>/^\d{2}:\d{2}$/.test(x.time||''));
  let nx=tt.find(x=>x.time>hm),tm=false;if(!nx&&tt.length){nx=tt[0];tm=true}
  const tile=x=>{const on=nx&&x.id===nx.id,n=pick(x,'note');return `<div class="tt${on?' now':''}">${on?`<span class="nx">${esc(tm?t('tomorrow'):t('t_next'))}</span>`:''}<span class="tm">${esc(fmtT(x.time))}</span><span class="nm">${esc(pick(x,'label'))}</span>${n?`<span class="nt">${esc(n)}</span>`:''}</div>`};
  const ses=[[t('t_morning'),S.timings.filter(x=>(x.time||'')<'12:00')],[t('t_evening'),S.timings.filter(x=>(x.time||'')>='12:00')]].filter(s=>s[1].length);
  L.innerHTML=ses.map(([hd,a])=>`<div><p class="tsl">${esc(hd)}</p><div class="trow">${a.map(tile).join('')}</div></div>`).join('');
  const aarti=tt.filter(x=>/aarti|आरती/i.test(x.label+(x.labelHi||'')));let na=aarti.find(x=>x.time>hm),tm2=false;if(!na&&aarti.length){na=aarti[0];tm2=true}
- if(na){$('nextT').textContent=fmtT(na.time);$('nextN').textContent=pick(na,'label')+(tm2?' · '+t('tomorrow'):'');$('nextc').hidden=false}else $('nextc').hidden=true}
+ if(na){const it=inTxt(na.time,tm2);$('nextT').textContent=fmtT(na.time);$('nextN').textContent=pick(na,'label')+(tm2?' · '+t('tomorrow'):'');$('nextIn').textContent=it;$('nextc').hidden=false;
+  const X=$('nxLine');X.innerHTML=`${esc(t('next_aarti'))}: <b>${esc(pick(na,'label'))}</b>, ${esc(fmtT(na.time))}${tm2?' ('+esc(t('tomorrow'))+')':''} · ${esc(it)}`;X.hidden=false}else{$('nextc').hidden=true;$('nxLine').hidden=true}}
+setInterval(()=>{if(S.timings&&S.timings.length)renderTimes()},60000);
 
 function renderEvents(){const E=$('evList'),F=$('festBody');if(!S.events){E.innerHTML=`<p class="empty">${esc(stateMsg())}</p>`;F.innerHTML=`<p class="fd">${esc(stateMsg())}</p>`;return}
  const td=todayStr(),up=S.events.filter(e=>(e.endDate||e.date)>=td),past=S.events.filter(e=>(e.endDate||e.date)<td).reverse();
- E.innerHTML=up.length?up.map(e=>{const d=pd(e.date);return `<article class="ev">${e.image?`<img src="${esc(img(e.image))}" alt="" loading="lazy">`:''}<div class="evb"><div class="dt"><b>${d.getDate()}</b><span>${esc(d.toLocaleDateString(loc(),{month:'short'}))}</span></div><div><h3>${esc(pick(e,'title'))}</h3><p class="when">${esc(fmtD(e.date))}${e.endDate&&e.endDate!==e.date?' – '+esc(fmtD(e.endDate)):''}${pick(e,'time')?' · '+esc(pick(e,'time')):''}</p>${pick(e,'desc')?`<p>${esc(pick(e,'desc'))}</p>`:''}${SHARE_BTN('e:'+esc(e.id))}</div></div></article>`}).join(''):`<p class="empty">${esc(t('no_events'))}</p>`;
+ E.innerHTML=up.length?up.map(e=>{const d=pd(e.date);return `<article class="ev">${e.image?`<img src="${esc(mid(e.image))}" alt="" loading="lazy">`:''}<div class="evb"><div class="dt"><b>${d.getDate()}</b><span>${esc(d.toLocaleDateString(loc(),{month:'short'}))}</span></div><div><h3>${esc(pick(e,'title'))}</h3><p class="when">${esc(fmtD(e.date))}${e.endDate&&e.endDate!==e.date?' – '+esc(fmtD(e.endDate)):''}${pick(e,'time')?' · '+esc(pick(e,'time')):''}</p>${pick(e,'desc')?`<p>${esc(pick(e,'desc'))}</p>`:''}${SHARE_BTN('e:'+esc(e.id))}</div></div></article>`}).join(''):`<p class="empty">${esc(t('no_events'))}</p>`;
  $('pastBox').hidden=!past.length;const GG=typeof gGroups==='function'?gGroups():[];$('pastList').innerHTML=past.slice(0,40).map(e=>{const gr=GG.find(g=>g.f&&g.f.test(e.title||''));return `<li>${esc(fmtD(e.date,{day:'numeric',month:'short',year:'numeric'}))} · ${esc(pick(e,'title'))}${gr?` <a href="#gallery" data-gsel="${gr.k}">${esc(t('g_photos'))} →</a>`:''}</li>`}).join('');
  const n=up[0];if(!n){F.innerHTML=`<p class="k">${esc(t('next_fest'))}</p><p class="fd">${esc(t('no_events'))}</p>`;return}
  const dd=Math.max(0,daysTo(n.date));F.innerHTML=`<div class="fmain"><p class="k">${esc(t('next_fest'))}</p><h3>${esc(pick(n,'title'))}</h3><p class="fd">${esc(fmtD(n.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</p></div><div class="fdays">${dd===0?`<b>${esc(t('today'))}</b>`:`<b>${dd}</b><span>${esc(t('days_to'))}</span>`}</div><a class="btn fill" href="#festivals">${esc(t('nav_events'))}</a>`}
@@ -1526,7 +1535,7 @@ function renderSeva(){const s=st(),L=$('sevaList'),D=$('donateBody');if(!S.sevas
  const qrSvg=txt=>{try{if(typeof qrcode!=='function')return '';const qr=qrcode(0,'M');qr.addData(txt);qr.make();const n=qr.getModuleCount();let r='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))r+=`M${x} ${y}h1v1h-1z`;return `<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${r}" fill="#000"/></svg>`}catch(e){return ''}};
  const fakeQr=()=>{let sd=11;const n=25,rnd=()=>(sd=sd*16807%2147483647)/2147483647,inF=(x,y)=>(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);let r='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!inF(x,y)&&rnd()<.46)r+=`M${x} ${y}h1v1h-1z`;const f=(x,y)=>`M${x} ${y}h7v7h-7zM${x+1} ${y+1}h5v5h-5zM${x+2} ${y+2}h3v3h-3z`;return `<svg viewBox="-2 -2 29 29" shape-rendering="crispEdges" role="img" aria-label="Sample QR pattern"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><path d="${f(0,0)+f(18,0)+f(0,18)}" fill="#000" fill-rule="evenodd"/><path d="${r}" fill="#000"/></svg>`};
  const H3=$('donate').querySelector('h3');let mode='pay',qr='';
- if(s.qrImage)qr=`<img src="${esc(img(s.qrImage))}" alt="${esc(t('qr_alt'))}">`;
+ if(s.qrImage)qr=`<img src="${esc(img(s.qrImage))}" alt="${esc(t('qr_alt'))}" loading="lazy">`;
  else if(upi)qr=qrSvg(link);
  else if(safeUrl(s.qrLink)){const lk=safeUrl(s.qrLink);H3.textContent=t('loc_title');D.innerHTML=`<div class="qrwrap"><div class="qr">${qrSvg(lk)}</div></div><p class="qcap">${esc(pick(s,'qrCaption')||t('qr_loc'))}</p><div class="dacts"><a class="btn" href="${esc(lk)}" target="_blank" rel="noopener">${esc(t('open_map'))}</a></div><p class="dtip">${esc(t('upi_soon'))}</p>`;return}
  else if(s.qrSample){D.innerHTML=`<div class="qrwrap"><div class="qr">${fakeQr()}<span class="ribbon">${esc(t('sample_tag'))}</span></div></div><p class="qcap">${esc(t('qr_sample'))}</p>`;return}
@@ -1568,7 +1577,7 @@ function gPlan(){const all=S.gallery||[],slot=Math.floor((Date.now()+ISTMS-6*360
 function gGroups(){const c={};(S.gallery||[]).forEach(g=>{if(g.group)c[g.group]=(c[g.group]||0)+1});return GR.filter(g=>(c[g.k]||0)>=GMIN).map(g=>Object.assign({n:c[g.k]},g))}
 let gi=0,gplay=!matchMedia('(prefers-reduced-motion: reduce)').matches,gtimer=null,ghold=false,gsel='all',CUR=[],gfull=false,LBL=[],lbi=0,gplan=null;
 function curList(){if(gsel!=='all'&&gGroups().some(g=>g.k===gsel))return (S.gallery||[]).filter(g=>g.group===gsel);gsel='all';gplan=gPlan();return gplan.list}
-function showSlide(i,instant){const G=CUR;if(!G||!G.length||!$('sImg'))return;const n=G.length;gi=((i%n)+n)%n;const g=G[gi],im=$('sImg'),V=$('sVid'),u=img(g.image),mv=!!(g.video&&motionOK());
+function showSlide(i,instant){const G=CUR;if(!G||!G.length||!$('sImg'))return;const n=G.length;gi=((i%n)+n)%n;const g=G[gi],im=$('sImg'),V=$('sVid'),u=mid(g.image),mv=!!(g.video&&motionOK());
  const apply=()=>{im.src=u;im.alt=gCap(g);$('sBg').style.backgroundImage=`url("${u}")`;$('sCap').textContent=gCap(g)||(g.group?gName(g.group):'');$('sCount').textContent=(gi+1)+' / '+n;
   if(mv){V.poster=u;if(V.dataset.v!==g.video){V.dataset.v=g.video;V.src=vsrc(g.video)}V.hidden=false;im.style.visibility='hidden';const p=V.play();if(p&&p.catch)p.catch(()=>{})}else{V.pause();V.hidden=true;im.style.visibility=''}
   im.classList.remove('fade')};
@@ -1595,6 +1604,7 @@ function openLb(list,i){LBL=list;lbi=((i%list.length)+list.length)%list.length;c
  if(g.video){I.hidden=true;V.hidden=false;V.poster=img(g.image);V.src=vsrc(g.video);const p=V.play();if(p&&p.catch)p.catch(()=>{})}else{V.pause();V.removeAttribute('src');V.hidden=true;I.hidden=false;I.src=img(g.image);I.alt=gCap(g)}
  $('lbCap').textContent=gCap(g);$('lbN').textContent=(g.group?gName(g.group)+' · ':'')+(lbi+1)+' / '+list.length;$('lbPrev').hidden=$('lbNext').hidden=list.length<2;
  if($('lb').hidden){$('lb').hidden=false;$('lbClose').focus()}}
+$('lbShare').onclick=()=>{if(LBL&&LBL[lbi])doShare('photo',LBL[lbi])};
 function closeLb(){$('lb').hidden=true;$('lbVid').pause()}
 $('gBody').addEventListener('click',e=>{const c=e.target.closest('[data-gsel]');if(c){gsel=c.dataset.gsel;gi=0;renderGallery();return}
  const b=e.target.closest('[data-g]');if(b){showSlide(+b.dataset.g);schedule();return}
@@ -1669,7 +1679,7 @@ function dayFests(day,P){const list=(FEST[day]||[]).slice(),has=w=>list.some(x=>
  if(P.ti===7&&!has('Ashtami'))out.push({txt:lang==='hi'?'मासिक दुर्गाष्टमी':'Masik Durgashtami'});
  if(P.sank&&!has('Sankranti'))out.push({txt:`${nm(PN.rashi[P.sank.r])} ${t('p_sank')} (${pT(P.sank.at,day)})`});return out}
 function renderDeities(){const D=S.deities;$('deities').hidden=!(D&&D.length);if(!D||!D.length)return;
- $('dgr').innerHTML=D.map(d=>{const nm=pick(d,'name'),alt=lang==='hi'?d.name:(d.nameHi||''),f=shFresh(d.id),im=f?f.im:d.image;return `<article class="dcard"><div class="arch">${im?`<button type="button" data-dsh="${esc(d.id)}" aria-label="${esc(nm)}"><img src="${esc(img(im))}" alt="${esc(nm)}" loading="lazy"></button>`:''}${f?`<span class="shrib">${esc(shLabel(f))} · ${esc(fmtD(f.d,{day:'numeric',month:'short'}))}</span>`:''}</div><h3>${esc(nm)}</h3>${alt&&alt!==nm?`<p class="hn">${esc(alt)}</p>`:''}${pick(d,'desc')?`<p>${esc(pick(d,'desc'))}</p>`:''}</article>`}).join('')}
+ $('dgr').innerHTML=D.map(d=>{const nm=pick(d,'name'),alt=lang==='hi'?d.name:(d.nameHi||''),f=shFresh(d.id),im=f?f.im:d.image;return `<article class="dcard"><div class="arch">${im?`<button type="button" data-dsh="${esc(d.id)}" aria-label="${esc(nm)}"><img src="${esc(mid(im))}" alt="${esc(nm)}" loading="lazy"></button>`:''}${f?`<span class="shrib">${esc(shLabel(f))} · ${esc(fmtD(f.d,{day:'numeric',month:'short'}))}</span>`:''}</div><h3>${esc(nm)}</h3>${alt&&alt!==nm?`<p class="hn">${esc(alt)}</p>`:''}${pick(d,'desc')?`<p>${esc(pick(d,'desc'))}</p>`:''}</article>`}).join('')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').hidden=true});
 $('dgr').addEventListener('click',e=>{const b=e.target.closest('[data-dsh]');if(!b)return;const d=(S.deities||[]).find(x=>x.id===b.dataset.dsh);if(!d)return;const f=shFresh(d.id);openLb([{image:f?f.im:d.image,caption:pick(d,'name')+(f?' · '+shLabel(f)+', '+fmtD(f.d,{day:'numeric',month:'long'}):'')}],0)});
 $('heroSh').onclick=()=>{const id=MAIN_DEITY(),f=id&&shFresh(id);if(!f)return;const d=(S.deities||[]).find(x=>x.id===id)||{};openLb([{image:f.im,caption:pick(d,'name')+' · '+shLabel(f)+', '+fmtD(f.d,{day:'numeric',month:'long'})}],0)};
@@ -1684,11 +1694,14 @@ const SITE_URL='https://tarunramyadav.github.io/shaktipeethmaadurgamandir/';
 function shareText(kind,o){const s=S.settings||{},nm=pick(s,'name')||s.name||'',hi=lang==='hi',L=[];
  L.push(hi?'🙏 जय माता दी 🙏':'🙏 Jai Mata Di 🙏');L.push(nm);L.push('━━━━━━━━━━');
  if(kind==='event'){L.push('📿 '+pick(o,'title'));let d=fmtD(o.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'});if(o.endDate&&o.endDate!==o.date)d+=' – '+fmtD(o.endDate,{day:'numeric',month:'long',year:'numeric'});L.push('🗓 '+d);const tm=pick(o,'time');if(tm)L.push('⏰ '+tm);const ds=pick(o,'desc');if(ds)L.push('',ds)}
+ else if(kind==='photo'){const c=gCap(o);L.push('📸 '+(c||(hi?'मंदिर की झलक':'A glimpse of the mandir')));L.push(hi?'माँ के दर्शन करें और आशीर्वाद पाएँ।':'Take darshan of Maa and receive her blessings.')}
  else{L.push('📢 '+pick(o,'title'));if(o.date)L.push('🗓 '+fmtD(o.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}));const b=pick(o,'body');if(b)L.push('',b)}
  L.push('━━━━━━━━━━');const ad=pick(s,'address');if(ad)L.push('📍 '+ad);const mu=safeUrl(s.mapsUrl);if(mu)L.push('🗺 '+mu);
  L.push('🌐 '+SITE_URL);if(kind==='event')L.push('',hi?'आप सभी सादर आमंत्रित हैं।':'All devotees are warmly invited.');return L.join('\n')}
-async function doShare(kind,o){const txt=shareText(kind,o),title=pick(o,'title');
- if(navigator.share&&matchMedia('(hover: none)').matches){try{await navigator.share({title,text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
+async function doShare(kind,o){const txt=shareText(kind,o),title=kind==='photo'?(gCap(o)||pick(S.settings||{},'name')||''):pick(o,'title');
+ if(navigator.share&&matchMedia('(hover: none)').matches){
+  if(kind==='photo'&&!o.video&&navigator.canShare){try{const r=await fetch(img(o.image));if(r.ok){const fl=new File([await r.blob()],'maa-durga-mandir.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[fl]})){await navigator.share({files:[fl],title,text:txt});return}}}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.share({title,text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
  $('shTitle2').textContent=t('sh_share')+': '+title;
  $('shRow').innerHTML=`<a href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE_URL)}" target="_blank" rel="noopener">Facebook</a><a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(txt.slice(0,240))}" target="_blank" rel="noopener">X</a><button type="button" id="shCopy">${esc(t('sh_copy'))}</button>`;
  $('shMenu').hidden=false;$('shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast(t('sh_copied'))}catch(e){toast(t('sh_copyfail'))}}}

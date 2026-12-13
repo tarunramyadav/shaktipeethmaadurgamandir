@@ -144,6 +144,9 @@ def main():
             continue
         open(os.path.join(OUT, "img", i + ".jpg"), "wb").write(data)
         im = Image.open(io.BytesIO(data)).convert("RGB")
+        md = im.copy(); md.thumbnail((960, 960), Image.LANCZOS)
+        os.makedirs(os.path.join(OUT, "img", "m"), exist_ok=True)
+        md.save(os.path.join(OUT, "img", "m", i + ".jpg"), quality=78, optimize=True, progressive=True)
         im.thumbnail((480, 480), Image.LANCZOS)
         os.makedirs(os.path.join(OUT, "img", "t"), exist_ok=True)
         im.save(os.path.join(OUT, "img", "t", i + ".jpg"), quality=74, optimize=True, progressive=True)
@@ -151,8 +154,8 @@ def main():
     h = open(os.path.join(HERE, "index.html")).read()
     h = sub(h, "const img=id=>id?'/_blob/'+encodeURIComponent(id):'';",
             "const img=id=>id?'img/'+encodeURIComponent(id)+'.jpg':'';")
-    h = sub(h, "const thumb=id=>img(id),vsrc=id=>img(id);",
-            "const thumb=id=>id?'img/t/'+encodeURIComponent(id)+'.jpg':'',vsrc=id=>id?'img/'+encodeURIComponent(id)+'.mp4':'';")
+    h = sub(h, "const thumb=id=>img(id),mid=id=>img(id),vsrc=id=>img(id);",
+            "const thumb=id=>id?'img/t/'+encodeURIComponent(id)+'.jpg':'',mid=id=>id?'img/m/'+encodeURIComponent(id)+'.jpg':'',vsrc=id=>id?'img/'+encodeURIComponent(id)+'.mp4':'';")
     h = sub(h, "let db=null;try{db=await claude.use('db')}catch(e){}", "let db=SDB;")
     h = sub(h, "try{const u=await claude.use('user');S.canEdit=!!(u&&await u.canEdit())}catch(e){}", "")
     blob = json.dumps(snap, ensure_ascii=False).replace("<", "\\u003c")
@@ -175,14 +178,17 @@ def netlify(h):
     h = sub(h, "const APP_VER='dev';", f"const APP_VER='{ver}';")
     """Standalone copy for Netlify: social preview tags, favicon, no Claude runtime calls."""
     h = sub(h, "try{ASSETS=await claude.use('assets')}catch(e){}", "")
-    desc = "Darshan and aarti timings, festivals, seva, photos and the location of Shaktipeeth Maa Durga Mandir."
+    desc = "दर्शन व आरती समय, आज का पंचांग, पर्व-उत्सव, सेवा व दान और मंदिर का पता। राठी नगर, डोरी नगर, अलीगढ़। Darshan and aarti timings, festivals, seva and location."
     head = (f'<meta name="description" content="{desc}">\n'
             f'<meta property="og:type" content="website">\n'
-            f'<meta property="og:title" content="Shaktipeeth Maa Durga Mandir | शक्तिपीठ माँ दुर्गा मंदिर">\n'
+            f'<meta property="og:title" content="शक्तिपीठ माँ दुर्गा मंदिर, अलीगढ़ | Shaktipeeth Maa Durga Mandir">\n'
+            f'<meta property="og:site_name" content="शक्तिपीठ माँ दुर्गा मंदिर">\n'
+            f'<meta property="og:locale" content="hi_IN"><meta property="og:locale:alternate" content="en_IN">\n'
             f'<meta property="og:description" content="{desc}">\n'
             f'<meta property="og:url" content="{SITE}/">\n'
             f'<meta property="og:image" content="{SITE}/og.jpg">\n'
             f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="माँ दुर्गा की प्रतिमा, शक्तिपीठ माँ दुर्गा मंदिर">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n'
             f'<link rel="icon" href="{FAVICON}">\n'
             '<meta name="theme-color" content="#86090f">\n')
@@ -306,7 +312,7 @@ def pwa(out):
     json.dump(manifest, open(os.path.join(out, "manifest.webmanifest"), "w"), ensure_ascii=False, indent=1)
     snap = json.load(open(os.path.join(HERE, "snapshot.json")))
     open(os.path.join(out, "festivals.ics"), "w", newline="").write(build_ics(h, snap))
-    files = ["./", "./index.html", "./og.jpg", "./manifest.webmanifest"] + [f"./icons/{f}" for f in sorted(os.listdir(os.path.join(out, "icons")))] + [f"./img/t/{f}" for f in sorted(os.listdir(os.path.join(out, "img", "t")))] + sorted(f"./img/{i}.jpg" for i in key_images(snap) if os.path.exists(os.path.join(out, "img", i + ".jpg")))
+    files = ["./", "./index.html", "./og.jpg", "./manifest.webmanifest"] + [f"./icons/{f}" for f in sorted(os.listdir(os.path.join(out, "icons")))] + [f"./img/t/{f}" for f in sorted(os.listdir(os.path.join(out, "img", "t")))] + sorted(f"./img/m/{i}.jpg" for i in key_images(snap) if os.path.exists(os.path.join(out, "img", "m", i + ".jpg")))
     ver = hashlib.sha256((h + json.dumps(files)).encode()).hexdigest()[:10]
     sw = f"""const V='mdm-{ver}',CORE={json.dumps(files)};
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))}});
