@@ -1015,7 +1015,6 @@ img{max-width:100%;display:block}
     <h1 id="heroName">Shaktipeeth Maa Durga Mandir</h1>
     <p class="tag" id="heroTag"></p>
     <p class="htithi" id="heroTithi"></p>
-    <button class="hsh" type="button" id="heroSh" hidden></button>
     <div class="nextc" id="nextc" hidden><span class="t" id="nextT"></span><span class="l" data-i="next_aarti">Next aarti</span><span class="n" id="nextN"></span><span class="in" id="nextIn"></span></div>
     <div class="hbtns"><a class="btn fill" href="#darshan" data-i="see_timings">Darshan timings</a><a class="btn" href="#seva" data-i="offer_seva">Offer seva</a></div>
   </div>
@@ -1146,8 +1145,6 @@ img{max-width:100%;display:block}
 <style>
 .deities{background:var(--wash)}
 .dgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:26px;margin-top:28px}
-.hsh{display:inline-flex;align-items:center;margin:2px 0 14px;background:rgba(242,165,22,.18);border:1.5px solid var(--mari);color:#ffe2a8;border-radius:999px;padding:6px 14px;font:700 14.5px inherit;font-family:inherit;cursor:pointer}
-.hsh:hover{background:rgba(242,165,22,.3)}
 .dcard{text-align:center}
 .dcard .arch{position:relative}
 .dcard .arch button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
@@ -1495,7 +1492,7 @@ const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const img=id=>id?'img/'+encodeURIComponent(id)+'.jpg':'';
 const thumb=id=>id?'img/t/'+encodeURIComponent(id)+'.jpg':'',mid=id=>id?'img/m/'+encodeURIComponent(id)+'.jpg':'',vsrc=id=>id?'img/'+encodeURIComponent(id)+'.mp4':'';
 const CAN_DL=true;
-const APP_VER='v2026.12.13.1640';
+const APP_VER='v2026.12.13.1643';
 const pad=n=>String(n).padStart(2,'0');
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
@@ -1519,7 +1516,7 @@ function renderHead(){const s=st();const main=lang==='hi'?(s.nameHi||s.name):s.n
  $('heroTag').textContent=pick(s,'tagline');$('notice').textContent=pick(s,'notice');$('notice').hidden=!s.notice;
  {const soon=!!s.aboutSoon;$('aboutText').textContent=soon?t('about_soon_txt'):pick(s,'about');$('aboutBadge').hidden=!soon}$('addr').textContent=pick(s,'address');
  const mu=safeUrl(s.mapsUrl);$('mapBtn').hidden=!mu;if(mu)$('mapBtn').href=mu;
- {const mf=MAIN_DEITY()&&shFresh(MAIN_DEITY()),h1=(mf&&mf.im)||s.heroImage||s.deityImage,h2=s.heroImage2,dI=$('dImg'),wI=$('wImg');const u1=h1?mid(h1):'',u2=h2?mid(h2):'';if(dI.getAttribute('href')!==u1){u1?dI.setAttribute('href',u1):dI.removeAttribute('href')}if(wI.getAttribute('href')!==u2){u2?wI.setAttribute('href',u2):wI.removeAttribute('href')}}
+ {const h1=s.heroImage||s.deityImage,h2=s.heroImage2,dI=$('dImg'),wI=$('wImg');const u1=h1?mid(h1):'',u2=h2?mid(h2):'';if(dI.getAttribute('href')!==u1){u1?dI.setAttribute('href',u1):dI.removeAttribute('href')}if(wI.getAttribute('href')!==u2){u2?wI.setAttribute('href',u2):wI.removeAttribute('href')}}
  {const k=s.aboutSoon?'soon':(s.deityImage||'');if($('deity').dataset.k!==k){$('deity').dataset.k=k;$('deity').innerHTML=s.aboutSoon?SH_TEMPLE:s.deityImage?`<img src="${esc(mid(s.deityImage))}" alt="Maa Durga" loading="lazy">`:'<span class="om">ॐ</span>'}}
  const ph=(s.phone||'').trim(),wa=(s.whatsapp||'').replace(/\D/g,'');
  {const cn=pick(s,'contactName'),cr=pick(s,'contactRole');const parts=[];if(cn)parts.push(`<b>${esc(cn)}</b>`+(cr?` (${esc(cr)})`:''));if(ph)parts.push(`<span style="white-space:nowrap">${esc(ph)}</span>`);if(s.email)parts.push(esc(s.email));$('contactTxt').innerHTML=parts.join('<br>')||esc(t('no_contact'));$('footContact').innerHTML=[cn?esc(cn)+(cr?', '+esc(cr):''):'',ph?`<span style="white-space:nowrap">${esc(ph)}</span>`:''].filter(Boolean).join('<br>')}
@@ -1707,13 +1704,11 @@ function renderDeities(){const D=S.deities;$('deities').hidden=!(D&&D.length);if
  $('dgr').innerHTML=D.map(d=>{const nm=pick(d,'name'),alt=lang==='hi'?d.name:(d.nameHi||''),f=shFresh(d.id),im=f?f.im:d.image;return `<article class="dcard"><div class="arch">${im?`<button type="button" data-dsh="${esc(d.id)}" aria-label="${esc(nm)}"><img src="${esc(mid(im))}" alt="${esc(nm)}" loading="lazy"></button>`:''}</div><h3>${esc(nm)}</h3>${alt&&alt!==nm?`<p class="hn">${esc(alt)}</p>`:''}${pick(d,'desc')?`<p>${esc(pick(d,'desc'))}</p>`:''}</article>`}).join('')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').hidden=true});
 $('dgr').addEventListener('click',e=>{const b=e.target.closest('[data-dsh]');if(!b)return;const d=(S.deities||[]).find(x=>x.id===b.dataset.dsh);if(!d)return;const f=shFresh(d.id);openLb([{image:f?f.im:d.image,caption:pick(d,'name')+(f?' · '+shLabel(f)+', '+fmtD(f.d,{day:'numeric',month:'long'}):'')}],0)});
-$('heroSh').onclick=()=>{const id=MAIN_DEITY(),f=id&&shFresh(id);if(!f)return;const d=(S.deities||[]).find(x=>x.id===id)||{};openLb([{image:f.im,caption:pick(d,'name')+' · '+shLabel(f)+', '+fmtD(f.d,{day:'numeric',month:'long'})}],0)};
 
 function shFresh(id){const s=S.settings||{},im=s['sh_'+id],d=s['sh_'+id+'_date']||'';if(!im||!/^\d{4}-\d{2}-\d{2}$/.test(d))return null;
  const age=Math.round((Date.parse(istStr(Date.now()))-Date.parse(d))/864e5);return age>=0&&age<=2?{im,d,age}:null}
 const shLabel=f=>f.age===0?t('sh_today'):f.age===1?t('sh_yday'):t('sh_title');
 const MAIN_DEITY=()=>{const D=S.deities||[];return (D.find(d=>d.id==='maa-durga')||D[0]||{}).id};
-function renderShringar(){const id=MAIN_DEITY(),f=id&&shFresh(id),P=$('heroSh');P.hidden=!f;if(f)P.textContent='✦ '+shLabel(f)+' — '+fmtD(f.d,{day:'numeric',month:'long'})}
 const SH_TEMPLE='<svg viewBox="-30 -6 360 480" role="img" aria-label="Mandir" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="shSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc56b"/><stop offset=".55" stop-color="#ffe6bb"/><stop offset="1" stop-color="#fff5e3"/></linearGradient><linearGradient id="shStone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#efd09b"/><stop offset=".5" stop-color="#fff0d2"/><stop offset="1" stop-color="#e2bd80"/></linearGradient><radialGradient id="shSun"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><rect x="-30" y="-6" width="360" height="480" fill="url(#shSky)"/><circle cx="150" cy="150" r="110" fill="url(#shSun)"/><path d="M-30 300 Q60 270 110 292 T220 286 T330 296 V480 H-30Z" fill="#cfe0a8" opacity=".55"/><line x1="150" y1="34" x2="150" y2="80" stroke="#86090f" stroke-width="2.5"/><path d="M151 36 Q170 40 190 47 Q170 52 151 58Z" fill="#f2a516"/><circle cx="150" cy="84" r="6" fill="#f2a516"/><path d="M143 89h14l-2 7h-10z" fill="#e39a10"/><ellipse cx="150" cy="101" rx="17" ry="6" fill="#e9c88f" stroke="#c39a56" stroke-width="1.2"/><path d="M150 106C129 106 120 158 94 232H206C180 158 171 106 150 106Z" fill="url(#shStone)" stroke="#c39a56" stroke-width="1.5"/><path d="M150 108V232M132 138H168M124 162H176M115 188H185M105 212H195" stroke="#c39a56" stroke-width="1.2" fill="none"/><rect x="72" y="228" width="156" height="11" rx="2" fill="#86090f"/><rect x="84" y="239" width="132" height="94" fill="#fff0d2" stroke="#c39a56" stroke-width="1.5"/><rect x="92" y="246" width="10" height="87" fill="#efd09b"/><rect x="198" y="246" width="10" height="87" fill="#efd09b"/><path d="M106 250Q150 272 194 250" fill="none" stroke="#2f7d32" stroke-width="3"/><g fill="#f2a516"><circle cx="114" cy="256" r="3.4"/><circle cx="126" cy="262" r="3.4"/><circle cx="138" cy="266" r="3.4"/><circle cx="150" cy="267" r="3.4"/><circle cx="162" cy="266" r="3.4"/><circle cx="174" cy="262" r="3.4"/><circle cx="186" cy="256" r="3.4"/></g><path d="M126 333V290a24 24 0 0 1 48 0V333Z" fill="#86090f"/><path d="M133 333V292a17 17 0 0 1 34 0V333Z" fill="#f2a516" opacity=".9"/><circle cx="150" cy="300" r="9" fill="#fff3c4" opacity=".9"/><rect x="66" y="333" width="168" height="10" fill="#e2bd80"/><rect x="54" y="343" width="192" height="12" fill="#d2a865"/><g><ellipse cx="80" cy="333" rx="7" ry="3" fill="#b5651d"/><path d="M80 324q3 4 0 8q-3-4 0-8z" fill="#ff9f1a"/><ellipse cx="220" cy="333" rx="7" ry="3" fill="#b5651d"/><path d="M220 324q3 4 0 8q-3-4 0-8z" fill="#ff9f1a"/></g></svg>';
 const SITE_URL='https://tarunramyadav.github.io/shaktipeethmaadurgamandir/';
 function shareText(kind,o){const s=S.settings||{},nm=pick(s,'name')||s.name||'',hi=lang==='hi',L=[];
@@ -1751,7 +1746,7 @@ function initStats(){if(statsOn||!S.settings)return;statsOn=true;
    const d=new Date(Date.now()+ISTMS).toISOString().slice(0,10);if(ls.getItem('mdm-day')!==d){ls.setItem('mdm-day',d);ev(`app-open/${APP_VER}`,'App opened (daily)')}}catch(e){}}};
  addEventListener('appinstalled',()=>ev(`install-prompt/${os}/${APP_VER}`,'Install accepted'));
  document.head.appendChild(s)}
-function renderAll(){initStats();renderNotices();$('footVer').textContent=APP_VER==='dev'?'':(lang==='hi'?'संस्करण ':'Version ')+APP_VER;renderShringar();renderHead();renderTimes();renderPanchang();renderHeroTithi();renderDeities();renderEvents();renderSeva();renderGallery();if(S.canEdit)renderAdmin()}
+function renderAll(){initStats();renderNotices();$('footVer').textContent=APP_VER==='dev'?'':(lang==='hi'?'संस्करण ':'Version ')+APP_VER;renderHead();renderTimes();renderPanchang();renderHeroTithi();renderDeities();renderEvents();renderSeva();renderGallery();if(S.canEdit)renderAdmin()}
 $('langBtn').onclick=()=>{lang=lang==='hi'?'en':'hi';try{localStorage.setItem('mdm-lang',lang)}catch(e){}applyLang()};
 
 /* ---------- admin ---------- */
