@@ -1,13 +1,21 @@
-"""Send the admin a WhatsApp alert when today's shringar photo is missing.
+"""Alert the admin when today's shringar photo is missing.
 
 Run by .github/workflows/shringar-alert.yml every morning. It reads
 tools/snapshot.json (kept up to date by the "Mandir website sync"), checks
 whether each deity in SHRINGAR_DEITIES has a shringar photo dated today
-(India time), and if any is missing sends an approved WhatsApp template
-through Meta's WhatsApp Cloud API. The template carries a button that opens
-the admin page.
+(India time), and if any is missing alerts the admin through every channel
+that is set up:
+
+- ntfy push notification (free, no account): the admin installs the ntfy app
+  and subscribes to the private topic in NTFY_TOPIC. Tapping the notification
+  opens the admin page (ADMIN_URL).
+- WhatsApp: an approved template through Meta's WhatsApp Cloud API, with a
+  button that opens the admin page.
 
 Settings (GitHub repository secrets / variables):
+  NTFY_TOPIC        secret   private ntfy topic name (long and hard to guess)
+  NTFY_SERVER       variable ntfy server (default: https://ntfy.sh)
+  ADMIN_URL         variable page the notification opens (default: the admin page)
   WA_TOKEN          secret   permanent system-user access token
   WA_PHONE_ID       secret   phone number ID of the sending WhatsApp number
   WA_ADMIN_TO       secret   admin WhatsApp number(s), e.g. 919876543210; comma-separated
@@ -15,7 +23,7 @@ Settings (GitHub repository secrets / variables):
   WA_TEMPLATE_LANG  variable template language code (default: hi)
   SHRINGAR_DEITIES  variable deity ids to check (default: maa-durga)
 
-With any secret missing it prints what it would do and exits without sending.
+A channel whose settings are missing is skipped. Nothing is sent without settings.
 Pass --dry-run to never send.
 """
 import datetime
@@ -26,6 +34,7 @@ import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ADMIN_URL_DEFAULT = "https://claude.ai/artifact/Dsa85oHUcVtCyPSkiWx1xu"
 MONTHS_HI = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई",
              "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"]
 
@@ -61,39 +70,64 @@ def main():
     names_hi = ", ".join(missing)
     print(f"{today}: shringar missing for {names_hi}")
 
-    token, phone_id, to = env("WA_TOKEN"), env("WA_PHONE_ID"), env("WA_ADMIN_TO")
-    if dry or not (token and phone_id and to):
-        print("not sending (dry run, or WhatsApp secrets not set yet)")
+    if dry:
+        print("dry run: not sending")
         return 0
+    sent_any, failed = False, 0
 
-    tpl, lang = env("WA_TEMPLATE", "shringar_reminder"), env("WA_TEMPLATE_LANG", "hi")
-    failed = 0
-    for num in [n.strip().lstrip("+").replace(" ", "") for n in to.split(",") if n.strip()]:
-        body = {
-            "messaging_product": "whatsapp",
-            "to": num,
-            "type": "template",
-            "template": {
-                "name": tpl,
-                "language": {"code": lang},
-                "components": [{
-                    "type": "body",
-                    "parameters": [{"type": "text", "text": day_hi},
-                                   {"type": "text", "text": names_hi}],
-                }],
-            },
+    topic = env("NTFY_TOPIC")
+    if topic:
+        sent_any = True
+        msg = {
+            "topic": topic,
+            "title": "आज का श्रृंगार फ़ोटो बाकी है",
+            "message": "यहाँ टैप करके फ़ोटो अपलोड करें।\nजय माता दी 🙏",
+            "click": env("ADMIN_URL", ADMIN_URL_DEFAULT),
+            "tags": ["pray", "camera"],
+            "priority": 4,
         }
-        req = urllib.request.Request(
-            f"https://graph.facebook.com/v23.0/{phone_id}/messages",
-            data=json.dumps(body).encode(),
-            headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
-        )
+        req = urllib.request.Request(env("NTFY_SERVER", "https://ntfy.sh").rstrip("/"),
+                                     data=json.dumps(msg, ensure_ascii=False).encode(),
+                                     headers={"Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
-                print(f"sent to ...{num[-4:]}: HTTP {r.status}")
-        except urllib.error.HTTPError as e:
+                print(f"ntfy: sent (HTTP {r.status})")
+        except Exception as e:
             failed += 1
-            print(f"failed for ...{num[-4:]}: HTTP {e.code} {e.read().decode(errors='replace')[:400]}")
+            print(f"ntfy: failed: {e}")
+
+    token, phone_id, to = env("WA_TOKEN"), env("WA_PHONE_ID"), env("WA_ADMIN_TO")
+    if token and phone_id and to:
+        sent_any = True
+        tpl, lang = env("WA_TEMPLATE", "shringar_reminder"), env("WA_TEMPLATE_LANG", "hi")
+        for num in [n.strip().lstrip("+").replace(" ", "") for n in to.split(",") if n.strip()]:
+            body = {
+                "messaging_product": "whatsapp",
+                "to": num,
+                "type": "template",
+                "template": {
+                    "name": tpl,
+                    "language": {"code": lang},
+                    "components": [{
+                        "type": "body",
+                        "parameters": [{"type": "text", "text": day_hi},
+                                       {"type": "text", "text": names_hi}],
+                    }],
+                },
+            }
+            req = urllib.request.Request(
+                f"https://graph.facebook.com/v23.0/{phone_id}/messages",
+                data=json.dumps(body).encode(),
+                headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    print(f"sent to ...{num[-4:]}: HTTP {r.status}")
+            except urllib.error.HTTPError as e:
+                failed += 1
+                print(f"failed for ...{num[-4:]}: HTTP {e.code} {e.read().decode(errors='replace')[:400]}")
+    if not sent_any:
+        print("no alert channel set up yet (NTFY_TOPIC or WA_* secrets); nothing sent")
     return 1 if failed else 0
 
 
