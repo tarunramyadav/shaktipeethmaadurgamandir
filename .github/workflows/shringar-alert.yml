@@ -1,7 +1,7 @@
-name: Shringar WhatsApp alert
+name: Shringar alert
 
 # Every morning at about 10:05 India time (04:35 UTC), after the 9:47 website sync,
-# send the admin a WhatsApp alert if today's shringar photo is not up yet.
+# alert the admin (ntfy push and/or WhatsApp) if today's shringar photo is not up yet.
 # GitHub may start scheduled runs a few minutes late.
 on:
   schedule:
@@ -24,6 +24,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check today's shringar and alert the admin
         env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ vars.NTFY_SERVER }}
+          ADMIN_URL: ${{ vars.ADMIN_URL }}
           WA_TOKEN: ${{ secrets.WA_TOKEN }}
           WA_PHONE_ID: ${{ secrets.WA_PHONE_ID }}
           WA_ADMIN_TO: ${{ secrets.WA_ADMIN_TO }}
