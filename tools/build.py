@@ -189,8 +189,7 @@ def main():
 
 SITE = "https://tarunramyadav.github.io/shaktipeethmaadurgamandir"
 NET_OUT = _arg("--out", "/mnt/user-data/outputs/shaktipeethmaadurga-site")
-FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23f2a516'/%3E"
-           "%3Cpath d='M20 6v28M12 12c0 7 4 9 8 9s8-2 8-9M12 12l-2-3M28 12l2-3M20 6l-2 3h4zM15 34h10' stroke='%2386090f' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+FAVICON = "icons/favicon-32.png"  # made by tools/logo/make_icons.py
 
 
 def netlify(h):
@@ -211,7 +210,7 @@ def netlify(h):
             f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
             f'<meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="माँ दुर्गा की प्रतिमा, शक्तिपीठ माँ दुर्गा मंदिर">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n'
-            f'<link rel="icon" href="{FAVICON}">\n'
+            f'<link rel="icon" type="image/png" sizes="32x32" href="{FAVICON}"><link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">\n'
             '<meta name="theme-color" content="#86090f">\n')
     h = sub(h, '<link rel="preconnect" href="https://fonts.googleapis.com">', head + '<link rel="preconnect" href="https://fonts.googleapis.com">')
     if os.path.isdir(NET_OUT):
