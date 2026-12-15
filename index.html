@@ -26,20 +26,20 @@
 <meta name="theme-color" content="#86090f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: devotional, warm, festive but calm; a village mandir's own site
    IDEA the painted notice board and chunri of a Durga mandir: sindoor red, marigold, white lime-wash
    PICTURE dawn scene of a Nagara shikhara with saffron dhwaja, marigold toran and diyas
    COLOUR sindoor red ground, marigold support, white lime-wash, deep maroon ink
-   TYPE Yatra One (Devanagari + Latin display) + Mukta text
+   TYPE Tiro Devanagari Hindi (display) + Mukta text; ज्योति night theme at the end of the page
    LAYOUT hero scene full-bleed with title in the sky corner; bands alternate white, red, marigold; phone stacks title then scene */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#170708);--ink:light-dark(#3a0a0c,#fbeee4);--soft:light-dark(#7a4a40,#d6b8a8);--red:light-dark(#b0141c,#c81e26);--redd:light-dark(#86090f,#7d0a10);--mari:#f2a516;--marl:light-dark(#fff1d2,#2a1408);--card:light-dark(#ffffff,#241012);--line:light-dark(#f0d9c4,#3e1e1a);--wash:light-dark(#fff8ee,#1f0b0c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Mukta",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Yatra One","Mukta",serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Tiro Devanagari Hindi","Mukta",serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,4vw,44px)}
 h3{font-size:22px}
 a{color:inherit}
@@ -60,7 +60,7 @@ img{max-width:100%;display:block}
 <style>
 .notice{background:var(--mari);color:#3a0a0c;font-weight:600;text-align:center;padding:8px 16px}
 .top{position:sticky;top:0;z-index:20;background:var(--redd);color:#fff;display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Yatra One",serif;font-size:19px;line-height:1.1}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Tiro Devanagari Hindi",serif;font-size:19px;line-height:1.1}
 .brand svg{flex:none}
 .nav{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto;justify-content:flex-end;scrollbar-width:none}
 .nav a{flex:none;text-decoration:none;padding:10px 8px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap}
@@ -100,11 +100,11 @@ img{max-width:100%;display:block}
 .stage::before{content:"";position:absolute;left:24%;top:-8%;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.8),rgba(246,168,33,.32) 42%,rgba(246,168,33,0) 70%)}
 .stage svg{position:relative;display:block;width:100%;height:100%}
 .htext{position:relative;z-index:1;padding:40px max(5vw,16px);max-width:min(560px,44%)}
-.hi-name{font-family:"Yatra One",serif;font-size:clamp(20px,2.4vw,28px);color:var(--mari);margin:0 0 6px}
+.hi-name{font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(20px,2.4vw,28px);color:var(--mari);margin:0 0 6px}
 .hero h1{font-size:clamp(34px,4.2vw,56px);color:#fff}
 .tag{font-size:18px;margin:14px 0 18px;max-width:30em;color:#ffeede}
 .nextc{display:inline-grid;margin-bottom:12px!important;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;background:rgba(58,10,12,.5);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 16px;margin-bottom:18px}
-.nextc .t{grid-row:span 3;font:400 26px "Yatra One",serif;color:var(--mari);white-space:nowrap}
+.nextc .t{grid-row:span 3;font:400 26px "Tiro Devanagari Hindi",serif;color:var(--mari);white-space:nowrap}
 .nextc .l{font-size:13px;color:#ffd9c2}
 .nextc .n{font-weight:700;font-size:16px}
 .nextc .in{font-size:13px;color:var(--mari);font-weight:700}
@@ -1018,6 +1018,13 @@ img{max-width:100%;display:block}
     <p class="tag" id="heroTag"></p>
     <p class="htithi" id="heroTithi"></p>
     <div class="nextc" id="nextc" hidden><span class="t" id="nextT"></span><span class="l" data-i="next_aarti">Next aarti</span><span class="n" id="nextN"></span><span class="in" id="nextIn"></span></div>
+    <form class="ask" id="askF" role="search" autocomplete="off">
+      <label class="askl" for="askQ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.5l-4.2 1.9L12 16l-1.8-4.6L6 9.5l4.2-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span id="askLbl">मंदिर सहायक</span></label>
+      <div class="askrow"><input id="askQ" type="search" enterkeyhint="send" maxlength="200"><button type="button" class="askmic" id="askMic" hidden aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="submit" class="askgo" id="askGo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <div class="askchips" id="askChips"></div>
+      <div class="askout" id="askOut" aria-live="polite" hidden></div>
+      <p class="asknote" id="askNote"></p>
+    </form>
     <div class="hbtns"><a class="btn fill" href="#darshan" data-i="see_timings">Darshan timings</a><a class="btn" href="#seva" data-i="offer_seva">Offer seva</a></div>
   </div>
 </section>
@@ -1028,7 +1035,7 @@ img{max-width:100%;display:block}
 .tsl{margin:0 0 6px;font-weight:700;color:var(--soft);font-size:14px;letter-spacing:.02em}
 .trow{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px}
 .tt{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px 11px;display:flex;flex-direction:column;gap:1px}
-.tt .tm{font:400 24px/1.15 "Yatra One",serif;color:var(--red);white-space:nowrap}
+.tt .tm{font:400 24px/1.15 "Tiro Devanagari Hindi",serif;color:var(--red);white-space:nowrap}
 .tt .nm{font-weight:700;font-size:15.5px;line-height:1.3}
 .tt .nt{font-size:13px;color:var(--soft);line-height:1.3}
 .tt.now{background:var(--marl);border-color:var(--mari);box-shadow:0 0 0 2px var(--mari) inset}
@@ -1038,7 +1045,7 @@ img{max-width:100%;display:block}
 .pji svg{width:36px;height:36px}
 .pujc p{margin:0}
 .pjk{font-size:13.5px;font-weight:700;color:var(--soft);letter-spacing:.02em}
-.pjn{font:400 clamp(21px,2.4vw,25px)/1.25 "Yatra One",serif;color:var(--red)}
+.pjn{font:400 clamp(21px,2.4vw,25px)/1.25 "Tiro Devanagari Hindi",serif;color:var(--red)}
 .pjs{font-size:14px;color:var(--soft)}
 .pjs a{color:var(--red);font-weight:700;white-space:nowrap}
 .fest{background:var(--redd);color:#fff;border-radius:18px;padding:14px 20px;display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap}
@@ -1047,13 +1054,13 @@ img{max-width:100%;display:block}
 .fest .fd{margin:0;font-size:14.5px;color:#ffe2cf}
 .fest .fmain{flex:1 1 220px}
 .fest .fdays{display:flex;align-items:baseline;gap:8px}
-.fest .fdays b{font:400 44px/1 "Yatra One",serif;color:var(--mari)}
+.fest .fdays b{font:400 44px/1 "Tiro Devanagari Hindi",serif;color:var(--mari)}
 .fest .fdays span{color:#ffe2cf;font-size:14.5px}
 @media(max-width:800px){.tgrid{grid-template-columns:minmax(0,1fr)}.trow{grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px}.tt{padding:9px 10px}.tt .tm{font-size:21px}.tt .nm{font-size:14.5px}.fest{padding:14px 16px}.fest .fdays b{font-size:38px}}
 </style>
 <style>
 .nbband{padding-block:clamp(22px,4vw,40px);background:linear-gradient(180deg,var(--wash),var(--bg))}
-.lfh{text-align:center;margin:0 0 calc(10px + 26%);font:400 clamp(28px,4.2vw,38px)/1.2 "Yatra One",serif;color:#8a1010;text-shadow:0 0 8px #fbe7a8,0 0 2px #fbe7a8}
+.lfh{text-align:center;margin:0 0 calc(10px + 26%);font:400 clamp(28px,4.2vw,38px)/1.2 "Tiro Devanagari Hindi",serif;color:#8a1010;text-shadow:0 0 8px #fbe7a8,0 0 2px #fbe7a8}
 .leaf{position:relative;width:min(460px,96vw);margin:0 auto;aspect-ratio:332/350;display:flex;flex-direction:column;justify-content:flex-start;filter:drop-shadow(0 12px 18px rgba(60,30,5,.28))}
 .leafbg{position:absolute;inset:0;width:100%;height:100%}
 .leafc{position:relative;padding:22% 21% 18%;text-align:center;color:#3a1e0a}
@@ -1202,7 +1209,7 @@ img{max-width:100%;display:block}
 .bdfoot .btn{color:var(--red)}
 .bdnote{font-size:13px;color:var(--soft);margin:12px 0 0}
 .bdempty{color:var(--soft);padding:24px 6px;text-align:center}
-.bdempty .om{display:block;font:400 54px/1 "Yatra One",serif;color:var(--mari);margin-bottom:8px}
+.bdempty .om{display:block;font:400 54px/1 "Tiro Devanagari Hindi",serif;color:var(--mari);margin-bottom:8px}
 </style>
 <section class="band bdband" id="bhagya">
   <div class="wrap">
@@ -1273,7 +1280,7 @@ img{max-width:100%;display:block}
 .ev img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .evb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:18px}
 .dt{background:var(--marl);border-radius:12px;text-align:center;padding:8px 12px;min-width:68px;align-self:start}
-.dt b{display:block;font:400 32px/1 "Yatra One",serif;color:var(--red)}
+.dt b{display:block;font:400 32px/1 "Tiro Devanagari Hindi",serif;color:var(--red)}
 .dt span{font-size:14px;font-weight:700;white-space:nowrap}
 .ev h3{font-size:21px;margin-bottom:4px}
 .ev .when{font-size:15px;color:var(--soft);margin:0 0 6px}
@@ -1304,19 +1311,19 @@ details.past summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .sgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:26px;align-items:start}
 .sevas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
 .sv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.sv .amt{font:400 28px "Yatra One",serif;color:var(--red);white-space:nowrap}
+.sv .amt{font:400 28px "Tiro Devanagari Hindi",serif;color:var(--red);white-space:nowrap}
 .sv p{margin:0;font-size:15px;color:var(--soft);flex:1}
 .sv .btn{align-self:flex-start;font-size:15px;min-height:44px;color:var(--red)}
 .donate{position:relative;background:radial-gradient(120% 80% at 50% 0%,#a3121a 0%,var(--redd) 60%,#5c0509 100%);color:#fff;border-radius:22px;padding:22px 20px 20px;text-align:center;overflow:hidden;box-shadow:0 14px 34px rgba(90,10,10,.25)}
 .donate::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(248,189,69,.45);border-radius:16px;pointer-events:none}
-.dom{margin:0;font:400 15px "Yatra One",serif;color:var(--mari);letter-spacing:.06em}
+.dom{margin:0;font:400 15px "Tiro Devanagari Hindi",serif;color:var(--mari);letter-spacing:.06em}
 .donate h3{color:#fff;font-size:clamp(22px,2.4vw,26px);margin:2px 0 4px;line-height:1.25}
 .dbless{margin:0 auto;color:#ffd9a0;font-weight:600;font-size:14.5px;max-width:34ch}
 .dsub{margin:4px auto 0;color:#ffe2cf;font-size:14px;max-width:34ch}
 .qrwrap{position:relative;width:min(232px,78%);margin:22px auto 10px;padding:9px;border-radius:20px;background:linear-gradient(135deg,#ffd76a,#e0960f 45%,#ffd76a);box-shadow:0 0 0 4px rgba(248,189,69,.18),0 10px 24px rgba(0,0,0,.3);animation:qglow 3.2s ease-in-out infinite}
 @keyframes qglow{50%{box-shadow:0 0 0 9px rgba(248,189,69,.10),0 10px 28px rgba(0,0,0,.3)}}
 @media(prefers-reduced-motion:reduce){.qrwrap{animation:none}}
-.qom{position:absolute;left:50%;top:-17px;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:var(--redd);border:2px solid #ffd76a;color:#ffd76a;font:400 19px/30px "Yatra One",serif;z-index:1}
+.qom{position:absolute;left:50%;top:-17px;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:var(--redd);border:2px solid #ffd76a;color:#ffd76a;font:400 19px/30px "Tiro Devanagari Hindi",serif;z-index:1}
 .qr{position:relative;background:#fff;border-radius:13px;padding:6px;width:100%;margin:0}
 .qr svg,.qr img{display:block;width:100%;height:auto;border-radius:6px}
 .qscan{margin:7px 0 0;color:#5c0509;font-weight:700;font-size:13px;line-height:1.2}
@@ -1416,7 +1423,7 @@ details.past summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .frame{border:10px solid var(--mari);border-radius:200px 200px 18px 18px;overflow:hidden;background:var(--red);aspect-ratio:3/4;max-width:400px;width:100%;margin:0 auto;display:grid;place-items:center}
 .frame img,.frame svg{width:100%;height:100%;object-fit:cover;display:block}
 .abadge{display:inline-block;margin:0 0 10px;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:4px 14px;border-radius:999px}
-.frame .om{font:400 120px "Yatra One",serif;color:var(--mari)}
+.frame .om{font:400 120px "Tiro Devanagari Hindi",serif;color:var(--mari)}
 .atext{white-space:pre-line;max-width:65ch}
 @media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}.frame{max-width:230px}}
 </style>
@@ -1439,7 +1446,7 @@ details.past summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .vc .pj a{color:var(--mari);font-weight:700;white-space:nowrap}
 .vc .btn.wa{background:#25d366;border-color:#25d366;color:#0b2e17;gap:8px}
 .foot{background:#3a0a0c;color:#f6d9c8;padding:22px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
-.foot b{font-family:"Yatra One",serif;font-weight:400;color:var(--mari);font-size:20px}
+.foot b{font-family:"Tiro Devanagari Hindi",serif;font-weight:400;color:var(--mari);font-size:20px}
 </style>
 <section class="band visit" id="visit">
   <div class="wrap">
@@ -1492,6 +1499,110 @@ details.past summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 
 <footer class="foot"><span><b id="footName">Maa Durga Mandir</b><br><span data-i="jai">Jai Mata Di</span></span><span id="footContact" class="small"></span><span id="footNote" class="small"></span><span id="footVer" class="small"></span></footer>
 
+<nav class="tabbar" id="tabbar" aria-label="मुख्य लिंक">
+  <a href="#top" data-tab="0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>होम</span></a>
+  <a href="#darshan" data-tab="1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>दर्शन</span></a>
+  <a href="#askF" class="ta" id="tabAsk" data-tab="2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.5l-4.2 1.9L12 16l-1.8-4.6L6 9.5l4.2-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>पूछें</span></a>
+  <a href="#gallery" data-tab="3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 16l5-5 4 4 3-3 4 4"/></svg><span>झलकियाँ</span></a>
+  <a href="#seva" data-tab="4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>सेवा</span></a>
+</nav>
+<style>
+/* ज्योति look: deep maroon-black night, saffron glow, frosted glass. Comes after every other style so it wins. */
+:root{color-scheme:dark;--bg:#0f0607;--ink:#fbeee4;--soft:#d9bdae;--red:#ff7f72;--redb:#c81e26;--redd:#5c0a10;--mari:#ffb547;--marl:rgba(255,181,71,.12);--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.12);--wash:rgba(255,255,255,.035);--glow:0 0 0 1px rgba(255,197,107,.32),0 0 42px rgba(242,165,22,.28)}
+body{background:#0f0607}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(110% 55% at 50% -8%,#4a1013 0%,rgba(15,6,7,0) 62%),radial-gradient(60% 40% at 100% 45%,rgba(122,60,255,.10),rgba(15,6,7,0) 70%),#0f0607}
+h2:not(.lfh){background:linear-gradient(92deg,#ffe3b0 0%,#ffb547 55%,#ff8a5c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.admin h2{color:var(--mari);background:none}
+.top{background:rgba(15,6,7,.72);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line)}
+.tog{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
+.nav a:hover{background:rgba(255,255,255,.08)}
+/* hero: the temple scene floats on the night with a saffron halo */
+.hero{background:transparent}
+.bgscene{display:none}
+.stage::before{left:14%;top:-14%;width:82%;background:radial-gradient(circle,rgba(255,200,110,.55),rgba(242,165,22,.22) 40%,rgba(242,165,22,0) 70%)}
+.hi-name{color:var(--mari)}
+.nextc{background:rgba(255,255,255,.06);border-color:var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:18px}
+.btn.fill{box-shadow:0 0 26px rgba(255,181,71,.35)}
+/* bands become one continuous night; sections are separated by a hairline */
+.band,.pband,.deities,.bdband,.vdband,.evband,.sevband,.about,.visit,.nbband{background:transparent;color:var(--ink);border-top:1px solid var(--line)}
+.evband h2,.visit h2{color:transparent}
+.calrow .btn,.vc .btn,.donate .btn{color:var(--ink)}
+.calrow a.ics,.pastl li{color:var(--soft)}
+.vc .thx{border-top-color:var(--line);color:#ffd9a0}
+/* glass cards */
+.tt,.pcard,.fcard,.bdpick,.bdres,.vd,.ev,.sv,.box,.pujc,.vdwarn{background:var(--card);border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.28)}
+.pcard,.fcard{border-top:1px solid var(--line);box-shadow:inset 0 3px 0 var(--mari),0 12px 40px rgba(0,0,0,.28)}
+.pujc{border-left:4px solid var(--mari)}
+.vdwarn{border-left:4px solid var(--mari)}
+.tt.now{background:rgba(255,181,71,.10);border-color:var(--mari);box-shadow:var(--glow)}
+.tt .tm,.pjn,.dt b,.sv .amt,.ptithi{color:var(--mari)}
+.pf.warn{background:rgba(255,127,114,.10);border-color:var(--red)}
+.fest{background:linear-gradient(120deg,rgba(200,30,38,.55),rgba(92,10,16,.55));border:1px solid rgba(255,127,114,.3)}
+.vc{background:var(--card);border-color:var(--line)}
+.ev{color:var(--ink)}
+.dt{background:rgba(255,181,71,.12)}
+.donate{box-shadow:var(--glow)}
+.dcard .arch,.frame{box-shadow:var(--glow);background:var(--redd)}
+@media(max-width:860px){.htext{width:100%}}
+.sframe{box-shadow:0 0 50px rgba(242,165,22,.25)}
+.gnote,.foot{background:rgba(255,255,255,.04)}
+.foot{border-top:1px solid var(--line)}
+/* filled reds keep the deeper red so white text stays readable */
+.tt .nx,.shrib,.abadge,.flist li.tmpl,.mini.arm,.bddays button[aria-pressed="true"],.vdcats button[aria-pressed="true"],.chip[aria-pressed=true],.tabs button[aria-selected=true]{background:var(--redb);border-color:var(--redb);color:#fff}
+.rchip,.vdcats button,.vdbar input,.nfind input,.chip{background:var(--card)}
+.rchip[aria-pressed="true"]{border-color:var(--mari);box-shadow:var(--glow)}
+.chip{border-color:var(--line)}
+.leaf{filter:drop-shadow(0 0 30px rgba(242,165,22,.35))}
+/* मंदिर सहायक */
+.ask{margin:4px 0 18px;padding:14px;border-radius:22px;border:1.5px solid transparent;background:linear-gradient(#1b0b0c,#1b0b0c) padding-box,linear-gradient(120deg,#ffb547,#c81e26 50%,#8b5cf6) border-box;box-shadow:0 0 40px rgba(242,165,22,.18);color:var(--ink);max-width:520px}
+.askl{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#ffd08a;margin:0 0 6px}
+.askrow{display:flex;align-items:center;gap:8px}
+.askrow input{flex:1;min-width:0;height:48px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.05);color:var(--ink);font:400 17px "Mukta",sans-serif;padding:0 14px}
+.askrow input::placeholder{color:#b8998b}
+.askrow input::-webkit-search-cancel-button{display:none}
+.askrow button{flex:none;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer}
+.askgo{background:var(--mari);color:#2a0a06}
+.askmic{background:rgba(255,255,255,.08);color:var(--ink)}
+.askmic[aria-pressed="true"]{background:var(--redb);color:#fff;animation:aqp 1.2s ease-in-out infinite}
+@keyframes aqp{50%{box-shadow:0 0 0 8px rgba(200,30,38,.25)}}
+.askchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:2px}
+.askchips button{flex:none;min-height:38px;padding:4px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:500 14.5px "Mukta",sans-serif;cursor:pointer}
+.askchips button:hover{border-color:var(--mari)}
+.asknote{margin:8px 2px 0;font-size:12.5px;color:#b8998b}
+.askout{margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5}
+.aqq{align-self:flex-end;max-width:85%;background:#fbeee4;color:#2a0a06;padding:7px 13px;border-radius:16px 16px 4px 16px;font-weight:600}
+.aqa{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 14px}
+.aqa p{margin:0 0 8px}
+.aqh{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mari)}
+.aqk{font-weight:700;font-size:14px;color:var(--soft);margin:8px 0 4px!important}
+.aql{margin:0 0 6px;padding-left:18px}
+.aql li{margin:2px 0}
+.aqd{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 8px}
+.aqd dt{color:var(--soft);font-size:14px}
+.aqd dd{margin:0}
+.aqw{background:rgba(255,127,114,.10);border-radius:10px;padding:6px 10px}
+.aqn{font-size:13px;color:#b8998b}
+.aqai{white-space:pre-line}
+.aqt{color:var(--soft);animation:aqt 1.4s ease-in-out infinite}
+@keyframes aqt{50%{opacity:.45}}
+.aqb{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.aqb .btn{min-height:40px;padding:6px 14px;font-size:15px;border-width:1.5px;border-color:var(--line);color:var(--ink)}
+.aqb .btn.fill{color:#2a0a06;border-color:var(--mari)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* phone: app-style bottom tab bar instead of the top link strip */
+.tabbar{display:none}
+@media(max-width:760px){
+ .nav{display:none}
+ .tabbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;height:66px;border-radius:33px;background:rgba(28,12,13,.86);border:1px solid var(--line);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.45);justify-content:space-around;align-items:center}
+ .tabbar a{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:56px;min-height:48px;justify-content:center;text-decoration:none;color:#c9ab9c;font-size:12px;font-weight:600}
+ .tabbar a[aria-current],.tabbar a.ta{color:var(--mari)}
+ .tabbar a.ta svg{filter:drop-shadow(0 0 6px rgba(255,181,71,.6))}
+ body{padding-bottom:92px}
+ .toast{bottom:96px}
+ .shmenu{bottom:92px}
+ .ask{max-width:none}
+}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 /* Panchang engine: Sun (Meeus ch.25) and Moon (Meeus ch.47, full periodic terms),
@@ -1597,7 +1708,7 @@ const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const img=id=>id?'img/'+encodeURIComponent(id)+'.jpg':'';
 const thumb=id=>id?'img/t/'+encodeURIComponent(id)+'.jpg':'',mid=id=>id?'img/m/'+encodeURIComponent(id)+'.jpg':'',vsrc=id=>id?'img/'+encodeURIComponent(id)+'.mp4':'';
 const CAN_DL=true;
-const APP_VER='v2026.12.13.1712';
+const APP_VER='v2026.12.15.1209';
 const pad=n=>String(n).padStart(2,'0');
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
@@ -1959,17 +2070,17 @@ function bhagyaText(B,day){const r=RASHI[bRashi],hi=lang==='hi',[y,m,d]=ymd(day)
   `✅ ${B.dos.join(' · ')}`,`⛔ ${B.avoid[0]}`,'━━━━━━━━━━',(hi?'अपनी राशि देखें: ':'See your rashi: ')+SITE_URL+'#bhagya'];return L.join('\n')}
 
 async function bhagyaCard(B,day){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;let x=c.getContext('2d');
- try{await document.fonts.load('64px "Yatra One"');await document.fonts.load('700 40px "Mukta"');await document.fonts.load('400 34px "Mukta"')}catch(e){}
+ try{await document.fonts.load('64px "Tiro Devanagari Hindi"');await document.fonts.load('700 40px "Mukta"');await document.fonts.load('400 34px "Mukta"')}catch(e){}
  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7d0a10');g.addColorStop(.55,'#b0141c');g.addColorStop(1,'#e2660f');x.fillStyle=g;x.fillRect(0,0,W,H);
  x.fillStyle='rgba(242,165,22,.18)';x.beginPath();x.arc(W/2,250,330,0,Math.PI*2);x.fill();
  const r=RASHI[bRashi],hi=lang==='hi',[y,m,d]=ymd(day),ds=new Date(Date.UTC(y,m-1,d,6)).toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
  const ctr=(t,yy,f,col)=>{x.font=f;x.fillStyle=col;x.textAlign='center';x.fillText(t,W/2,yy)};
  const wrap=(t,xx,yy,maxW,lh,f,col)=>{x.font=f;x.fillStyle=col;x.textAlign='left';const w=t.split(' ');let line='';for(const v of w){const tt=line?line+' '+v:v;if(x.measureText(tt).width>maxW&&line){x.fillText(line,xx,yy);yy+=lh;line=v}else line=tt}if(line){x.fillText(line,xx,yy);yy+=lh}return yy};
- ctr('॥ जय माता दी ॥',96,'400 40px "Yatra One",serif','#ffd77a');
+ ctr('॥ जय माता दी ॥',96,'400 40px "Tiro Devanagari Hindi",serif','#ffd77a');
  ctr(pick(S.settings||{},'name')||'',150,'600 34px "Mukta",sans-serif','#ffe9cf');
- ctr(hi?'भाग्य दर्पण':'Bhagya Darpan',250,'400 84px "Yatra One",serif','#ffffff');
+ ctr(hi?'भाग्य दर्पण':'Bhagya Darpan',250,'400 84px "Tiro Devanagari Hindi",serif','#ffffff');
  ctr(ds,310,'400 34px "Mukta",sans-serif','#ffe9cf');
- ctr(r.sy,440,'110px serif','#ffd77a');ctr(bn([r.en,r.hi]),520,'400 64px "Yatra One",serif','#ffffff');
+ ctr(r.sy,440,'110px serif','#ffd77a');ctr(bn([r.en,r.hi]),520,'400 64px "Tiro Devanagari Hindi",serif','#ffffff');
  const lv=bn(BLV[B.lv]),lc={g:'#d7f5c8',m:'#ffe7a8',c:'#ffd0d0'}[B.lv];x.font='700 38px "Mukta",sans-serif';const lw=x.measureText(lv).width+60;
  x.fillStyle=lc;x.beginPath();x.roundRect((W-lw)/2,560,lw,66,33);x.fill();ctr(lv,606,'700 38px "Mukta",sans-serif','#3a0a0c');
  const base=x,L2=document.createElement('canvas');L2.width=W;L2.height=H;const x2=L2.getContext('2d');x=x2;
@@ -2151,7 +2262,7 @@ async function shareVaidya(r){const txt=vaidyaText(r),title=(lang==='hi'?'घर
 function openVaidyaHash(){const m=/^#vaidya-([a-z]+)$/.exec(location.hash);if(!m)return;vCat='all';vQ='';if($('vdQ'))$('vdQ').value='';renderVaidya();const d=$('vaidya-'+m[1]);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),50)}}
 addEventListener('hashchange',openVaidyaHash);
 
-function renderAll(){initStats();renderNotices();$('footVer').textContent=APP_VER==='dev'?'':(lang==='hi'?'संस्करण ':'Version ')+APP_VER;renderHead();renderTimes();renderPanchang();renderHeroTithi();renderDeities();renderBhagya();renderVaidya();renderEvents();renderSeva();renderGallery();if(S.canEdit)renderAdmin()}
+function renderAll(){initStats();renderNotices();$('footVer').textContent=APP_VER==='dev'?'':(lang==='hi'?'संस्करण ':'Version ')+APP_VER;renderHead();renderTimes();renderPanchang();renderHeroTithi();renderDeities();renderBhagya();renderVaidya();renderEvents();renderSeva();renderGallery();renderAsk();if(S.canEdit)renderAdmin()}
 $('langBtn').onclick=()=>{lang=lang==='hi'?'en':'hi';try{localStorage.setItem('mdm-lang',lang)}catch(e){}applyLang()};
 
 /* ---------- admin ---------- */
@@ -2196,6 +2307,140 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if
 
 function route(){const a=location.hash==='#admin'&&S.canEdit;$('admin').hidden=!a;$('site').hidden=a;if(a){renderAdmin();window.scrollTo(0,0)}}
 addEventListener('hashchange',route);
+
+/* ---------- मंदिर सहायक: answers only from this website's own information (no AI service, nothing sent anywhere) ---------- */
+const AQ={
+ en:{label:'Mandir sahayak',ph:'Ask anything about the mandir…',ask:'Ask',mic:'Ask by voice',listen:'Listening… speak now',you:'You asked',
+  note:'Common questions are answered from this website. Other questions go to Google Gemini AI, so please don’t type personal details.',think:'Thinking…',ai:'This answer is from Google Gemini AI and can be wrong. Please confirm with the mandir.',aiCf:'This answer is from an AI model and can be wrong. Please confirm with the mandir.',aiFail:'The AI helper is not available right now. Try one of these, or call the mandir.',
+  chips:['When is the next aarti?','How do I reach the mandir?','Next festival','Today’s panchang','My lucky colour today','How can I donate?'],
+  fall:'For now I can only answer from the mandir’s own information. Try one of these, or call the mandir.',
+  tabs:['Home','Darshan','Ask','Gallery','Seva'],tabsL:'Quick links'},
+ hi:{label:'मंदिर सहायक',ph:'मंदिर के बारे में कुछ भी पूछें…',ask:'पूछें',mic:'बोलकर पूछें',listen:'सुन रहा हूँ… बोलिए',you:'आपने पूछा',
+  note:'आम सवालों के जवाब इसी वेबसाइट से दिए जाते हैं। बाकी सवाल Google Gemini AI को भेजे जाते हैं, इसलिए अपनी निजी जानकारी न लिखें।',think:'सोच रहा हूँ…',ai:'यह जवाब Google Gemini AI से है और गलत भी हो सकता है। पक्की जानकारी के लिए मंदिर से पूछें।',aiCf:'यह जवाब AI से है और गलत भी हो सकता है। पक्की जानकारी के लिए मंदिर से पूछें।',aiFail:'AI सहायक अभी उपलब्ध नहीं है। इनमें से कुछ पूछें, या मंदिर में फ़ोन करें।',
+  chips:['अगली आरती कब है?','मंदिर कैसे पहुँचें?','अगला त्योहार','आज का पंचांग','आज मेरा शुभ रंग','दान कैसे करें?'],
+  fall:'अभी मैं केवल मंदिर की अपनी जानकारी से जवाब दे सकता हूँ। इनमें से कुछ पूछें, या मंदिर में फ़ोन करें।',
+  tabs:['होम','दर्शन','पूछें','झलकियाँ','सेवा'],tabsL:'मुख्य लिंक'}};
+const aq=k=>AQ[lang][k],LH=(en,hi)=>lang==='hi'?hi:en;
+const SPARK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.5l-4.2 1.9L12 16l-1.8-4.6L6 9.5l4.2-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>';
+const aNorm=x=>String(x||'').normalize('NFC').toLowerCase().replace(/़/g,'').replace(/ँ/g,'ं').replace(/[?!.,।|"'’“”()\-–:;]/g,' ').replace(/\s+/g,' ').trim();
+const aHas=(q,w)=>{w=aNorm(w);return w.length<=3?(' '+q+' ').includes(' '+w+' '):q.includes(w)};
+const aScore=(q,L)=>L.reduce((n,w)=>n+(aHas(q,w)?1:0),0);
+const AK={
+ sos:['सीने में दर्द','छाती में दर्द','chest pain','seene me dard','seene mein dard','sine me dard','sine mein dard','chhati me dard','chhati mein dard','saans nahi','sans nahi','saans lene','sans lene','dil ka daura','सांस नहीं','सांस लेने','saans','breath','बेहोश','behosh','unconscious','heart attack','दिल का दौरा','जहर','zahar','poison','सांप','saanp','snake','खून बह','bleeding','emergency','आपात','दौरा','seizure','stroke','लकवा'],
+ aarti:['आरती','आरति','aarti','arti','aarati','arati','दर्शन','darshan','समय','timing','timings','time','खुल','khul','open','बंद','band','close','मंगला','संध्या','शयन','mangla','sandhya','shayan','पट','kab tak'],
+ panchang:['पंचांग','panchang','panchaang','तिथि','tithi','नक्षत्र','nakshatra','राहु','rahu','मुहूर्त','muhurat','सूर्योदय','सूर्यास्त','sunrise','sunset','पक्ष','paksha','विक्रम','samvat','संवत','दिशा शूल','disha'],
+ fest:['त्योहार','त्यौहार','tyohar','tyauhar','festival','festivals','पर्व','parv','उत्सव','utsav','व्रत','vrat','event','events','आयोजन','कार्यक्रम','program','जागरण','jagran','भंडारा','bhandara','नवरात्रि','नवरात्र','navratri','navratra','एकादशी','ekadashi','पूर्णिमा','purnima','अमावस्या','amavasya','दिवाली','दीपावली','diwali','होली','holi','संक्रांति','sankranti','दशहरा','dussehra','dussehra','जन्माष्टमी','janmashtami','शिवरात्रि','shivratri','अष्टमी','ashtami','कन्या पूजन','kanya pujan','लोहड़ी','lohri','रामनवमी','ram navami'],
+ visit:['कैसे पहुंच','कैसे आएं','कैसे आये','पहुंच','रास्ता','rasta','raasta','map','मैप','नक्शा','address','पता','कहां','kahan','kaha hai','where','reach','direction','directions','location','लोकेशन','route','pahunche','pahunch'],
+ contact:['फोन','phone','call','कॉल','नंबर','number','संपर्क','sampark','contact','whatsapp','व्हाट्सऐप','पुजारी','pujari','पंडित','pandit','अध्यक्ष','president','किससे बात','baat'],
+ donate:['दान','daan','donate','donation','upi','qr','paytm','phonepe','gpay','google pay','सेवा','seva','चुनरी','chunri','हवन','havan','बुक','book','booking','अखंड','akhand','पैसे','paise','भेंट','bhent','चढ़ावा','chadhava'],
+ bhagya:['भाग्य','bhagya','राशि','rashi','rashifal','राशिफल','रंग','rang','colour','color','luck','lucky','लकी','मेरा दिन','my day','horoscope','शुभ','shubh','दिन कैसा','din kaisa','क्या पहनूं','kya pehnu','पहनें','wear'],
+ vaidya:['नुस्खा','नुस्खे','nuskha','nuskhe','remedy','remedies','उपाय','upay','इलाज','ilaj','ilaaj','दवा','dawa','dava','घरेलू','gharelu','वैद्य','vaidya','tabiyat','तबीयत','बीमार','bimar','दर्द','dard','pain'],
+ gallery:['फोटो','photo','photos','pic','तस्वीर','tasveer','gallery','गैलरी','श्रृंगार','शृंगार','श्रंगार','shringar','sringar','झलक','jhalak','video','वीडियो'],
+ about:['इतिहास','itihas','history','about','के बारे','बारे में','कितना पुराना','purana','कथा','katha','story','देवी देवता','देवता','deity','deities','कौन कौन','मंदिर में कौन'],
+ notice:['सूचना','suchna','soochna','notice','खबर','khabar','news','announcement','update','जानकारी'],
+ health:['बुखार','bukhar','fever','दवा','दवाई','dawa','dawai','medicine','tablet','डॉक्टर','डाक्टर','doctor','बीमारी','bimari','शुगर','sugar','diabetes','डायबिटीज','bp','blood pressure','ब्लड प्रेशर','कैंसर','cancer','pregnant','pregnancy','गर्भ','period','पीरियड','depression','डिप्रेशन','उल्टी','ulti','vomit','चोट','injury','घाव','allergy','एलर्जी','infection','संक्रमण','covid','कोरोना'],
+ greet:['जय माता दी','जय माता','jai mata','jai mata di','नमस्ते','namaste','namaskar','नमस्कार','hello','hi','hey','प्रणाम','pranam','राम राम','ram ram','जय श्री राम','radhe']};
+const AREM={cold:['सर्दी','जुकाम','zukam','jukam','sardi','cold','नाक','naak','nose','छींक','chheenk','sneez'],cough:['खांसी','khansi','khasi','khaansi','cough'],
+ throat:['गला','गले','gala','gale','throat','खराश','kharash'],steam:['भाप','bhap','bhaap','steam'],kadha:['काढ़ा','काढा','kadha','kaadha','तुलसी','tulsi'],
+ haldi:['हल्दी','haldi','turmeric','golden milk'],acidity:['एसिडिटी','acidity','अपच','apach','indigestion','heartburn','डकार','dakar','सीने में जलन'],
+ const:['कब्ज','kabj','kabz','qabz','constipation'],bloat:['गैस','gas','पेट फूल','pet phool','bloat','bloating','अफारा','afara'],
+ ors:['दस्त','dast','loose motion','loose motions','diarrhoea','diarrhea','ors','उल्टी','ulti','vomit','vomiting','पानी की कमी','dehydration'],
+ heat:['लू','loo','गर्मी','garmi','heat','heatstroke','धूप','dhoop'],burn:['जल गया','जल गई','जला','burn','burnt','jal gaya','jal gayi'],
+ bite:['काट','kaat','bite','sting','डंक','dank','मच्छर','machhar','mosquito','मधुमक्खी','bee','चींटी','ant'],ulcer:['छाले','छाला','chhale','chale','chhala','ulcer','ulcers'],
+ head:['सिरदर्द','सिर दर्द','sir dard','sardard','headache','सिर में दर्द'],sleep:['नींद','नीन्द','neend','sleep','अनिद्रा','insomnia','सो नहीं']};
+const RALIAS=[['mesh','mesha','aries'],['vrishabh','vrishabha','vrish','vrushabh','taurus'],['mithun','gemini'],['kark','karka','cancer'],['simha','singh','leo'],['kanya','virgo'],['tula','libra'],['vrishchik','vrischik','vrishchika','scorpio'],['dhanu','dhanus','sagittarius'],['makar','makara','capricorn'],['kumbh','kumbha','aquarius'],['meen','meena','pisces']];
+function aRashi(q){for(let i=0;i<12;i++){if(aHas(q,RASHI[i].hi)||[RASHI[i].en,...RALIAS[i]].some(w=>aHas(q,w)))return i}return -1}
+function aRemedy(q){let best=null,bs=0;for(const r of VR){const sc=aScore(q,AREM[r.id]||[])*2+aScore(q,[r.t[0],r.t[1]]);if(sc>bs){bs=sc;best=r}}return best}
+let aLast='',aRec=null;
+function aBtn(a){const [lab,href,kind]=a;if(kind==='q')return `<button type="button" class="btn" data-q="${esc(href)}">${esc(lab)}</button>`;
+ if(kind==='r')return `<button type="button" class="btn" data-rashi="${esc(href)}">${esc(lab)}</button>`;
+ const ext=/^https:/.test(href);return `<a class="btn${kind==='fill'?' fill':''}" href="${esc(href)}"${ext?' target="_blank" rel="noopener"':''}>${esc(lab)}</a>`}
+function aTimes(q){if(!S.timings||!S.timings.length)return {h:esc(S.timings?t('no_times'):stateMsg())};
+ const now=new Date(),hm=pad(now.getHours())+':'+pad(now.getMinutes()),tt=S.timings.filter(x=>/^\d{2}:\d{2}$/.test(x.time||'')),ar=tt.filter(x=>/aarti|आरती/i.test(x.label+(x.labelHi||'')));
+ let na=ar.find(x=>x.time>hm),tm=false;if(!na&&ar.length){na=ar[0];tm=true}
+ const list=tt.map(x=>`<li><b>${esc(fmtT(x.time))}</b> ${esc(pick(x,'label'))}${pick(x,'note')?` <span class="muted">(${esc(pick(x,'note'))})</span>`:''}</li>`).join('');
+ const top=na?LH(`The next aarti is <b>${esc(pick(na,'label'))}</b> at <b>${esc(fmtT(na.time))}</b>${tm?' tomorrow':''}, ${esc(inTxt(na.time,tm))}.`,`अगली आरती <b>${esc(pick(na,'label'))}</b> है, <b>${esc(fmtT(na.time))}</b>${tm?' (कल)':''} पर, यानी ${esc(inTxt(na.time,tm))}।`):'';
+ return {h:`<p>${top}</p><p class="aqk">${LH('Daily timings','रोज़ का समय')}</p><ul class="aql">${list}</ul>`,a:[[LH('All timings','सभी समय'),'#darshan']]}}
+function aPanchang(){const day=istStr(Date.now());let P;try{P=dayPanchang(day)}catch(e){return {h:esc(t('offline'))}}
+ const ti=P.tithis[0],nk=P.naks[0],pk=ti.i<15?t('p_shukla'):t('p_krishna'),F=dayFests(day,P).map(x=>x.txt);
+ const rows=[[LH('Tithi','तिथि'),`${pk} ${nm(tName(ti.i))} (${LH('until '+pT(ti.end,day),pT(ti.end,day)+' तक')})`],[LH('Nakshatra','नक्षत्र'),`${nm(PN.nak[nk.i])} (${LH('until '+pT(nk.end,day),pT(nk.end,day)+' तक')})`],
+  [LH('Month','मास'),`${nm(PN.month[P.mo])} · ${LH('Vikram Samvat','विक्रम संवत')} ${P.vs}`],[LH('Sunrise / sunset','सूर्योदय / सूर्यास्त'),`${pT(P.st.rise,day)} / ${pT(P.st.set,day)}`],
+  [LH('Rahu kaal','राहु काल'),`${pT(P.rk[0],day)} – ${pT(P.rk[1],day)}`]];
+ if(F.length)rows.push([LH('Today','आज'),F.join(', ')]);
+ return {h:`<p>${LH('Today’s panchang for Aligarh:','अलीगढ़ के लिए आज का पंचांग:')}</p><dl class="aqd">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`,a:[[LH('Full panchang','पूरा पंचांग'),'#panchang']]}}
+function aFest(q){const td=todayStr(),ev=(S.events||[]).filter(e=>(e.endDate||e.date)>=td).sort((a,b)=>a.date<b.date?-1:1);
+ const gen=new Set(AK.fest.slice(0,21).map(aNorm).concat(['kab','hai','है','कब','next','अगला','अगली','agla','when','is','the','का','की','के','में','aane','आने','wala','वाला','वाले']));
+ const words=aNorm(q).split(' ').filter(w=>w.length>=4&&!gen.has(w));
+ const dl=d=>{const n=daysTo(d);return fmtD(d)+' · '+(n===0?LH('today','आज'):n===1?LH('tomorrow','कल'):LH(`in ${n} days`,`${n} दिन बाद`))};
+ const fl=Object.keys(FEST).filter(d=>d>=td).sort().flatMap(d=>FEST[d].map(n=>({d,n:fH(n),k:aNorm(n)+' '+aNorm(FHI[n]||'')})));
+ if(words.length){const hit=(k,all)=>all?words.every(w=>k.includes(w)):words.some(w=>k.includes(w)),ek=e=>aNorm(e.title+' '+(e.titleHi||''));let m1=ev.filter(e=>hit(ek(e),1)),m2=fl.filter(f=>hit(f.k,1));if(!m1.length&&!m2.length){m1=ev.filter(e=>hit(ek(e),0));m2=fl.filter(f=>hit(f.k,0))}m2=m2.slice(0,3);
+  if(m1.length||m2.length)return {h:`<ul class="aql">${m1.slice(0,3).map(e=>`<li><b>${esc(pick(e,'title'))}</b> · ${esc(dl(e.date))} <span class="muted">(${LH('at the mandir','मंदिर में')})</span></li>`).join('')}${m2.map(f=>`<li><b>${esc(f.n)}</b> · ${esc(dl(f.d))}</li>`).join('')}</ul>`,a:[[LH('Festivals','पर्व एवं आयोजन'),'#festivals']]}}
+ const e=ev[0];return {h:(e?`<p>${LH('Next at the mandir:','मंदिर में अगला आयोजन:')} <b>${esc(pick(e,'title'))}</b>, ${esc(dl(e.date))}${LH('.','।')}${pick(e,'desc')?' '+esc(pick(e,'desc')):''}</p>`:'')+
+  `<p class="aqk">${LH('Coming festivals and vrat','आने वाले पर्व और व्रत')}</p><ul class="aql">${fl.slice(0,4).map(f=>`<li><b>${esc(f.n)}</b> · ${esc(dl(f.d))}</li>`).join('')}</ul>`,a:[[LH('All festivals','सभी पर्व'),'#festivals']]}}
+function aVisit(){const s=st(),m=safeUrl(s.mapsUrl);return {h:`<p><b>${LH('Address','पता')}:</b> ${esc(pick(s,'address'))}</p><p class="muted">${LH('Please leave footwear outside and keep the garbhagriha calm.','कृपया जूते-चप्पल बाहर उतारें और गर्भगृह में शांति रखें।')}</p>`,a:[...(m?[[LH('Open in Google Maps','गूगल मैप्स में खोलें'),m,'fill']]:[]),[LH('Timings','दर्शन समय'),'#darshan']]}}
+function aContact(){const s=st(),ph=(s.phone||'').replace(/[^\d+]/g,''),wa=(s.whatsapp||s.phone||'').replace(/\D/g,'');
+ return {h:`<p><b>${esc(pick(s,'contactName'))}</b> (${esc(pick(s,'contactRole'))})${s.phone?` · ${esc(s.phone)}`:''}</p>${s.pujariName?`<p>${LH('Pujari','पुजारी')}: ${esc(pick(s,'pujariName'))}${lang==='hi'?' जी':''}</p>`:''}`,
+  a:[...(ph?[[LH('Call','कॉल करें'),'tel:'+ph,'fill']]:[]),...(wa?[['WhatsApp','https://wa.me/'+wa]]:[])]}}
+function aDonate(){const s=st(),sv=(S.sevas||[]).slice(0,5);
+ return {h:`${s.upiId?`<p>${LH('Pay with any UPI app to','किसी भी UPI ऐप से दान करें:')} <b>${esc(s.upiId)}</b></p>`:''}<p class="muted">${esc(pick(s,'qrCaption'))}</p>${sv.length?`<p class="aqk">${LH('Sevas','सेवाएँ')}</p><ul class="aql">${sv.map(v=>`<li><b>${esc(pick(v,'name'))}</b>${v.amount?' · ₹'+esc(Number(v.amount).toLocaleString('en-IN')):''}</li>`).join('')}</ul>`:''}`,
+  a:[[LH('Donate and book seva','दान एवं सेवा'),'#seva','fill']]}}
+function aBhagya(q){let ri=aRashi(q);if(ri<0)ri=bRashi;
+ if(ri<0)return {h:`<p>${LH('Which is your rashi? Tap it:','आपकी राशि कौन-सी है? चुनें:')}</p>`,a:RASHI.map((r,i)=>[bn([r.en,r.hi]),String(i),'r'])};
+ const day=istStr(Date.now());let B;try{B=bhagyaFor(ri,day)}catch(e){return {h:esc(t('offline'))}}
+ return {h:`<p><b>${esc(bn([RASHI[ri].en,RASHI[ri].hi]))}</b> · ${esc(bn(BLV[B.lv]))}: ${esc(B.line)}</p><dl class="aqd"><dt>${LH('Colours to wear','शुभ रंग')}</dt><dd>${esc(B.cols.map(c=>bn(BCOL[c])).join(', '))}</dd><dt>${LH('Do','करें')}</dt><dd>${esc(B.dos.join(' · '))}</dd><dt>${LH('Avoid','न करें')}</dt><dd>${esc(B.avoid[0])}</dd></dl><p class="aqn">${esc(t('bd_note'))}</p>`,
+  a:[[LH('See full Bhagya Darpan','पूरा भाग्य दर्पण देखें'),String(ri),'r']]}}
+function aVaidya(q){const r=aRemedy(q);
+ if(!r)return {h:`<p>${LH('Which problem? For example:','कौन-सी तकलीफ़? जैसे:')}</p>`,a:VR.slice(0,8).map(x=>[vn(x.t).split(':')[0],vn(x.t),'q'])};
+ return {h:`<p><b>${esc(vn(r.t))}</b></p><p>${esc(vn(r.m))}</p><p class="aqw"><b>${esc(t('vd_caution'))}:</b> ${esc(vn(r.c))}</p><p class="aqw"><b>${esc(t('vd_doctor'))}:</b> ${esc(vn(r.d))}</p><p class="aqn">${esc(t('vd_warn_b'))} ${esc(t('vd_src'))}: ${esc(r.src.map(x=>vn(VSRC[x])).join(', '))}</p>`,
+  a:[[LH('Open this remedy','पूरा नुस्खा देखें'),'#vaidya-'+r.id]]}}
+function aAbout(){const s=st(),d=(S.deities||[]).map(x=>pick(x,'name')).filter(Boolean),dl=d.length>1?d.slice(0,-1).join(', ')+LH(' and ',' और ')+d[d.length-1]:d.join('');
+ return {h:`${d.length?`<p>${LH(`The mandir has shrines of ${esc(dl)}.`,`मंदिर परिसर में ${esc(dl)} के मंदिर हैं।`)}</p>`:''}${s.aboutSoon?`<p>${LH('The full story and history of the mandir will be shared here soon.','मंदिर की कथा और इतिहास जल्द यहाँ साझा किया जाएगा।')}</p>`:`<p>${esc(pick(s,'about'))}</p>`}`,a:[[LH('About the mandir','मंदिर के बारे में'),'#about'],[LH('Deities','देवी-देवता'),'#deities']]}}
+function aNotice(){const A=S.announcements||[];return {h:A.length?A.slice(0,3).map(a=>`<p>${pick(a,'title')?`<b>${esc(pick(a,'title'))}</b> `:''}${esc(pick(a,'body'))}</p>`).join(''):`<p>${LH('More information will be shared soon.','आगे की जानकारी जल्द ही साझा की जाएगी।')}</p>`,a:[[LH('Notice board','सूचना'),'#notices']]}}
+function aGallery(){return {h:`<p>${LH('Today’s shringar photo is on the deity cards, and all photos and videos are in the gallery.','आज के श्रृंगार की फ़ोटो देवी-देवता वाले कार्ड पर है, और सभी फ़ोटो-वीडियो झलकियों में हैं।')}</p>`,a:[[LH('Today’s shringar','आज का श्रृंगार'),'#deities'],[LH('Gallery','झलकियाँ'),'#gallery']]}}
+function aAnswer(raw){const q=aNorm(raw),sc={};for(const k in AK)sc[k]=aScore(q,AK[k]);
+ const rem=aRemedy(q),ri=aRashi(q);
+ if(sc.sos)return {h:`<p class="aqw"><b>${LH('This may be an emergency. Call 108 (ambulance) or 112 now.','यह आपात स्थिति हो सकती है। तुरंत 108 (एम्बुलेंस) या 112 पर फ़ोन करें।')}</b></p>`,a:[[LH('Call 108','108 पर कॉल करें'),'tel:108','fill'],[LH('Call 112','112 पर कॉल करें'),'tel:112']]};
+ if(rem&&aScore(q,AREM[rem.id]||[]))sc.vaidya+=2;if(ri>=0&&!sc.fest)sc.bhagya+=2;
+ const order=['vaidya','bhagya','fest','panchang','aarti','visit','contact','donate','gallery','notice','about','greet'];let best=null,bs=0;for(const k of order)if(sc[k]>bs){bs=sc[k];best=k}
+ const F={aarti:aTimes,panchang:aPanchang,fest:aFest,visit:aVisit,contact:aContact,donate:aDonate,bhagya:aBhagya,vaidya:aVaidya,about:aAbout,notice:aNotice,gallery:aGallery};
+ if(best&&F[best])return F[best](q);
+ const chips=aq('chips').map(c=>[c,c,'q']);
+ if(sc.health)return {h:`<p>${LH('Health questions are not sent to AI. See Ghar ka Vaidya for simple home care, and please see a doctor if you are unwell. In an emergency call 108 or 112.','स्वास्थ्य से जुड़े सवाल AI को नहीं भेजे जाते। आसान घरेलू देखभाल के लिए घर का वैद्य देखें, और तकलीफ़ हो तो डॉक्टर से मिलें। आपात स्थिति में 108 या 112 पर फ़ोन करें।')}</p>`,a:[[LH('Ghar ka Vaidya','घर का वैद्य'),'#vaidya'],[LH('Call 108','108 पर कॉल करें'),'tel:108']]};
+ if(best==='greet')return {h:`<p>${LH('Jai Mata Di! How can I help you today?','जय माता दी! आज मैं आपकी क्या मदद करूँ?')}</p>`,a:chips};
+ const ph=(st().phone||'').replace(/[^\d+]/g,''),fb=m=>({h:`<p>${esc(m)}</p>`,a:[...chips,...(ph?[[LH('Call the mandir','मंदिर में फ़ोन करें'),'tel:'+ph]]:[])]});
+ const ai=q.replace(/[^a-z\u0900-\u097f]/g,'').length>=4;return Object.assign(fb(aq(ai?'aiFail':'fall')),{ai})}
+function aShow(raw){raw=String(raw||'').trim().slice(0,200);if(!raw)return;aLast=raw;const keep=lang;if(/[ऀ-ॿ]/.test(raw))lang='hi';
+ let A;try{A=aAnswer(raw)}catch(e){A={h:esc(t('offline'))}}
+ const html=`<div class="aqq"><span class="sr">${esc(aq('you'))}: </span>${esc(raw)}</div><div class="aqa"><p class="aqh">${SPARK}${esc(aq('label'))}</p>${A.h}${A.a&&A.a.length?`<div class="aqb">${A.a.map(aBtn).join('')}</div>`:''}</div>`;
+ lang=keep;$('askOut').innerHTML=html;$('askOut').hidden=false;if(A.ai)aAI(raw,A)}
+const ASK_URL='https://mdm-ask.tarunramyadav.workers.dev/ask';let aSeq=0;
+async function aAI(raw,A){const seq=++aSeq,box=$('askOut').querySelector('.aqa'),hi=/[\u0900-\u097F]/.test(raw)||lang==='hi',L=k=>AQ[hi?'hi':'en'][k];if(!box)return;
+ const head=box.querySelector('.aqh').outerHTML;box.innerHTML=head+`<p class="aqt">${esc(L('think'))}</p>`;
+ const q=raw.replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g,'[email]').replace(/(?:\+?\d[\s-]?){8,}/g,'[number] ');let d=null;
+ try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);const r=await fetch(ASK_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q,lang:hi?'hi':'en'}),signal:c.signal});clearTimeout(tm);d=await r.json()}catch(e){d=null}
+ if(seq!==aSeq||!box.isConnected)return;
+ if(d&&d.ok&&d.a){const ph=(st().phone||'').replace(/[^\d+]/g,'');box.innerHTML=head+`<p class="aqai">${esc(d.a)}</p>`+(d.by==='site'?'':`<p class="aqn">${esc(L(d.by==='cloudflare'?'aiCf':'ai'))}</p>`)+(ph?`<div class="aqb">${aBtn([hi?'मंदिर में फ़ोन करें':'Call the mandir','tel:'+ph])}</div>`:'')}
+ else box.innerHTML=head+A.h+(A.a&&A.a.length?`<div class="aqb">${A.a.map(aBtn).join('')}</div>`:'')}
+function renderAsk(){const f=$('askF');if(!f)return;$('askLbl').textContent=aq('label');$('askQ').placeholder=aq('ph');$('askGo').setAttribute('aria-label',aq('ask'));$('askMic').setAttribute('aria-label',aq('mic'));
+ $('askNote').textContent=aq('note');$('askChips').innerHTML=aq('chips').map(c=>`<button type="button" data-q="${esc(c)}">${esc(c)}</button>`).join('');
+ const T5=aq('tabs');document.querySelectorAll('#tabbar [data-tab]').forEach(a=>a.lastChild.textContent=T5[+a.dataset.tab]);$('tabbar').setAttribute('aria-label',aq('tabsL'));
+ if(aLast&&!$('askOut').hidden)aShow(aLast)}
+$('askF').addEventListener('submit',e=>{e.preventDefault();aShow($('askQ').value);$('askQ').blur()});
+const aClick=e=>{const b=e.target.closest('[data-q],[data-rashi]');if(!b)return;
+ if(b.dataset.q){$('askQ').value=b.dataset.q;aShow(b.dataset.q);return}
+ const i=+b.dataset.rashi;if(b.closest('.aqb')&&b.parentNode.children.length>2){$('askQ').value=bn([RASHI[i].en,RASHI[i].hi]);aShow($('askQ').value);return}
+ bRashi=i;try{localStorage.setItem('mdm-rashi',i)}catch(err){}renderBhagya();$('bhagya').scrollIntoView({behavior:'smooth',block:'start'})};
+$('askChips').addEventListener('click',aClick);$('askOut').addEventListener('click',aClick);
+(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=$('askMic');if(!SR)return;m.hidden=false;
+ m.onclick=()=>{if(aRec){aRec.stop();return}const r=new SR();aRec=r;r.lang=lang==='hi'?'hi-IN':'en-IN';r.interimResults=true;r.maxAlternatives=1;
+  const Q=$('askQ');Q.value='';Q.placeholder=aq('listen');m.setAttribute('aria-pressed','true');
+  r.onresult=e=>{Q.value=Array.from(e.results).map(x=>x[0].transcript).join(' ')};
+  r.onerror=()=>{};r.onend=()=>{aRec=null;m.setAttribute('aria-pressed','false');Q.placeholder=aq('ph');if(Q.value.trim())aShow(Q.value)};
+  try{r.start()}catch(e){aRec=null;m.setAttribute('aria-pressed','false')}}})();
+$('tabAsk').addEventListener('click',e=>{e.preventDefault();$('askF').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('askQ').focus({preventScroll:true}),350)});
+(()=>{const tabs=[...document.querySelectorAll('#tabbar a[href^="#"]')],ids=['top','darshan','gallery','seva'];if(!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)tabs.forEach(a=>a.getAttribute('href')==='#'+en.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))})},{rootMargin:'-45% 0px -50% 0px'});
+ ids.forEach(id=>{const el=$(id);if(el)io.observe(el)})})();
 
 /* ---------- data ---------- */
 applyLang();

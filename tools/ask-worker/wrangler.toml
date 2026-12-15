@@ -1,0 +1,9 @@
+# Deployed by .github/workflows/ask-worker.yml when this folder changes on main.
+name = "mdm-ask"
+main = "worker.js"
+account_id = "d3f7a77541669e4f3fd9ddd2f9bbffaf"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[ai]
+binding = "AI"

@@ -1,0 +1,39 @@
+name: Deploy मंदिर सहायक AI worker
+
+# Deploys tools/ask-worker to Cloudflare (worker "mdm-ask") and sets its Gemini key.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN ("Edit Cloudflare Workers" token)
+# and GEMINI_API_KEY (from Google AI Studio). See tools/ASK_AI.md.
+on:
+  push:
+    branches: [main]
+    paths: ["tools/ask-worker/**", ".github/workflows/ask-worker.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ask-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GK: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$CF" ]; then echo "::error::Add the CLOUDFLARE_API_TOKEN repository secret (see tools/ASK_AI.md)."; exit 1; fi
+          if [ -z "$GK" ]; then echo "::warning::GEMINI_API_KEY is not set: the worker will use only the free Cloudflare AI model."; fi
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          workingDirectory: tools/ask-worker
+          secrets: |
+            GEMINI_API_KEY
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
