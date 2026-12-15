@@ -1708,7 +1708,7 @@ const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const img=id=>id?'img/'+encodeURIComponent(id)+'.jpg':'';
 const thumb=id=>id?'img/t/'+encodeURIComponent(id)+'.jpg':'',mid=id=>id?'img/m/'+encodeURIComponent(id)+'.jpg':'',vsrc=id=>id?'img/'+encodeURIComponent(id)+'.mp4':'';
 const CAN_DL=true;
-const APP_VER='v2026.12.15.1209';
+const APP_VER='v2026.12.15.1413';
 const pad=n=>String(n).padStart(2,'0');
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
@@ -2417,7 +2417,7 @@ const ASK_URL='https://mdm-ask.tarunramyadav.workers.dev/ask';let aSeq=0;
 async function aAI(raw,A){const seq=++aSeq,box=$('askOut').querySelector('.aqa'),hi=/[\u0900-\u097F]/.test(raw)||lang==='hi',L=k=>AQ[hi?'hi':'en'][k];if(!box)return;
  const head=box.querySelector('.aqh').outerHTML;box.innerHTML=head+`<p class="aqt">${esc(L('think'))}</p>`;
  const q=raw.replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g,'[email]').replace(/(?:\+?\d[\s-]?){8,}/g,'[number] ');let d=null;
- try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);const r=await fetch(ASK_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q,lang:hi?'hi':'en'}),signal:c.signal});clearTimeout(tm);d=await r.json()}catch(e){d=null}
+ try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),30000);const r=await fetch(ASK_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q,lang:hi?'hi':'en'}),signal:c.signal});clearTimeout(tm);d=await r.json()}catch(e){d=null}
  if(seq!==aSeq||!box.isConnected)return;
  if(d&&d.ok&&d.a){const ph=(st().phone||'').replace(/[^\d+]/g,'');box.innerHTML=head+`<p class="aqai">${esc(d.a)}</p>`+(d.by==='site'?'':`<p class="aqn">${esc(L(d.by==='cloudflare'?'aiCf':'ai'))}</p>`)+(ph?`<div class="aqb">${aBtn([hi?'मंदिर में फ़ोन करें':'Call the mandir','tel:'+ph])}</div>`:'')}
  else box.innerHTML=head+A.h+(A.a&&A.a.length?`<div class="aqb">${A.a.map(aBtn).join('')}</div>`:'')}

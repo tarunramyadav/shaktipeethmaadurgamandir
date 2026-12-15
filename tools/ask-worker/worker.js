@@ -19,8 +19,8 @@
 
 const REPO_RAW = "https://raw.githubusercontent.com/tarunramyadav/shaktipeethmaadurgamandir/main/tools/snapshot.json";
 const ORIGINS = ["https://tarunramyadav.github.io"];
-const GEMINI_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"];
-const CF_MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/meta/llama-3.1-8b-instruct"];
+const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.6-flash"];
+const CF_MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/zai-org/glm-4.7-flash"];
 const MAX_Q = 200;
 
 const HEALTH = /(बुखार|bukhar|fever|दवा|दवाई|dawa|dawai|medicine|tablet|डॉक्टर|डाक्टर|doctor|इलाज|ilaj|ilaaj|बीमार|bimar|बीमारी|bimari|दर्द|dard|pain|शुगर|sugar|diabetes|डायबिटीज|bp\b|blood pressure|ब्लड प्रेशर|कैंसर|cancer|pregnan|गर्भ|period|पीरियड|depress|डिप्रेशन|सुसाइड|suicide|आत्महत्या|खांसी|खाँसी|khansi|cough|उल्टी|vomit|दस्त|diarr|injury|चोट|घाव|allergy|एलर्जी|infection|संक्रमण|corona|covid)/i;
@@ -55,16 +55,17 @@ export default {
     const ctx = await templeContext();
     const prompt = systemPrompt(ctx, hi);
     let a = "", by = "";
+    const why = [];
     if (env.GEMINI_API_KEY) {
-      a = await askGemini(env, prompt, q);
+      a = await askGemini(env, prompt, q, why);
       by = "gemini";
     }
     if (!a && env.AI) {
-      a = await askCloudflare(env, prompt, q);
+      a = await askCloudflare(env, prompt, q, why);
       by = "cloudflare";
     }
-    if (!a) return json({ ok: false, msg: "unavailable" }, 503, cors);
-    return json({ ok: true, a: tidy(a), by }, 200, cors);
+    if (!a) return json({ ok: false, msg: "unavailable", why }, 503, cors);
+    return json({ ok: true, a: tidy(a), by }, 200, { ...cors, "x-ask-why": why.join(" | ").replace(/[^\x20-\x7e]/g, "").slice(0, 400), "access-control-expose-headers": "x-ask-why" });
   },
 };
 
@@ -137,43 +138,74 @@ TEMPLE INFO (the only source for facts about this mandir):
 ${ctx.text}`;
 }
 
-async function askGemini(env, prompt, q) {
+async function askGemini(env, prompt, q, why) {
   const models = [env.GEMINI_MODEL, ...GEMINI_MODELS].filter(Boolean);
+  const start = Date.now();
   for (const m of [...new Set(models)]) {
+    if (Date.now() - start > 12000) { why.push(`${m}: skipped, out of time`); break; }
     try {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 9000);
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: prompt }] },
           contents: [{ role: "user", parts: [{ text: `Devotee's question:\n"""${q}"""` }] }],
-          generationConfig: { temperature: 0.3, maxOutputTokens: 2048 },
+          generationConfig: { temperature: 0.3, maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: "low" } },
         }),
-      });
-      if (r.status === 404 || r.status === 400) continue; // model name not offered: try the next one
-      if (!r.ok) return ""; // 429 over the free limit, or Google is down: use the backup
+        signal: ctl.signal,
+      }).finally(() => clearTimeout(timer));
+      if (!r.ok) why.push(`${m}: ${r.status} ${await errText(r)}`);
+      if (r.status === 429) return ""; // over the free daily limit: use the Cloudflare backup
+      if (!r.ok) continue; // model not offered, or busy right now (503): try the next one
       const d = await r.json();
       const parts = (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || [];
       const a = parts.filter((p) => !p.thought).map((p) => p.text || "").join("").trim();
       if (a) return a;
+      why.push(`${m}: empty answer (${(d.candidates && d.candidates[0] && d.candidates[0].finishReason) || "no candidates"})`);
     } catch (e) {
-      return "";
+      why.push(`${m}: ${String(e && e.message || e).slice(0, 120)}`);
     }
   }
   return "";
 }
 
-async function askCloudflare(env, prompt, q) {
+async function askCloudflare(env, prompt, q, why) {
   for (const m of CF_MODELS) {
     try {
-      const r = await env.AI.run(m, { messages: [{ role: "system", content: prompt }, { role: "user", content: `Devotee's question:\n"""${q}"""` }], max_tokens: 400, temperature: 0.3 });
-      const a = (r && (r.response || (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content))) || "";
-      if (a.trim()) return a.trim();
+      const r = await env.AI.run(m, { messages: [{ role: "system", content: prompt }, { role: "user", content: `Devotee's question:\n"""${q}"""` }], max_tokens: 1500, temperature: 0.3 });
+      const a = cfText(r);
+      if (a) return a;
+      why.push(`${m}: empty answer (${shape(r)})`);
     } catch (e) {
       // model not on the free plan or over today's free limit: try the next
+      why.push(`${m}: ${String(e && e.message || e).slice(0, 160)}`);
     }
   }
   return "";
+}
+
+// Workers AI models answer in a few shapes: {response}, {choices:[{message:{content}}]} or {result:{...}}.
+function cfText(r) {
+  if (!r) return "";
+  if (r.result && typeof r.result === "object") return cfText(r.result);
+  if (typeof r.response === "string") return r.response.trim();
+  const c = r.choices && r.choices[0];
+  const t = c && ((c.message && c.message.content) || c.text);
+  if (typeof t === "string") return t.trim();
+  if (Array.isArray(t)) return t.map((p) => p.text || "").join("").trim();
+  return "";
+}
+function shape(r) {
+  try {
+    const c = r && r.choices && r.choices[0];
+    return Object.keys(r || {}).join(",") + (c ? "; choice: " + Object.keys(c).join(",") + "; finish " + c.finish_reason + (c.message ? "; message: " + Object.keys(c.message).join(",") : "") : "");
+  } catch { return "?"; }
+}
+
+// The error text from an AI service, short; it never contains our key.
+async function errText(r) {
+  try { const d = await r.json(); return String((d.error && (d.error.status || d.error.message)) || "").slice(0, 120); } catch { return ""; }
 }
 
 function json(o, status, extra) {

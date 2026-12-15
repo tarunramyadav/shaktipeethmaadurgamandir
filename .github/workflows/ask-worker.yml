@@ -1,7 +1,7 @@
 name: Deploy मंदिर सहायक AI worker
 
 # Deploys tools/ask-worker to Cloudflare (worker "mdm-ask") and sets its Gemini key.
-# Needs two repository secrets: CLOUDFLARE_API_TOKEN ("Edit Cloudflare Workers" token)
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (Cloudflare API token that can edit Workers)
 # and GEMINI_API_KEY (from Google AI Studio). See tools/ASK_AI.md.
 on:
   push:
@@ -20,20 +20,29 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: d3f7a77541669e4f3fd9ddd2f9bbffaf
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
-      - name: Check secrets
-        env:
-          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          GK: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          if [ -z "$CF" ]; then echo "::error::Add the CLOUDFLARE_API_TOKEN repository secret (see tools/ASK_AI.md)."; exit 1; fi
-          if [ -z "$GK" ]; then echo "::warning::GEMINI_API_KEY is not set: the worker will use only the free Cloudflare AI model."; fi
-      - uses: cloudflare/wrangler-action@v3
+      - uses: actions/setup-node@v4
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          workingDirectory: tools/ask-worker
-          secrets: |
-            GEMINI_API_KEY
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          node-version: 22
+      - name: Check the Cloudflare token (never prints it)
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Add the CLOUDFLARE_API_TOKEN repository secret (see tools/ASK_AI.md)."; exit 1; fi
+          t="$CLOUDFLARE_API_TOKEN"
+          echo "Token length: ${#t}"
+          case "$t" in *[[:space:]]*) echo "::error::The CLOUDFLARE_API_TOKEN secret contains spaces or line breaks. Copy the token again and update the secret."; exit 1;; esac
+          r=$(curl -s -H "Authorization: Bearer $t" https://api.cloudflare.com/client/v4/user/tokens/verify)
+          echo "$r" | python3 -c 'import json,sys; d=json.load(sys.stdin); print("Cloudflare says:", "valid" if d.get("success") else d.get("errors"), (d.get("result") or {}).get("status",""))'
+          echo "$r" | grep -q '"success":true' || { echo "::error::Cloudflare does not accept this token. Make sure you copied the token value (shown once after Create Token), not its name or ID."; exit 1; }
+          if [ -z "$GEMINI_API_KEY" ]; then echo "::warning::GEMINI_API_KEY is not set: the worker will use only the free Cloudflare AI model."; fi
+      - name: Deploy the worker
+        working-directory: tools/ask-worker
+        run: npx --yes wrangler@4 deploy
+      - name: Set the Gemini key on the worker
+        if: env.GEMINI_API_KEY != ''
+        working-directory: tools/ask-worker
+        run: printf '%s' "$GEMINI_API_KEY" | npx --yes wrangler@4 secret put GEMINI_API_KEY
