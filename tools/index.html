@@ -2389,10 +2389,10 @@ function aShow(raw){raw=String(raw||'').trim().slice(0,200);if(!raw)return;aLast
  const html=`<div class="aqq"><span class="sr">${esc(aq('you'))}: </span>${esc(raw)}</div><div class="aqa"><p class="aqh">${SPARK}${esc(aq('label'))}</p>${A.h}${A.a&&A.a.length?`<div class="aqb">${A.a.map(aBtn).join('')}</div>`:''}</div>`;
  lang=keep;$('askOut').innerHTML=html;$('askOut').hidden=false;if(A.ai)aAI(raw,A)}
 const ASK_URL='https://mdm-ask.tarunramyadav.workers.dev/ask';let aSeq=0;
-async function aAI(raw,A){const seq=++aSeq,box=$('askOut').querySelector('.aqa'),hi=/[\u0900-\u097F]/.test(raw)||lang==='hi',L=k=>AQ[hi?'hi':'en'][k];if(!box)return;
+async function aAI(raw,A){const seq=++aSeq,box=$('askOut').querySelector('.aqa'),dev=/[\u0900-\u097F]/.test(raw),hi=dev||lang==='hi',want=dev?'hi':lang==='en'?'en':'auto',L=k=>AQ[hi?'hi':'en'][k];if(!box)return;
  const head=box.querySelector('.aqh').outerHTML;box.innerHTML=head+`<p class="aqt">${esc(L('think'))}</p>`;
  const q=raw.replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g,'[email]').replace(/(?:\+?\d[\s-]?){8,}/g,'[number] ');let d=null;
- try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),30000);const r=await fetch(ASK_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q,lang:hi?'hi':'en'}),signal:c.signal});clearTimeout(tm);d=await r.json()}catch(e){d=null}
+ try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),30000);const r=await fetch(ASK_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q,lang:want}),signal:c.signal});clearTimeout(tm);d=await r.json()}catch(e){d=null}
  if(seq!==aSeq||!box.isConnected)return;
  if(d&&d.ok&&d.a){const ph=(st().phone||'').replace(/[^\d+]/g,'');box.innerHTML=head+`<p class="aqai">${esc(d.a)}</p>`+(d.by==='site'?'':`<p class="aqn">${esc(L(d.by==='cloudflare'?'aiCf':'ai'))}</p>`)+(ph?`<div class="aqb">${aBtn([hi?'मंदिर में फ़ोन करें':'Call the mandir','tel:'+ph])}</div>`:'')}
  else box.innerHTML=head+A.h+(A.a&&A.a.length?`<div class="aqb">${A.a.map(aBtn).join('')}</div>`:'')}
