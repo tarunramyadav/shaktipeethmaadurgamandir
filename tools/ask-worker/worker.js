@@ -19,7 +19,7 @@
 
 const REPO_RAW = "https://raw.githubusercontent.com/tarunramyadav/shaktipeethmaadurgamandir/main/tools/snapshot.json";
 const ORIGINS = ["https://tarunramyadav.github.io"];
-const GEMINI_MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-2.5-flash"];
+const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.6-flash"];
 const CF_MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/zai-org/glm-4.7-flash"];
 const MAX_Q = 200;
 
@@ -140,16 +140,18 @@ ${ctx.text}`;
 
 async function askGemini(env, prompt, q, why) {
   const models = [env.GEMINI_MODEL, ...GEMINI_MODELS].filter(Boolean);
+  const start = Date.now();
   for (const m of [...new Set(models)]) {
+    if (Date.now() - start > 12000) { why.push(`${m}: skipped, out of time`); break; }
     try {
-      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 7000);
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 9000);
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: prompt }] },
           contents: [{ role: "user", parts: [{ text: `Devotee's question:\n"""${q}"""` }] }],
-          generationConfig: { temperature: 0.3, maxOutputTokens: 2048 },
+          generationConfig: { temperature: 0.3, maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: "low" } },
         }),
         signal: ctl.signal,
       }).finally(() => clearTimeout(timer));
