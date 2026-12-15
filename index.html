@@ -1708,7 +1708,7 @@ const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const img=id=>id?'img/'+encodeURIComponent(id)+'.jpg':'';
 const thumb=id=>id?'img/t/'+encodeURIComponent(id)+'.jpg':'',mid=id=>id?'img/m/'+encodeURIComponent(id)+'.jpg':'',vsrc=id=>id?'img/'+encodeURIComponent(id)+'.mp4':'';
 const CAN_DL=true;
-const APP_VER='v2026.12.15.1424';
+const APP_VER='v2026.12.15.1429';
 const pad=n=>String(n).padStart(2,'0');
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
@@ -2399,6 +2399,7 @@ function aNotice(){const A=S.announcements||[];return {h:A.length?A.slice(0,3).m
 function aGallery(){return {h:`<p>${LH('Today’s shringar photo is on the deity cards, and all photos and videos are in the gallery.','आज के श्रृंगार की फ़ोटो देवी-देवता वाले कार्ड पर है, और सभी फ़ोटो-वीडियो झलकियों में हैं।')}</p>`,a:[[LH('Today’s shringar','आज का श्रृंगार'),'#deities'],[LH('Gallery','झलकियाँ'),'#gallery']]}}
 function aAnswer(raw){const q=aNorm(raw),sc={};for(const k in AK)sc[k]=aScore(q,AK[k]);
  const rem=aRemedy(q),ri=aRashi(q);
+ if(/photograph|फोटोग्राफ|खींच|khinch|kheench|camera|कैमरा|फोटो ले|photo le|photo lena|tasveer le|तस्वीर ले|selfie|सेल्फी|video bana|वीडियो बना/.test(q))sc.gallery=0;
  if(sc.sos)return {h:`<p class="aqw"><b>${LH('This may be an emergency. Call 108 (ambulance) or 112 now.','यह आपात स्थिति हो सकती है। तुरंत 108 (एम्बुलेंस) या 112 पर फ़ोन करें।')}</b></p>`,a:[[LH('Call 108','108 पर कॉल करें'),'tel:108','fill'],[LH('Call 112','112 पर कॉल करें'),'tel:112']]};
  if(rem&&aScore(q,AREM[rem.id]||[]))sc.vaidya+=2;if(ri>=0&&!sc.fest)sc.bhagya+=2;
  const order=['vaidya','bhagya','fest','panchang','aarti','visit','contact','donate','gallery','notice','about','greet'];let best=null,bs=0;for(const k of order)if(sc[k]>bs){bs=sc[k];best=k}

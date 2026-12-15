@@ -22,7 +22,7 @@ people at Google may read them.
 ## Setup (one time)
 
 The worker is deployed by GitHub (`.github/workflows/ask-worker.yml`) whenever `tools/ask-worker/` changes on main,
-or by hand from Actions → "Deploy मंदिर सहायक AI worker" → Run workflow. It needs two repository secrets
+or by hand from Actions → "Deploy Cloudflare workers" → Run workflow. It needs two repository secrets
 (GitHub → Settings → Secrets and variables → Actions → New repository secret):
 
 1. `CLOUDFLARE_API_TOKEN`: Cloudflare → My Profile → API Tokens → Create Token → template

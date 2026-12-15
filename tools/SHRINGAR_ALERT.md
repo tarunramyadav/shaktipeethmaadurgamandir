@@ -78,3 +78,14 @@ One-time setup (Tarun):
 5. **Test:** Actions → *Shringar WhatsApp alert* → *Run workflow*, untick *Only check* to send one now.
 
 The admin needs access to the admin page (shared with their Claude account) for the button to work.
+
+## Backup alert on Cloudflare
+
+GitHub sometimes skips or delays scheduled runs (on 15 Dec 2026 it skipped all four morning runs).
+So the same check also runs on Cloudflare's scheduler, in the worker **mdm-alert** (`tools/alert-worker`),
+at about 10:05 and 12:05 India time. It reads the same files, alerts only between 9 am and 1 pm, and checks
+the ntfy topic first, so between the two the admin gets at most one alert a day.
+
+It is deployed by the *Deploy Cloudflare workers* workflow, which also copies the `NTFY_TOPIC` and
+`UPLOAD_URL` GitHub secrets into it. After changing either secret, run that workflow again
+(Actions → Deploy Cloudflare workers → Run workflow).

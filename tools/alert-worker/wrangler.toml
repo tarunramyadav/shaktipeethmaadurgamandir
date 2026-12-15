@@ -1,0 +1,10 @@
+# Backup shringar alert. Deployed by .github/workflows/ask-worker.yml when this folder changes on main.
+name = "mdm-alert"
+main = "worker.js"
+account_id = "d3f7a77541669e4f3fd9ddd2f9bbffaf"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+# About 10:05 and 12:05 India time (UTC times), after the 9:47 website sync.
+crons = ["35 4 * * *", "35 6 * * *"]
