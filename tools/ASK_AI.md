@@ -21,14 +21,20 @@ people at Google may read them.
 
 ## Setup (one time)
 
-1. Cloudflare → Workers & Pages → **mdm-ask** exists, with a **Workers AI** binding named `AI`.
-2. Google AI Studio (aistudio.google.com) → **Get API key** → create a key. Copy it.
-3. Cloudflare → mdm-ask → Settings → Variables and secrets → Add → type **Secret**,
-   name `GEMINI_API_KEY`, paste the key → Deploy.
+The worker is deployed by GitHub (`.github/workflows/ask-worker.yml`) whenever `tools/ask-worker/` changes on main,
+or by hand from Actions → "Deploy मंदिर सहायक AI worker" → Run workflow. It needs two repository secrets
+(GitHub → Settings → Secrets and variables → Actions → New repository secret):
 
-Optional: a text variable `GEMINI_MODEL` to try a specific Gemini model first.
-To see the free limits, open aistudio.google.com/rate-limit.
+1. `CLOUDFLARE_API_TOKEN`: Cloudflare → My Profile → API Tokens → Create Token → template
+   **Edit Cloudflare Workers** → account: this account → Continue → Create Token. Copy it once.
+2. `GEMINI_API_KEY`: Google AI Studio (aistudio.google.com) → Get API key → Create API key. Copy it.
+
+The workflow copies the Gemini key into the worker as a secret. To change the key later, update the
+GitHub secret and run the workflow again.
+
+Optional: a Cloudflare text variable `GEMINI_MODEL` to try a specific Gemini model first.
+To see Gemini's free limits, open aistudio.google.com/rate-limit.
 
 ## To change the worker
 
-Edit `tools/ask-worker/worker.js` and paste it into Cloudflare → mdm-ask → Edit code → Deploy.
+Edit `tools/ask-worker/worker.js` in a pull request. Merging it deploys the new version.
