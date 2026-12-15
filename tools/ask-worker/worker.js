@@ -38,7 +38,7 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: allowed ? 204 : 403, headers: { ...cors, "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" } });
     }
-    if (url.pathname !== "/ask" || request.method !== "POST") return json({ ok: false, msg: "Not found" }, 404, cors);
+    if ((url.pathname !== "/ask" && url.pathname !== "/bhagya") || request.method !== "POST") return json({ ok: false, msg: "Not found" }, 404, cors);
     if (!allowed) return json({ ok: false, msg: "Not allowed" }, 403, cors);
 
     const ip = request.headers.get("cf-connecting-ip") || "";
@@ -46,6 +46,7 @@ export default {
 
     let body;
     try { body = await request.json(); } catch { return json({ ok: false, msg: "bad request" }, 400, cors); }
+    if (url.pathname === "/bhagya") return bhagya(env, body, cors);
     const want = ["hi", "en"].includes(body.lang) ? body.lang : "auto";
     const hi = want !== "en";
     let q = clean(String(body.q || ""));
@@ -58,17 +59,44 @@ export default {
     let a = "", by = "";
     const why = [];
     if (env.GEMINI_API_KEY) {
-      a = await askGemini(env, prompt, q, why);
+      a = await askGemini(env, prompt, `Devotee's question:\n"""${q}"""`, why);
       by = "gemini";
     }
     if (!a && env.AI) {
-      a = await askCloudflare(env, prompt, q, why);
+      a = await askCloudflare(env, prompt, `Devotee's question:\n"""${q}"""`, why);
       by = "cloudflare";
     }
     if (!a) return json({ ok: false, msg: "unavailable", why }, 503, cors);
     return json({ ok: true, a: tidy(a), by }, 200, { ...cors, "x-ask-why": why.join(" | ").replace(/[^\x20-\x7e]/g, "").slice(0, 400), "access-control-expose-headers": "x-ask-why" });
   },
 };
+
+// भाग्य दर्पण: the website works out the day from the panchang and sends only those points
+// (rashi, kind of day, one line, colours, do, avoid). The AI rewords them as a short message and
+// may add nothing new. The same rashi on the same day gets the same message, so it is kept in memory.
+const bhagyaCache = new Map();
+async function bhagya(env, body, cors) {
+  const s = (x, n) => String(x || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, n);
+  const L = (x, k, n) => (Array.isArray(x) ? x : []).slice(0, k).map((v) => s(v, n)).filter(Boolean);
+  const lang = body.lang === "en" ? "en" : "hi";
+  const p = { day: s(body.day, 10), rashi: s(body.rashi, 30), level: s(body.level, 40), line: s(body.line, 200), cols: L(body.cols, 3, 20), dos: L(body.dos, 3, 120), avoid: L(body.avoid, 1, 120) };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.day) || !p.rashi || !p.line) return json({ ok: false, msg: "bad request" }, 400, cors);
+  const key = JSON.stringify([lang, p]);
+  if (bhagyaCache.has(key)) return json({ ok: true, a: bhagyaCache.get(key).a, by: bhagyaCache.get(key).by }, 200, cors);
+  const prompt = `You write the short daily "भाग्य दर्पण" note on the website of Shaktipeeth Maa Durga Mandir, Aligarh.
+Rewrite ONLY the points given by the website into a warm, simple message of 2 or 3 short sentences ${lang === "en" ? "in English" : "in simple Hindi in Devanagari script"}, speaking to a devotee of ${p.rashi} rashi.
+Rules: add nothing new: no new prediction, promise, warning, remedy, lucky number, gemstone or advice, and do not say anything is certain. No medical, money or legal advice. Mention the colours and one thing to do. Plain text, no markdown, at most 55 words. End with "${lang === "en" ? "Jai Mata Di." : "जय माता दी।"}"`;
+  const text = `Points from the panchang for ${p.day}:\n${JSON.stringify(p)}`;
+  const why = [];
+  let a = "", by = "";
+  if (env.GEMINI_API_KEY) { a = await askGemini(env, prompt, text, why); by = "gemini"; }
+  if (!a && env.AI) { a = await askCloudflare(env, prompt, text, why); by = "cloudflare"; }
+  if (!a) return json({ ok: false, msg: "unavailable", why }, 503, cors);
+  a = tidy(a).slice(0, 500);
+  if (bhagyaCache.size > 500) bhagyaCache.clear();
+  bhagyaCache.set(key, { a, by });
+  return json({ ok: true, a, by }, 200, cors);
+}
 
 function tooMany(ip) {
   const now = Date.now(), win = 10 * 60 * 1000, max = 10;
@@ -139,7 +167,7 @@ TEMPLE INFO (the only source for facts about this mandir):
 ${ctx.text}`;
 }
 
-async function askGemini(env, prompt, q, why) {
+async function askGemini(env, prompt, userText, why) {
   const models = [env.GEMINI_MODEL, ...GEMINI_MODELS].filter(Boolean);
   const start = Date.now();
   for (const m of [...new Set(models)]) {
@@ -151,7 +179,7 @@ async function askGemini(env, prompt, q, why) {
         headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: prompt }] },
-          contents: [{ role: "user", parts: [{ text: `Devotee's question:\n"""${q}"""` }] }],
+          contents: [{ role: "user", parts: [{ text: userText }] }],
           generationConfig: { temperature: 0.3, maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: "low" } },
         }),
         signal: ctl.signal,
@@ -171,10 +199,10 @@ async function askGemini(env, prompt, q, why) {
   return "";
 }
 
-async function askCloudflare(env, prompt, q, why) {
+async function askCloudflare(env, prompt, userText, why) {
   for (const m of CF_MODELS) {
     try {
-      const r = await env.AI.run(m, { messages: [{ role: "system", content: prompt }, { role: "user", content: `Devotee's question:\n"""${q}"""` }], max_tokens: 1500, temperature: 0.3 });
+      const r = await env.AI.run(m, { messages: [{ role: "system", content: prompt }, { role: "user", content: userText }], max_tokens: 1500, temperature: 0.3 });
       const a = cfText(r);
       if (a) return a;
       why.push(`${m}: empty answer (${shape(r)})`);

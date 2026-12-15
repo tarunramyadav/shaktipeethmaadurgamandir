@@ -19,6 +19,17 @@ Each AI answer on the site says it came from AI and can be wrong. The ask box te
 personal details, because on Gemini's free tier Google may use questions to improve its products and
 people at Google may read them.
 
+## भाग्य दर्पण messages
+
+The भाग्य दर्पण card works out the day from the panchang on the visitor's phone, using only the rashi
+(a name is turned into a rashi on the phone and never sent). It sends those points to the worker's
+`/bhagya` address, and the AI rewords them as a short message, adding nothing new. The card says
+"पंचांग के आधार पर, AI द्वारा लिखा गया". If the AI is unavailable, the same points show without that label.
+The same rashi on the same day gets the same message, so the worker keeps it and asks the AI at most
+24 times a day (12 rashis, Hindi and English) per server.
+
+घर का वैद्य never uses AI: it shows the matching remedy from the verified list, with its sources.
+
 ## Setup (one time)
 
 The worker is deployed by GitHub (`.github/workflows/ask-worker.yml`) whenever `tools/ask-worker/` changes on main,
