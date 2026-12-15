@@ -1,19 +1,21 @@
-name: Deploy मंदिर सहायक AI worker
+name: Deploy Cloudflare workers
 
-# Deploys tools/ask-worker to Cloudflare (worker "mdm-ask") and sets its Gemini key.
-# Needs two repository secrets: CLOUDFLARE_API_TOKEN (Cloudflare API token that can edit Workers)
-# and GEMINI_API_KEY (from Google AI Studio). See tools/ASK_AI.md.
+# Deploys two Cloudflare workers when their folders change on main:
+# - tools/ask-worker   ("mdm-ask", the मंदिर सहायक AI answers) and its Gemini key. See tools/ASK_AI.md.
+# - tools/alert-worker ("mdm-alert", the backup daily shringar alert) and its ntfy settings. See tools/SHRINGAR_ALERT.md.
+# Needs the repository secrets CLOUDFLARE_API_TOKEN (a Cloudflare API token that can edit Workers),
+# GEMINI_API_KEY, NTFY_TOPIC and UPLOAD_URL.
 on:
   push:
     branches: [main]
-    paths: ["tools/ask-worker/**", ".github/workflows/ask-worker.yml"]
+    paths: ["tools/ask-worker/**", "tools/alert-worker/**", ".github/workflows/ask-worker.yml"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ask-worker
+  group: cloudflare-workers
   cancel-in-progress: false
 
 jobs:
@@ -46,3 +48,26 @@ jobs:
         if: env.GEMINI_API_KEY != ''
         working-directory: tools/ask-worker
         run: printf '%s' "$GEMINI_API_KEY" | npx --yes wrangler@4 secret put GEMINI_API_KEY
+
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: d3f7a77541669e4f3fd9ddd2f9bbffaf
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      UPLOAD_URL: ${{ secrets.UPLOAD_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Deploy the backup shringar alert
+        working-directory: tools/alert-worker
+        run: npx --yes wrangler@4 deploy
+      - name: Set its ntfy topic and upload link
+        working-directory: tools/alert-worker
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then echo "::warning::NTFY_TOPIC is not set; the backup alert will send nothing."; exit 0; fi
+          printf '%s' "$NTFY_TOPIC" | npx --yes wrangler@4 secret put NTFY_TOPIC
+          if [ -n "$UPLOAD_URL" ]; then printf '%s' "$UPLOAD_URL" | npx --yes wrangler@4 secret put UPLOAD_URL; fi

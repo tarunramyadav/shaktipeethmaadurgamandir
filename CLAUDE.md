@@ -7,8 +7,9 @@
 - **The upload link** (`tools/upload-worker`, see `tools/SHRINGAR_ALERT.md`) also commits straight to `main`:
   shringar photos to `tools/uploads/` and `tools/shringar_uploads.json`, and the *Rebuild site after shringar upload*
   workflow publishes them. Keep both folders when cleaning up.
-- **The AI ask worker** (`tools/ask-worker`, see `tools/ASK_AI.md`) is deployed to Cloudflare by the
-  *Deploy मंदिर सहायक AI worker* workflow when that folder changes on main.
+- **The Cloudflare workers** `tools/ask-worker` (AI answers, see `tools/ASK_AI.md`) and `tools/alert-worker`
+  (backup shringar alert, see `tools/SHRINGAR_ALERT.md`) are deployed by the *Deploy Cloudflare workers*
+  workflow when those folders change on main.
 - The site is built from `tools/index.html` + `tools/snapshot.json` with `sh tools/deploy.sh`; never hand-edit
   the built `index.html`, `sw.js` or `img/` in the repo root.
 - Commit as `Tarun Yadav <tarunramyadav@users.noreply.github.com>`.
