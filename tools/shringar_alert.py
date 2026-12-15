@@ -43,9 +43,37 @@ def env(name, default=""):
     return (os.environ.get(name) or "").strip() or default
 
 
+ALERT_TITLE = "आज का श्रृंगार फ़ोटो बाकी है"
+
+
+def already_alerted(server, topic, today):
+    """True if the alert was already posted to the ntfy topic today (India time).
+    The workflow runs several times each morning; this keeps it to one message a day."""
+    try:
+        with urllib.request.urlopen(f"{server}/{topic}/json?poll=1&since=24h", timeout=20) as r:
+            for line in r.read().decode("utf-8", "replace").splitlines():
+                try:
+                    m = json.loads(line)
+                except ValueError:
+                    continue
+                if m.get("event") == "message" and m.get("title") == ALERT_TITLE:
+                    t = datetime.datetime.fromtimestamp(m.get("time", 0), datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
+                    if t.date() == today:
+                        return True
+    except Exception as e:
+        print(f"ntfy: could not check earlier alerts ({e}); sending anyway")
+    return False
+
+
 def main():
     dry = "--dry-run" in sys.argv
-    today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date()
+    now_ist = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
+    today = now_ist.date()
+    # GitHub sometimes starts scheduled runs hours late. Only alert in the morning window,
+    # so a late run never wakes anyone at night. Manual runs (--now) skip this check.
+    if "--now" not in sys.argv and not (9 <= now_ist.hour < 13):
+        print(f"{now_ist:%Y-%m-%d %H:%M} IST is outside the 9 am to 1 pm alert window; nothing to do.")
+        return 0
     snap = json.load(open(os.path.join(HERE, "snapshot.json"), encoding="utf-8"))
     settings = snap.get("docs", {}).get("site/settings", {})
     up_path = os.path.join(HERE, "shringar_uploads.json")
@@ -81,17 +109,22 @@ def main():
     sent_any, failed = False, 0
 
     topic = env("NTFY_TOPIC")
+    server = env("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
+    deduped = False
+    if topic and already_alerted(server, topic, today):
+        print("ntfy: today's alert was already sent; not sending again")
+        topic, deduped = "", True
     if topic:
         sent_any = True
         msg = {
             "topic": topic,
-            "title": "आज का श्रृंगार फ़ोटो बाकी है",
+            "title": ALERT_TITLE,
             "message": "यहाँ टैप करके फ़ोटो अपलोड करें।\nजय माता दी 🙏",
             "click": env("ADMIN_URL", ADMIN_URL_DEFAULT),
             "tags": ["pray", "camera"],
             "priority": 4,
         }
-        req = urllib.request.Request(env("NTFY_SERVER", "https://ntfy.sh").rstrip("/"),
+        req = urllib.request.Request(server,
                                      data=json.dumps(msg, ensure_ascii=False).encode(),
                                      headers={"Content-Type": "application/json"})
         try:
@@ -131,7 +164,7 @@ def main():
             except urllib.error.HTTPError as e:
                 failed += 1
                 print(f"failed for ...{num[-4:]}: HTTP {e.code} {e.read().decode(errors='replace')[:400]}")
-    if not sent_any:
+    if not sent_any and not deduped:
         print("no alert channel set up yet (NTFY_TOPIC or WA_* secrets); nothing sent")
     return 1 if failed else 0
 
