@@ -1582,6 +1582,9 @@ h2:not(.lfh){background:linear-gradient(92deg,#ffe3b0 0%,#ffb547 55%,#ff8a5c 100
 .aqd dd{margin:0}
 .aqw{background:rgba(255,127,114,.10);border-radius:10px;padding:6px 10px}
 .aqn{font-size:13px;color:#b8998b}
+.aqai{white-space:pre-line}
+.aqt{color:var(--soft);animation:aqt 1.4s ease-in-out infinite}
+@keyframes aqt{50%{opacity:.45}}
 .aqb{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .aqb .btn{min-height:40px;padding:6px 14px;font-size:15px;border-width:1.5px;border-color:var(--line);color:var(--ink)}
 .aqb .btn.fill{color:#2a0a06;border-color:var(--mari)}
@@ -1705,7 +1708,7 @@ const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const img=id=>id?'img/'+encodeURIComponent(id)+'.jpg':'';
 const thumb=id=>id?'img/t/'+encodeURIComponent(id)+'.jpg':'',mid=id=>id?'img/m/'+encodeURIComponent(id)+'.jpg':'',vsrc=id=>id?'img/'+encodeURIComponent(id)+'.mp4':'';
 const CAN_DL=true;
-const APP_VER='v2026.12.15.1202';
+const APP_VER='v2026.12.15.1209';
 const pad=n=>String(n).padStart(2,'0');
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
@@ -2308,12 +2311,12 @@ addEventListener('hashchange',route);
 /* ---------- मंदिर सहायक: answers only from this website's own information (no AI service, nothing sent anywhere) ---------- */
 const AQ={
  en:{label:'Mandir sahayak',ph:'Ask anything about the mandir…',ask:'Ask',mic:'Ask by voice',listen:'Listening… speak now',you:'You asked',
-  note:'Answers come only from this website’s own information.',
+  note:'Common questions are answered from this website. Other questions go to Google Gemini AI, so please don’t type personal details.',think:'Thinking…',ai:'This answer is from Google Gemini AI and can be wrong. Please confirm with the mandir.',aiCf:'This answer is from an AI model and can be wrong. Please confirm with the mandir.',aiFail:'The AI helper is not available right now. Try one of these, or call the mandir.',
   chips:['When is the next aarti?','How do I reach the mandir?','Next festival','Today’s panchang','My lucky colour today','How can I donate?'],
   fall:'For now I can only answer from the mandir’s own information. Try one of these, or call the mandir.',
   tabs:['Home','Darshan','Ask','Gallery','Seva'],tabsL:'Quick links'},
  hi:{label:'मंदिर सहायक',ph:'मंदिर के बारे में कुछ भी पूछें…',ask:'पूछें',mic:'बोलकर पूछें',listen:'सुन रहा हूँ… बोलिए',you:'आपने पूछा',
-  note:'जवाब केवल इस वेबसाइट की अपनी जानकारी से दिए जाते हैं।',
+  note:'आम सवालों के जवाब इसी वेबसाइट से दिए जाते हैं। बाकी सवाल Google Gemini AI को भेजे जाते हैं, इसलिए अपनी निजी जानकारी न लिखें।',think:'सोच रहा हूँ…',ai:'यह जवाब Google Gemini AI से है और गलत भी हो सकता है। पक्की जानकारी के लिए मंदिर से पूछें।',aiCf:'यह जवाब AI से है और गलत भी हो सकता है। पक्की जानकारी के लिए मंदिर से पूछें।',aiFail:'AI सहायक अभी उपलब्ध नहीं है। इनमें से कुछ पूछें, या मंदिर में फ़ोन करें।',
   chips:['अगली आरती कब है?','मंदिर कैसे पहुँचें?','अगला त्योहार','आज का पंचांग','आज मेरा शुभ रंग','दान कैसे करें?'],
   fall:'अभी मैं केवल मंदिर की अपनी जानकारी से जवाब दे सकता हूँ। इनमें से कुछ पूछें, या मंदिर में फ़ोन करें।',
   tabs:['होम','दर्शन','पूछें','झलकियाँ','सेवा'],tabsL:'मुख्य लिंक'}};
@@ -2335,6 +2338,7 @@ const AK={
  gallery:['फोटो','photo','photos','pic','तस्वीर','tasveer','gallery','गैलरी','श्रृंगार','शृंगार','श्रंगार','shringar','sringar','झलक','jhalak','video','वीडियो'],
  about:['इतिहास','itihas','history','about','के बारे','बारे में','कितना पुराना','purana','कथा','katha','story','देवी देवता','देवता','deity','deities','कौन कौन','मंदिर में कौन'],
  notice:['सूचना','suchna','soochna','notice','खबर','khabar','news','announcement','update','जानकारी'],
+ health:['बुखार','bukhar','fever','दवा','दवाई','dawa','dawai','medicine','tablet','डॉक्टर','डाक्टर','doctor','बीमारी','bimari','शुगर','sugar','diabetes','डायबिटीज','bp','blood pressure','ब्लड प्रेशर','कैंसर','cancer','pregnant','pregnancy','गर्भ','period','पीरियड','depression','डिप्रेशन','उल्टी','ulti','vomit','चोट','injury','घाव','allergy','एलर्जी','infection','संक्रमण','covid','कोरोना'],
  greet:['जय माता दी','जय माता','jai mata','jai mata di','नमस्ते','namaste','namaskar','नमस्कार','hello','hi','hey','प्रणाम','pranam','राम राम','ram ram','जय श्री राम','radhe']};
 const AREM={cold:['सर्दी','जुकाम','zukam','jukam','sardi','cold','नाक','naak','nose','छींक','chheenk','sneez'],cough:['खांसी','khansi','khasi','khaansi','cough'],
  throat:['गला','गले','gala','gale','throat','खराश','kharash'],steam:['भाप','bhap','bhaap','steam'],kadha:['काढ़ा','काढा','kadha','kaadha','तुलसी','tulsi'],
@@ -2401,12 +2405,22 @@ function aAnswer(raw){const q=aNorm(raw),sc={};for(const k in AK)sc[k]=aScore(q,
  const F={aarti:aTimes,panchang:aPanchang,fest:aFest,visit:aVisit,contact:aContact,donate:aDonate,bhagya:aBhagya,vaidya:aVaidya,about:aAbout,notice:aNotice,gallery:aGallery};
  if(best&&F[best])return F[best](q);
  const chips=aq('chips').map(c=>[c,c,'q']);
+ if(sc.health)return {h:`<p>${LH('Health questions are not sent to AI. See Ghar ka Vaidya for simple home care, and please see a doctor if you are unwell. In an emergency call 108 or 112.','स्वास्थ्य से जुड़े सवाल AI को नहीं भेजे जाते। आसान घरेलू देखभाल के लिए घर का वैद्य देखें, और तकलीफ़ हो तो डॉक्टर से मिलें। आपात स्थिति में 108 या 112 पर फ़ोन करें।')}</p>`,a:[[LH('Ghar ka Vaidya','घर का वैद्य'),'#vaidya'],[LH('Call 108','108 पर कॉल करें'),'tel:108']]};
  if(best==='greet')return {h:`<p>${LH('Jai Mata Di! How can I help you today?','जय माता दी! आज मैं आपकी क्या मदद करूँ?')}</p>`,a:chips};
- const ph=(st().phone||'').replace(/[^\d+]/g,'');return {h:`<p>${esc(aq('fall'))}</p>`,a:[...chips,...(ph?[[LH('Call the mandir','मंदिर में फ़ोन करें'),'tel:'+ph]]:[])]}}
+ const ph=(st().phone||'').replace(/[^\d+]/g,''),fb=m=>({h:`<p>${esc(m)}</p>`,a:[...chips,...(ph?[[LH('Call the mandir','मंदिर में फ़ोन करें'),'tel:'+ph]]:[])]});
+ const ai=q.replace(/[^a-z\u0900-\u097f]/g,'').length>=4;return Object.assign(fb(aq(ai?'aiFail':'fall')),{ai})}
 function aShow(raw){raw=String(raw||'').trim().slice(0,200);if(!raw)return;aLast=raw;const keep=lang;if(/[ऀ-ॿ]/.test(raw))lang='hi';
  let A;try{A=aAnswer(raw)}catch(e){A={h:esc(t('offline'))}}
  const html=`<div class="aqq"><span class="sr">${esc(aq('you'))}: </span>${esc(raw)}</div><div class="aqa"><p class="aqh">${SPARK}${esc(aq('label'))}</p>${A.h}${A.a&&A.a.length?`<div class="aqb">${A.a.map(aBtn).join('')}</div>`:''}</div>`;
- lang=keep;$('askOut').innerHTML=html;$('askOut').hidden=false}
+ lang=keep;$('askOut').innerHTML=html;$('askOut').hidden=false;if(A.ai)aAI(raw,A)}
+const ASK_URL='https://mdm-ask.tarunramyadav.workers.dev/ask';let aSeq=0;
+async function aAI(raw,A){const seq=++aSeq,box=$('askOut').querySelector('.aqa'),hi=/[\u0900-\u097F]/.test(raw)||lang==='hi',L=k=>AQ[hi?'hi':'en'][k];if(!box)return;
+ const head=box.querySelector('.aqh').outerHTML;box.innerHTML=head+`<p class="aqt">${esc(L('think'))}</p>`;
+ const q=raw.replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g,'[email]').replace(/(?:\+?\d[\s-]?){8,}/g,'[number] ');let d=null;
+ try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);const r=await fetch(ASK_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q,lang:hi?'hi':'en'}),signal:c.signal});clearTimeout(tm);d=await r.json()}catch(e){d=null}
+ if(seq!==aSeq||!box.isConnected)return;
+ if(d&&d.ok&&d.a){const ph=(st().phone||'').replace(/[^\d+]/g,'');box.innerHTML=head+`<p class="aqai">${esc(d.a)}</p>`+(d.by==='site'?'':`<p class="aqn">${esc(L(d.by==='cloudflare'?'aiCf':'ai'))}</p>`)+(ph?`<div class="aqb">${aBtn([hi?'मंदिर में फ़ोन करें':'Call the mandir','tel:'+ph])}</div>`:'')}
+ else box.innerHTML=head+A.h+(A.a&&A.a.length?`<div class="aqb">${A.a.map(aBtn).join('')}</div>`:'')}
 function renderAsk(){const f=$('askF');if(!f)return;$('askLbl').textContent=aq('label');$('askQ').placeholder=aq('ph');$('askGo').setAttribute('aria-label',aq('ask'));$('askMic').setAttribute('aria-label',aq('mic'));
  $('askNote').textContent=aq('note');$('askChips').innerHTML=aq('chips').map(c=>`<button type="button" data-q="${esc(c)}">${esc(c)}</button>`).join('');
  const T5=aq('tabs');document.querySelectorAll('#tabbar [data-tab]').forEach(a=>a.lastChild.textContent=T5[+a.dataset.tab]);$('tabbar').setAttribute('aria-label',aq('tabsL'));
