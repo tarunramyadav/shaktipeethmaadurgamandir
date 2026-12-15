@@ -65,7 +65,7 @@ export default {
       by = "cloudflare";
     }
     if (!a) return json({ ok: false, msg: "unavailable", why }, 503, cors);
-    return json({ ok: true, a: tidy(a), by }, 200, cors);
+    return json({ ok: true, a: tidy(a), by }, 200, { ...cors, "x-ask-why": why.join(" | ").replace(/[^\x20-\x7e]/g, "").slice(0, 400), "access-control-expose-headers": "x-ask-why" });
   },
 };
 
@@ -142,6 +142,7 @@ async function askGemini(env, prompt, q, why) {
   const models = [env.GEMINI_MODEL, ...GEMINI_MODELS].filter(Boolean);
   for (const m of [...new Set(models)]) {
     try {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 7000);
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
@@ -150,7 +151,8 @@ async function askGemini(env, prompt, q, why) {
           contents: [{ role: "user", parts: [{ text: `Devotee's question:\n"""${q}"""` }] }],
           generationConfig: { temperature: 0.3, maxOutputTokens: 2048 },
         }),
-      });
+        signal: ctl.signal,
+      }).finally(() => clearTimeout(timer));
       if (!r.ok) why.push(`${m}: ${r.status} ${await errText(r)}`);
       if (r.status === 429) return ""; // over the free daily limit: use the Cloudflare backup
       if (!r.ok) continue; // model not offered, or busy right now (503): try the next one
