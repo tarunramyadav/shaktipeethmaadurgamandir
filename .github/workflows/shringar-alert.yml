@@ -5,7 +5,14 @@ name: Shringar alert
 # GitHub may start scheduled runs a few minutes late.
 on:
   schedule:
+    # Several tries each morning after the 9:47 website sync (about 10:05, 10:35, 11:05 and
+    # 12:05 India time), because
+    # GitHub can start or skip scheduled runs late. The script alerts only between
+    # 9 am and 1 pm, at most once a day.
     - cron: "35 4 * * *"
+    - cron: "5 5 * * *"
+    - cron: "35 5 * * *"
+    - cron: "35 6 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -33,4 +40,4 @@ jobs:
           WA_TEMPLATE: ${{ vars.WA_TEMPLATE }}
           WA_TEMPLATE_LANG: ${{ vars.WA_TEMPLATE_LANG }}
           SHRINGAR_DEITIES: ${{ vars.SHRINGAR_DEITIES }}
-        run: python3 tools/shringar_alert.py ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: python3 tools/shringar_alert.py ${{ github.event_name == 'workflow_dispatch' && '--now' || '' }} ${{ inputs.dry_run && '--dry-run' || '' }}
