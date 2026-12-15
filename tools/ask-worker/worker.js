@@ -19,7 +19,7 @@
 
 const REPO_RAW = "https://raw.githubusercontent.com/tarunramyadav/shaktipeethmaadurgamandir/main/tools/snapshot.json";
 const ORIGINS = ["https://tarunramyadav.github.io"];
-const GEMINI_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"];
+const GEMINI_MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-2.5-flash"];
 const CF_MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/meta/llama-3.1-8b-instruct"];
 const MAX_Q = 200;
 
@@ -55,15 +55,16 @@ export default {
     const ctx = await templeContext();
     const prompt = systemPrompt(ctx, hi);
     let a = "", by = "";
+    const why = [];
     if (env.GEMINI_API_KEY) {
-      a = await askGemini(env, prompt, q);
+      a = await askGemini(env, prompt, q, why);
       by = "gemini";
     }
     if (!a && env.AI) {
-      a = await askCloudflare(env, prompt, q);
+      a = await askCloudflare(env, prompt, q, why);
       by = "cloudflare";
     }
-    if (!a) return json({ ok: false, msg: "unavailable" }, 503, cors);
+    if (!a) return json({ ok: false, msg: "unavailable", why }, 503, cors);
     return json({ ok: true, a: tidy(a), by }, 200, cors);
   },
 };
@@ -137,7 +138,7 @@ TEMPLE INFO (the only source for facts about this mandir):
 ${ctx.text}`;
 }
 
-async function askGemini(env, prompt, q) {
+async function askGemini(env, prompt, q, why) {
   const models = [env.GEMINI_MODEL, ...GEMINI_MODELS].filter(Boolean);
   for (const m of [...new Set(models)]) {
     try {
@@ -150,30 +151,40 @@ async function askGemini(env, prompt, q) {
           generationConfig: { temperature: 0.3, maxOutputTokens: 2048 },
         }),
       });
+      if (!r.ok) why.push(`${m}: ${r.status} ${await errText(r)}`);
       if (r.status === 404 || r.status === 400) continue; // model name not offered: try the next one
       if (!r.ok) return ""; // 429 over the free limit, or Google is down: use the backup
       const d = await r.json();
       const parts = (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || [];
       const a = parts.filter((p) => !p.thought).map((p) => p.text || "").join("").trim();
       if (a) return a;
+      why.push(`${m}: empty answer (${(d.candidates && d.candidates[0] && d.candidates[0].finishReason) || "no candidates"})`);
     } catch (e) {
+      why.push(`${m}: ${String(e && e.message || e).slice(0, 120)}`);
       return "";
     }
   }
   return "";
 }
 
-async function askCloudflare(env, prompt, q) {
+async function askCloudflare(env, prompt, q, why) {
   for (const m of CF_MODELS) {
     try {
       const r = await env.AI.run(m, { messages: [{ role: "system", content: prompt }, { role: "user", content: `Devotee's question:\n"""${q}"""` }], max_tokens: 400, temperature: 0.3 });
       const a = (r && (r.response || (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content))) || "";
       if (a.trim()) return a.trim();
+      why.push(`${m}: empty answer`);
     } catch (e) {
       // model not on the free plan or over today's free limit: try the next
+      why.push(`${m}: ${String(e && e.message || e).slice(0, 160)}`);
     }
   }
   return "";
+}
+
+// The error text from an AI service, short; it never contains our key.
+async function errText(r) {
+  try { const d = await r.json(); return String((d.error && (d.error.status || d.error.message)) || "").slice(0, 120); } catch { return ""; }
 }
 
 function json(o, status, extra) {
