@@ -1211,10 +1211,17 @@ img{max-width:100%;display:block}
 .bdempty{color:var(--soft);padding:24px 6px;text-align:center}
 .bdempty .om{display:block;font:400 54px/1 "Tiro Devanagari Hindi",serif;color:var(--mari);margin-bottom:8px}
 </style>
-<section class="band bdband" id="bhagya">
+<section class="band qband" id="bdQuick">
   <div class="wrap">
-    <h2 data-i="bd_title">Bhagya Darpan</h2>
-    <p class="bdsub" data-i="bd_sub">Choose your rashi to see how your day looks, the colours to wear, and what to do and avoid today.</p>
+    <div class="qgrid">
+      <div class="qcard" id="bhagya">
+        <h2 data-i="bd_title">Bhagya Darpan</h2>
+        <p class="qsub" id="bdSub2"></p>
+        <button type="button" class="qmic" id="bdMic" hidden aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>बोलकर बताएँ</span></button>
+        <form class="qtype" id="bdF" autocomplete="off"><input id="bdQ2" type="text" maxlength="60" enterkeyhint="go"><button type="submit" class="askgo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+        <div class="qout" id="bdOut" aria-live="polite" hidden></div>
+        <details class="qmore" id="bdMore"><summary id="bdMoreL">पूरा भाग्य दर्पण</summary>
+        <p class="bdsub" data-i="bd_sub">Choose your rashi to see how your day looks, the colours to wear, and what to do and avoid today.</p>
     <div class="bdgrid">
       <div class="bdpick">
         <h3 data-i="bd_pick">Choose your rashi</h3>
@@ -1227,48 +1234,25 @@ img{max-width:100%;display:block}
       </div>
       <div class="bdres" id="bdRes" aria-live="polite"></div>
     </div>
-  </div>
-</section>
-<style>
-.vdband{background:var(--bg);border-top:1px solid var(--line)}
-.vdsub{color:var(--soft);margin:6px 0 16px;max-width:780px}
-.vdwarn{display:flex;gap:12px;align-items:flex-start;background:var(--marl);border:1px solid var(--line);border-left:5px solid var(--mari);border-radius:0 14px 14px 0;padding:12px 16px;margin-bottom:18px;max-width:900px}
-.vdwarn b{color:var(--red)}
-.vdbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
-.vdbar input{flex:1 1 240px;min-height:44px;font:400 17px "Mukta",sans-serif;padding:8px 14px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
-.vdcats{display:flex;flex-wrap:wrap;gap:8px}
-.vdcats button{min-height:40px;padding:4px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Mukta",sans-serif;cursor:pointer}
-.vdcats button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
-.vdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
-.vd{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.vd summary{list-style:none;display:flex;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;min-height:64px}
-.vd summary::-webkit-details-marker{display:none}
-.vd .ic{font-size:28px;line-height:1;width:44px;height:44px;display:grid;place-items:center;background:var(--wash);border-radius:12px;flex:none}
-.vd h3{font-size:18px;margin:0}
-.vd .wf{font-size:14px;color:var(--soft);margin:2px 0 0}
-.vd summary::after{content:"+";margin-left:auto;font:700 22px "Mukta",sans-serif;color:var(--red)}
-.vd[open] summary::after{content:"−"}
-.vdb{padding:0 16px 16px}
-.vdb h4{font-size:15px;margin:12px 0 4px}
-.vdb p{margin:0}
-.vdb .cau{background:light-dark(#fde8e8,#3c1212);border-radius:10px;padding:8px 12px;margin-top:10px}
-.vdb .doc{background:light-dark(#fff1d2,#3a2a08);border-radius:10px;padding:8px 12px;margin-top:8px}
-.vdb .cau h4,.vdb .doc h4{margin-top:0}
-.vdfoot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;font-size:14px}
-.vdfoot a.src{color:var(--soft)}
-.vdfoot .btn{color:var(--red)}
-.vdnone{color:var(--soft);padding:16px 4px}
-</style>
-<section class="band vdband" id="vaidya">
-  <div class="wrap">
-    <h2 data-i="vd_title">Ghar ka Vaidya</h2>
-    <p class="vdsub" data-i="vd_sub">Simple home care for common, mild problems, from trusted health advice.</p>
+        </details>
+      </div>
+      <div class="qcard" id="vaidya">
+        <h2 data-i="vd_title">Ghar ka Vaidya</h2>
+        <p class="qsub" id="vdSub2"></p>
+        <button type="button" class="qmic" id="vdMic" hidden aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>बोलकर बताएँ</span></button>
+        <form class="qtype" id="vdF" autocomplete="off"><input id="vdQ2" type="text" maxlength="80" enterkeyhint="go"><button type="submit" class="askgo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+        <div class="qout" id="vdOut" aria-live="polite" hidden></div>
+        <details class="qmore" id="vdMore"><summary id="vdMoreL">सभी 16 नुस्खे</summary>
+        <p class="vdsub" data-i="vd_sub">Simple home care for common, mild problems, from trusted health advice.</p>
     <div class="vdwarn" role="note"><span aria-hidden="true">⚕️</span><p id="vdWarn"></p></div>
     <div class="vdbar">
       <input id="vdQ" type="search" autocomplete="off">
       <div class="vdcats" id="vdCats" role="group"></div>
     </div>
     <div class="vdgrid" id="vdGrid"></div>
+        </details>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1602,6 +1586,29 @@ h2:not(.lfh){background:linear-gradient(92deg,#ffe3b0 0%,#ffb547 55%,#ff8a5c 100
  .shmenu{bottom:92px}
  .ask{max-width:none}
 }
+/* compact भाग्य दर्पण / घर का वैद्य cards */
+.qband{border-top:1px solid var(--line)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.28);scroll-margin-top:80px}
+.qcard h2{margin:0;font-size:26px}
+.qsub{margin:4px 0 14px;color:var(--soft);font-size:16px}
+.qmic{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:999px;background:var(--mari);color:#2a0a06;font:700 19px "Mukta",sans-serif;cursor:pointer;box-shadow:0 0 28px rgba(255,181,71,.35)}
+.qmic[aria-pressed="true"]{background:var(--redb);color:#fff;animation:aqp 1.2s ease-in-out infinite}
+.qtype{display:flex;gap:8px;margin-top:10px}
+.qtype input{flex:1;min-width:0;height:46px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.05);color:var(--ink);font:400 16px "Mukta",sans-serif;padding:0 14px}
+.qtype input::placeholder{color:#b8998b}
+.qtype .askgo{flex:none;width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer}
+.qout{margin-top:12px;font-size:16px;line-height:1.5}
+.qout .aqb .btn{display:inline-flex;align-items:center;gap:6px}
+.qout .aqb .btn[aria-pressed="true"]{border-color:var(--mari);color:var(--mari)}
+.nospeak [data-qs]{display:none!important}
+.qmore{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.qmore>summary{cursor:pointer;color:var(--mari);font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center;gap:6px;list-style:none}
+.qmore>summary::-webkit-details-marker{display:none}
+.qmore>summary::after{content:"›";font-size:22px;transition:transform .2s}
+.qmore[open]>summary::after{transform:rotate(90deg)}
+.qmore .bdgrid,.qmore .vdbar,.qmore .vdgrid,.qmore .vdwarn{margin-top:10px}
+.qmore .vdgrid{grid-template-columns:1fr}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
@@ -1708,7 +1715,7 @@ const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const img=id=>id?'img/'+encodeURIComponent(id)+'.jpg':'';
 const thumb=id=>id?'img/t/'+encodeURIComponent(id)+'.jpg':'',mid=id=>id?'img/m/'+encodeURIComponent(id)+'.jpg':'',vsrc=id=>id?'img/'+encodeURIComponent(id)+'.mp4':'';
 const CAN_DL=true;
-const APP_VER='v2026.12.15.1429';
+const APP_VER='v2026.12.15.1447';
 const pad=n=>String(n).padStart(2,'0');
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
@@ -2259,10 +2266,10 @@ function vaidyaText(r){const hi=lang==='hi',s=S.settings||{};return [hi?'🙏 �
 async function shareVaidya(r){const txt=vaidyaText(r),title=(lang==='hi'?'घर का वैद्य':'Ghar ka Vaidya')+' · '+vn(r.t);
  if(navigator.share&&matchMedia('(hover: none)').matches){try{await navigator.share({title,text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
  openShareMenu(title,txt)}
-function openVaidyaHash(){const m=/^#vaidya-([a-z]+)$/.exec(location.hash);if(!m)return;vCat='all';vQ='';if($('vdQ'))$('vdQ').value='';renderVaidya();const d=$('vaidya-'+m[1]);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),50)}}
+function openVaidyaHash(){const m=/^#vaidya-([a-z]+)$/.exec(location.hash);if(!m)return;if($('vdMore'))$('vdMore').open=true;vCat='all';vQ='';if($('vdQ'))$('vdQ').value='';renderVaidya();const d=$('vaidya-'+m[1]);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),50)}}
 addEventListener('hashchange',openVaidyaHash);
 
-function renderAll(){initStats();renderNotices();$('footVer').textContent=APP_VER==='dev'?'':(lang==='hi'?'संस्करण ':'Version ')+APP_VER;renderHead();renderTimes();renderPanchang();renderHeroTithi();renderDeities();renderBhagya();renderVaidya();renderEvents();renderSeva();renderGallery();renderAsk();if(S.canEdit)renderAdmin()}
+function renderAll(){initStats();renderNotices();$('footVer').textContent=APP_VER==='dev'?'':(lang==='hi'?'संस्करण ':'Version ')+APP_VER;renderHead();renderTimes();renderPanchang();renderHeroTithi();renderDeities();renderBhagya();renderVaidya();renderEvents();renderSeva();renderGallery();renderAsk();renderQuick();if(S.canEdit)renderAdmin()}
 $('langBtn').onclick=()=>{lang=lang==='hi'?'en':'hi';try{localStorage.setItem('mdm-lang',lang)}catch(e){}applyLang()};
 
 /* ---------- admin ---------- */
@@ -2430,7 +2437,7 @@ $('askF').addEventListener('submit',e=>{e.preventDefault();aShow($('askQ').value
 const aClick=e=>{const b=e.target.closest('[data-q],[data-rashi]');if(!b)return;
  if(b.dataset.q){$('askQ').value=b.dataset.q;aShow(b.dataset.q);return}
  const i=+b.dataset.rashi;if(b.closest('.aqb')&&b.parentNode.children.length>2){$('askQ').value=bn([RASHI[i].en,RASHI[i].hi]);aShow($('askQ').value);return}
- bRashi=i;try{localStorage.setItem('mdm-rashi',i)}catch(err){}renderBhagya();$('bhagya').scrollIntoView({behavior:'smooth',block:'start'})};
+ bRashi=i;try{localStorage.setItem('mdm-rashi',i)}catch(err){}renderBhagya();if($('bdMore'))$('bdMore').open=true;$('bhagya').scrollIntoView({behavior:'smooth',block:'start'})};
 $('askChips').addEventListener('click',aClick);$('askOut').addEventListener('click',aClick);
 (()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=$('askMic');if(!SR)return;m.hidden=false;
  m.onclick=()=>{if(aRec){aRec.stop();return}const r=new SR();aRec=r;r.lang=lang==='hi'?'hi-IN':'en-IN';r.interimResults=true;r.maxAlternatives=1;
@@ -2442,6 +2449,94 @@ $('tabAsk').addEventListener('click',e=>{e.preventDefault();$('askF').scrollInto
 (()=>{const tabs=[...document.querySelectorAll('#tabbar a[href^="#"]')],ids=['top','darshan','gallery','seva'];if(!('IntersectionObserver' in window))return;
  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)tabs.forEach(a=>a.getAttribute('href')==='#'+en.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))})},{rootMargin:'-45% 0px -50% 0px'});
  ids.forEach(id=>{const el=$(id);if(el)io.observe(el)})})();
+
+/* ---------- भाग्य दर्पण and घर का वैद्य as compact, voice-first cards ----------
+   भाग्य दर्पण is worked out here from the panchang (only the rashi is used, never the name),
+   then the worker asks the AI to word those same points as a short message. If the AI is
+   unavailable the same points show without the AI label. घर का वैद्य never uses AI: it shows
+   the matching remedy from the verified list, with its sources. */
+const QT={
+ hi:{bdSub:'अपनी राशि या नाम बोलें, और जानें आज का दिन, शुभ रंग और क्या करें।',vdSub:'अपनी तकलीफ़ बोलें, जैसे खाँसी, एसिडिटी या सिरदर्द।',mic:'बोलकर बताएँ',listen:'सुन रहा हूँ… बोलिए',
+  bdPh:'या लिखें: अपना नाम या राशि',vdPh:'या लिखें: जैसे खाँसी',go:'देखें',bdMore:'पूरा भाग्य दर्पण',vdMore:'सभी 16 नुस्खे',
+  speak:'सुनें',stop:'रोकें',share:'शेयर करें',full:'पूरा देखें',fullRem:'पूरा नुस्खा',writing:'आपके लिए संदेश लिखा जा रहा है…',
+  aiLbl:'पंचांग के आधार पर, AI द्वारा लिखा गया',pLbl:'पंचांग के आधार पर सामान्य मार्गदर्शन',src:'सत्यापित स्रोतों से',noRashi:'राशि समझ नहीं आई। अपनी राशि चुनें:',
+  byName:(s,r)=>`नाम के पहले अक्षर ‘${s}’ से आपकी राशि ${r} है।`,noRem:'यह तकलीफ़ सूची में नहीं मिली। इनमें से चुनें, और तकलीफ़ हो तो डॉक्टर से मिलें:',
+  cols:'शुभ रंग',dos:'करें',avoid:'न करें'},
+ en:{bdSub:'Say your rashi or name to see your day, lucky colours and what to do.',vdSub:'Say your problem, like cough, acidity or headache.',mic:'Speak',listen:'Listening… speak now',
+  bdPh:'or type your name or rashi',vdPh:'or type, e.g. cough',go:'Show',bdMore:'Full Bhagya Darpan',vdMore:'All 16 remedies',
+  speak:'Listen',stop:'Stop',share:'Share',full:'See full',fullRem:'Full remedy',writing:'Writing your message…',
+  aiLbl:'Based on the panchang, written by AI',pLbl:'General guidance based on the panchang',src:'From verified sources',noRashi:'Could not tell your rashi. Choose it:',
+  byName:(s,r)=>`From the first sound ‘${s}’ of your name, your rashi is ${r}.`,noRem:'Not in the list. Choose one of these, and see a doctor if you are unwell:',
+  cols:'Colours to wear',dos:'Do',avoid:'Avoid'}};
+const qt=k=>QT[lang][k];
+const MIC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const SPK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';
+const LEAF='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 6-13 14-14-1 8-6 14-14 14z"/><path d="M5 19l7-7"/></svg>';
+const SR_=window.SpeechRecognition||window.webkitSpeechRecognition;let qRec=null;
+function qListen(btn,inp,done){if(qRec){qRec.stop();return}const r=new SR_();qRec=r;r.lang=lang==='hi'?'hi-IN':'en-IN';r.interimResults=true;r.maxAlternatives=1;
+ const ph=inp.placeholder;inp.value='';inp.placeholder=qt('listen');btn.setAttribute('aria-pressed','true');
+ r.onresult=e=>{inp.value=Array.from(e.results).map(x=>x[0].transcript).join(' ')};r.onerror=()=>{};
+ r.onend=()=>{qRec=null;btn.setAttribute('aria-pressed','false');inp.placeholder=ph;if(inp.value.trim())done(inp.value)};
+ try{r.start()}catch(e){qRec=null;btn.setAttribute('aria-pressed','false')}}
+let qSpeakBtn=null;
+function qSpeak(btn,text){const S=window.speechSynthesis;if(!S)return;if(qSpeakBtn===btn&&S.speaking){S.cancel();return}S.cancel();
+ const u=new SpeechSynthesisUtterance(text),code=/[ऀ-ॿ]/.test(text)?'hi':'en',v=S.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith(code));
+ u.lang=code==='hi'?'hi-IN':'en-IN';if(v)u.voice=v;u.rate=.92;qSpeakBtn=btn;
+ const set=on=>{btn.setAttribute('aria-pressed',on?'true':'false');btn.querySelector('span').textContent=on?qt('stop'):qt('speak')};
+ u.onend=u.onerror=()=>set(false);set(true);S.speak(u)}
+const qBtn=(lab,attr,icon='')=>`<button type="button" class="btn" ${attr}>${icon}<span>${esc(lab)}</span></button>`;
+const QFILL=new Set(['mera','meri','mere','naam','nam','name','my','is','hai','है','मेरा','मेरी','नाम','rashi','राशि','aaj','आज','ka','का','ki','की','ke','के','din','दिन','kaisa','कैसा','kaisi','bhagya','भाग्य','batao','बताओ','बताइए','today','what','for','sign','mai','main','मैं','hun','हूँ','हूं','ji','जी']);
+function bdFind(raw){const q=aNorm(raw);let ri=aRashi(q);if(ri>=0)return {ri};
+ const w=String(raw).normalize('NFC').split(/[\s,.!?।]+/).filter(x=>x&&!QFILL.has(aNorm(x)));
+ for(const x of w){const n=nameRashi(x);if(n&&n.i!=null)return {ri:n.i,syl:n.syl};}return {ri:-1}}
+let bdSeq=0;
+async function bdShow(raw){raw=String(raw||'').trim().slice(0,60);if(!raw)return;const O=$('bdOut'),seq=++bdSeq;O.hidden=false;
+ const f=bdFind(raw);
+ if(f.ri<0){O.innerHTML=`<div class="aqa"><p>${esc(qt('noRashi'))}</p><div class="aqb">${RASHI.map((r,i)=>qBtn(bn([r.en,r.hi]),`data-qr="${i}"`)).join('')}</div></div>`;return}
+ const ri=f.ri,day=istStr(Date.now());let B;try{B=bhagyaFor(ri,day)}catch(e){O.innerHTML=`<div class="aqa"><p>${esc(t('offline'))}</p></div>`;return}
+ bRashi=ri;bDay=0;try{localStorage.setItem('mdm-rashi',ri)}catch(e){}renderBhagya();
+ const rn=bn([RASHI[ri].en,RASHI[ri].hi]),cols=B.cols.map(c=>bn(BCOL[c])),lv=bn(BLV[B.lv]);
+ O.innerHTML=`<div class="aqa"><p class="aqh">${SPARK}${esc(t('bd_title'))}</p>${f.syl?`<p class="aqn">${esc(qt('byName')(f.syl,rn))}</p>`:''}
+  <p><b>${esc(RASHI[ri].sy)} ${esc(rn)}</b> · ${esc(lv)}</p><p class="aqai" id="bdMsg"><span class="aqt">${esc(qt('writing'))}</span></p>
+  <dl class="aqd"><dt>${esc(qt('cols'))}</dt><dd>${esc(cols.join(', '))}</dd><dt>${esc(qt('dos'))}</dt><dd>${esc(B.dos.join(' · '))}</dd><dt>${esc(qt('avoid'))}</dt><dd>${esc(B.avoid[0])}</dd></dl>
+  <p class="aqn" id="bdLbl"></p><div class="aqb">${qBtn(qt('speak'),'data-qs="bd"',SPK)}${qBtn(qt('share'),'data-qsh="bd"')}${qBtn(qt('full'),'data-qf="bd"')}</div></div>`;
+ const hi=lang==='hi';let msg='',ai=false;
+ try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),12000);
+  const r=await fetch(ASK_URL.replace(/\/ask$/,'/bhagya'),{method:'POST',headers:{'content-type':'application/json'},signal:c.signal,
+   body:JSON.stringify({lang:hi?'hi':'en',day,rashi:rn,level:lv,line:B.line,cols,dos:B.dos,avoid:B.avoid.slice(0,1)})});clearTimeout(tm);
+  const d=await r.json();if(d&&d.ok&&d.a){msg=d.a;ai=d.by!=='site'}}catch(e){}
+ if(seq!==bdSeq||!$('bdMsg'))return;
+ $('bdMsg').textContent=msg||B.line;$('bdLbl').textContent=ai?qt('aiLbl'):qt('pLbl');
+ $('bdOut').dataset.say=[`${rn}. ${lv}.`,msg||B.line,`${qt('cols')}: ${cols.join(', ')}.`,`${qt('dos')}: ${B.dos.join('. ')}.`,`${qt('avoid')}: ${B.avoid[0]}.`].join(' ')}
+function vdShow(raw){raw=String(raw||'').trim().slice(0,80);if(!raw)return;const O=$('vdOut'),q=aNorm(raw);O.hidden=false;
+ if(aScore(q,AK.sos)){O.innerHTML=`<div class="aqa"><p class="aqw"><b>${esc(LH('This may be an emergency. Call 108 (ambulance) or 112 now.','यह आपात स्थिति हो सकती है। तुरंत 108 (एम्बुलेंस) या 112 पर फ़ोन करें।'))}</b></p><div class="aqb"><a class="btn fill" href="tel:108">${esc(LH('Call 108','108 पर कॉल करें'))}</a><a class="btn" href="tel:112">${esc(LH('Call 112','112 पर कॉल करें'))}</a></div></div>`;return}
+ const r=aRemedy(q);
+ if(!r){O.innerHTML=`<div class="aqa"><p>${esc(qt('noRem'))}</p><div class="aqb">${VR.map(x=>qBtn(vn(x.t).split(':')[0],`data-qv="${x.id}"`)).join('')}</div></div>`;return}
+ O.dataset.rid=r.id;
+ O.innerHTML=`<div class="aqa"><p class="aqh">${LEAF}${esc(t('vd_title'))}</p><p><b>${esc(vn(r.t))}</b></p><p>${esc(vn(r.m))}</p>
+  <p class="aqw"><b>${esc(t('vd_caution'))}:</b> ${esc(vn(r.c))}</p><p class="aqw"><b>${esc(t('vd_doctor'))}:</b> ${esc(vn(r.d))}</p>
+  <p class="aqn">${esc(qt('src'))}: ${esc(r.src.map(x=>vn(VSRC[x])).join(', '))}${LH('.','।')} ${esc(t('vd_warn_b'))}</p>
+  <div class="aqb">${qBtn(qt('speak'),'data-qs="vd"',SPK)}${qBtn(qt('share'),'data-qsh="vd"')}<a class="btn" href="#vaidya-${r.id}">${esc(qt('fullRem'))}</a></div></div>`;
+ O.dataset.say=[vn(r.t),vn(r.m),`${t('vd_caution')}: ${vn(r.c)}`,`${t('vd_doctor')}: ${vn(r.d)}`].join('. ')}
+function renderQuick(){if(!$('bdQuick'))return;
+ $('bdSub2').textContent=qt('bdSub');$('vdSub2').textContent=qt('vdSub');$('bdQ2').placeholder=qt('bdPh');$('vdQ2').placeholder=qt('vdPh');
+ $('bdQ2').setAttribute('aria-label',qt('bdPh'));$('vdQ2').setAttribute('aria-label',qt('vdPh'));
+ document.querySelectorAll('.qmic span').forEach(s=>s.textContent=qt('mic'));document.querySelectorAll('.qtype .askgo').forEach(b=>b.setAttribute('aria-label',qt('go')));
+ $('bdMoreL').textContent=qt('bdMore');$('vdMoreL').textContent=qt('vdMore');
+ if(SR_)document.querySelectorAll('.qmic').forEach(b=>b.hidden=false);
+ const bq=$('bdQ2').value,vq=$('vdQ2').value;if(!$('bdOut').hidden&&bq)bdShow(bq);if(!$('vdOut').hidden&&vq)vdShow(vq)}
+$('bdMic').onclick=()=>qListen($('bdMic'),$('bdQ2'),bdShow);$('vdMic').onclick=()=>qListen($('vdMic'),$('vdQ2'),vdShow);
+$('bdF').addEventListener('submit',e=>{e.preventDefault();bdShow($('bdQ2').value);$('bdQ2').blur()});
+$('vdF').addEventListener('submit',e=>{e.preventDefault();vdShow($('vdQ2').value);$('vdQ2').blur()});
+const qClick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.qr!=null){$('bdQ2').value=bn([RASHI[+d.qr].en,RASHI[+d.qr].hi]);bdShow($('bdQ2').value)}
+ else if(d.qv){const r=VR.find(x=>x.id===d.qv);$('vdQ2').value=vn(r.t).split(':')[0];vdShow($('vdQ2').value)}
+ else if(d.qs)qSpeak(b,$(d.qs==='bd'?'bdOut':'vdOut').dataset.say||'')
+ else if(d.qsh==='bd'){try{shareBhagya(bhagyaFor(bRashi,istStr(Date.now())),istStr(Date.now()))}catch(err){}}
+ else if(d.qsh==='vd'){const r=VR.find(x=>x.id===$('vdOut').dataset.rid);if(r)shareVaidya(r)}
+ else if(d.qf==='bd'){$('bdMore').open=true;$('bdRes').scrollIntoView({behavior:'smooth',block:'start'})}};
+$('bdOut').addEventListener('click',qClick);$('vdOut').addEventListener('click',qClick);
+if(!window.speechSynthesis)document.documentElement.classList.add('nospeak');
 
 /* ---------- data ---------- */
 applyLang();
